@@ -71,6 +71,10 @@ docker compose -f vender/dev/compose.yaml -f vender/dev/compose.external.yaml up
 - Optional Python packages not installed in `bae05-offline-qa` (such as `phonenumbers` for `phone_validation`) are skipped gracefully at runtime; tracking the missing `phonenumbers` dependency is deferred to `#23`.
 - `list_db = False` disables the web database manager; manage databases with `init-db`, `psql`, or `odoo-bin`. Default credentials (`admin`/`admin`, `vender`/`vender`) are strictly for loopback local development.
 
+## Development and release lifecycle
+
+See [LIFECYCLE.md](LIFECYCLE.md) for the branch and Pull Request workflow on `vender/20.0`, separation of merge, pinned Base releases (`vender-base/20.0.<n>`), and downstream product activation, source/runtime decoupling, safe module upgrades (`odoo-bin module upgrade --dry-run` and `-u`), consistent PostgreSQL 17 database and filestore backup/recovery, and the code-only vs. full consistent rollback policy.
+
 ## Technical profile
 
 `technical-core.json` defines the default technical modules and optional technical extensions. On a new, isolated development database, disable automatic installation with Odoo's `skip_auto_install` configuration option (or `--skip-auto-install` for the installation command). Install the listed default roots explicitly, without demo data if desired. Resolve dependencies and inspect the actual installed modules. Do not use this profile to uninstall modules from an existing database. Product modules and bridges must be selected explicitly by the product.
