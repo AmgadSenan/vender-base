@@ -10,6 +10,8 @@ services:
       POSTGRES_PASSWORD: ${VENDER_DB_PASSWORD:-vender}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 5s
@@ -23,17 +25,19 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    ports:
-      - "127.0.0.1:${VENDER_HTTP_PORT:-18069}:8069"
     environment:
       PGHOST: db
       PGPORT: "5432"
       PGUSER: ${VENDER_DB_USER:-vender}
       PGPASSWORD: ${VENDER_DB_PASSWORD:-vender}
     volumes:
-      - ../..:/opt/odoo:ro
+      - ../../odoo-bin:/opt/odoo/odoo-bin:ro
+      - ../../odoo:/opt/odoo/odoo:ro
+      - ../../addons:/opt/odoo/addons:ro
       - ./odoo.conf:/etc/odoo/odoo.conf:ro
       - odoo_data:/var/lib/odoo
+    networks:
+      - internal
     command:
       - -c
       - /etc/odoo/odoo.conf
@@ -44,6 +48,25 @@ services:
       timeout: 5s
       retries: 12
       start_period: 15s
+
+  web:
+    image: ${VENDER_PROXY_IMAGE:-caddy:2.11.7-alpine}
+    restart: unless-stopped
+    depends_on:
+      odoo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${VENDER_HTTP_PORT:-18069}:8080"
+    command:
+      - caddy
+      - reverse-proxy
+      - --from
+      - http://:8080
+      - --to
+      - http://odoo:8069
+    networks:
+      - internal
+      - ingress
 
   init-db:
     image: ${VENDER_RUNTIME_IMAGE:-vender/base-runtime:bae05-offline-qa}
@@ -60,9 +83,14 @@ services:
       VENDER_DB_NAME: ${VENDER_DB_NAME:-vender_base_dev}
       VENDER_TECHNICAL_PROFILE: /opt/odoo/vender/technical-core.json
     volumes:
-      - ../..:/opt/odoo:ro
+      - ../../odoo-bin:/opt/odoo/odoo-bin:ro
+      - ../../odoo:/opt/odoo/odoo:ro
+      - ../../addons:/opt/odoo/addons:ro
+      - ../technical-core.json:/opt/odoo/vender/technical-core.json:ro
       - ./odoo.conf:/etc/odoo/odoo.conf:ro
       - odoo_data:/var/lib/odoo
+    networks:
+      - internal
     entrypoint: ["python3", "-c"]
     command:
       - |
@@ -96,6 +124,12 @@ services:
             cmd.append(f"--load-language={inst['default_language']}")
 
         os.execv(cmd[0], cmd)
+
+networks:
+  internal:
+    internal: true
+  ingress:
+    driver: bridge
 
 volumes:
   postgres_data:

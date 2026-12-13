@@ -1,0 +1,13 @@
+services:
+  odoo:
+    networks:
+      - internal
+      - external
+  init-db:
+    networks:
+      - internal
+      - external
+
+networks:
+  external:
+    driver: bridge

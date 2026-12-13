@@ -8,20 +8,26 @@ Use Odoo's [source installation](https://www.odoo.com/documentation/20.0/adminis
 
 ### Local Docker Compose environment
 
-A minimal local development stack is provided under `vender/dev/` (`vender/dev/compose.yaml` and `vender/dev/odoo.conf`). It runs directly from the repository source mounted read-only at `/opt/odoo` inside the local development runtime (`vender/base-runtime:bae05-offline-qa`, dev-only pending clean runtime acceptance in `#23`) paired with PostgreSQL 17 (`postgres:17.11-bookworm`) and binds Odoo HTTP strictly on `http://127.0.0.1:18069`.
+A minimal local development stack is provided under `vender/dev/` (`vender/dev/compose.yaml`, `vender/dev/compose.external.yaml`, and `vender/dev/odoo.conf`). It mounts only the Odoo runtime source (`odoo-bin`, `odoo/`, `addons/`, `vender/dev/odoo.conf`, and `vender/technical-core.json` for `init-db`) read-only inside the local development runtime (`vender/base-runtime:bae05-offline-qa`, dev-only pending clean runtime acceptance in `#23`) paired with PostgreSQL 17 (`postgres:17.11-bookworm`). `.git`, `vender/dev/.env`, and untracked root files are not mounted.
 
-Because the runtime container executes as non-root UID `100:101` (`odoo:odoo`), ensure the working tree is world-readable if checked out with a restrictive `umask`:
+By default, `db`, `odoo`, and `init-db` run on an isolated `internal: true` Docker network with no outbound external access; the `web` reverse proxy (`caddy:2.11.7-alpine`) bridges `internal` and `ingress` to expose Odoo strictly on host loopback `http://127.0.0.1:18069`.
+
+Because the runtime container executes as non-root UID `100:101` (`odoo:odoo`), ensure only the mounted tracked source files and their directories are readable if checked out with a restrictive `umask` (leaving `.git`, `vender/dev/.env`, and private or untracked local files untouched; grant read access only to any new untracked files you add under `odoo/` or `addons/`):
 
 ```bash
-chmod -R a+rX .
+git ls-files -z -- odoo-bin odoo addons vender/technical-core.json vender/dev/odoo.conf \
+  | xargs -0 chmod a+rX --
+git ls-files -- odoo addons \
+  | awk -F/ '{p=""; for (i=1; i<NF; i++) {p=(p ? p "/" $i : $i); print p}}' \
+  | sort -u | xargs -r -d '\n' chmod a+rx --
 ```
 
-Start PostgreSQL, initialize a fresh database using `vender/technical-core.json`, and launch the persistent server:
+Start PostgreSQL, initialize a fresh database using `vender/technical-core.json`, and launch the persistent stack (`db`, `odoo`, and `web`):
 
 ```bash
 docker compose -f vender/dev/compose.yaml up -d db
 docker compose -f vender/dev/compose.yaml run --rm init-db
-docker compose -f vender/dev/compose.yaml up -d odoo
+docker compose -f vender/dev/compose.yaml up -d
 ```
 
 - Web UI / login: `http://127.0.0.1:18069/web/login` (redirects to `/vender` after login; default Odoo dev credentials `admin` / `admin`).
@@ -31,28 +37,38 @@ docker compose -f vender/dev/compose.yaml up -d odoo
 docker compose -f vender/dev/compose.yaml restart odoo
 ```
 
-- Module updates (XML/data/schema changes):
+- Safe module updates (XML/data/schema changes): stop `odoo` before running `-u` or `-i` so module upgrades never run concurrently against a database served by the running server, then start `odoo` and `web`:
 
 ```bash
+docker compose -f vender/dev/compose.yaml stop odoo
 docker compose -f vender/dev/compose.yaml run --rm odoo -c /etc/odoo/odoo.conf -d vender_base_dev -u <module> --stop-after-init
-docker compose -f vender/dev/compose.yaml restart odoo
+docker compose -f vender/dev/compose.yaml up -d odoo web
 ```
 
-- Native Odoo tests:
+- Safe native Odoo tests (stop `odoo` before running tests against `vender_base_dev`, then start `odoo` and `web`):
 
 ```bash
+docker compose -f vender/dev/compose.yaml stop odoo
 docker compose -f vender/dev/compose.yaml run --rm odoo -c /etc/odoo/odoo.conf -d vender_base_dev --test-tags /web:TestIcons --stop-after-init
 docker compose -f vender/dev/compose.yaml run --rm odoo -c /etc/odoo/odoo.conf -d vender_base_dev -u web --test-tags /web:TestWebController --stop-after-init
+docker compose -f vender/dev/compose.yaml up -d odoo web
 ```
 
-- Optional overrides via environment variables or a local `vender/dev/.env` file (ignored by `.gitignore`): `VENDER_HTTP_PORT` (default `18069`), `VENDER_DB_NAME` (default `vender_base_dev`), `VENDER_DB_USER` (default `vender`), `VENDER_DB_PASSWORD` (default `vender`), `VENDER_RUNTIME_IMAGE`, `VENDER_RUNTIME_PULL_POLICY` (default `never`), `VENDER_POSTGRES_IMAGE`.
+- Explicit opt-in for external connectivity (when a development task requires outbound network access from `odoo` or `init-db`, while keeping `db` on `internal`):
+
+```bash
+docker compose -f vender/dev/compose.yaml -f vender/dev/compose.external.yaml up -d
+```
+
+  Return to the isolated default with `docker compose -f vender/dev/compose.yaml up -d`.
+- Optional overrides via environment variables or a local `vender/dev/.env` file (ignored by `.gitignore`): `VENDER_HTTP_PORT` (default `18069`), `VENDER_DB_NAME` (default `vender_base_dev`), `VENDER_DB_USER` (default `vender`), `VENDER_DB_PASSWORD` (default `vender`), `VENDER_RUNTIME_IMAGE`, `VENDER_RUNTIME_PULL_POLICY` (default `never`), `VENDER_POSTGRES_IMAGE`, `VENDER_PROXY_IMAGE` (default `caddy:2.11.7-alpine`).
 
 #### Known limitations (development only)
 
 - Uses the local development runtime `vender/base-runtime:bae05-offline-qa` pending clean runtime and security validation (`#23`).
 - `watchdog` and `inotify` are not installed in the runtime image, so `--dev=reload` is unavailable; use `docker compose -f vender/dev/compose.yaml restart odoo` after Python edits.
 - Chromium is not installed in the runtime image, so JS browser tour tests cannot execute inside this container.
-- Optional Python packages not installed in `bae05-offline-qa` (such as `phonenumbers` for `phone_validation`) are skipped gracefully at runtime.
+- Optional Python packages not installed in `bae05-offline-qa` (such as `phonenumbers` for `phone_validation`) are skipped gracefully at runtime; tracking the missing `phonenumbers` dependency is deferred to `#23`.
 - `list_db = False` disables the web database manager; manage databases with `init-db`, `psql`, or `odoo-bin`. Default credentials (`admin`/`admin`, `vender`/`vender`) are strictly for loopback local development.
 
 ## Technical profile
