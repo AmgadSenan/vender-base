@@ -19,22 +19,24 @@
     "web",
     "web_tour"
   ],
-  "optional_technical_roots": [
-    "api_doc",
-    "rpc",
-    "base_address_extended",
-    "web_hierarchy",
-    "http_routing",
-    "portal",
-    "auth_oauth",
-    "auth_ldap"
-  ],
   "installation": {
     "skip_auto_install": true,
     "without_demo": true,
     "default_language": "ar_001"
   },
-  "source_policy": "upstream_reference_curated_approved_core",
+  "source_policy": "approved_addon_closure_only",
   "product_policy": "explicit_product_roots_and_closure",
-  "profile_note": "The platform revision identifies the tested source tree before this profile was added."
+  "profile_note": "The platform revision identifies the tested source tree before this profile was added.",
+  "deferred_technical_candidates": [
+    "api_doc",
+    "base_address_extended",
+    "web_hierarchy",
+    "portal",
+    "auth_oauth",
+    "auth_ldap"
+  ],
+  "required_support_addons": {
+    "rpc": "Native server-wide module, loaded at startup without installation",
+    "http_routing": "Native web test helper (MockRequest) required during test discovery; not installed by default"
+  }
 }

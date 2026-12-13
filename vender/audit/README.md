@@ -3,9 +3,13 @@
 Tracking issue: [#30](https://github.com/AmgadSenan/vender-base/issues/30).
 Baseline: `f5cd59fe2e03e77b63770534a230796ebab01704` on `vender/20.0`, checked against the remote on 2026-12-13. No Odoo runtime or addon changes are included.
 
-## Current inventory after VB-02 source exclusions (proposed)
+## Current curated inventory
 
-The checked-in catalog now reflects the curated checkout after removing 11 Odoo subscription/IAP-specific addons. The original 660-row catalog is preserved in Git at the VB-01 merge commit `642229fced8a5f8080efaa77e6e92a5b77d54c58`. The current scan lists 649 source manifests; the approved closure is still 15 and has no missing declared dependencies. Seven reference addons have direct missing dependencies (l10n_fr_pdp, l10n_in, l10n_pk_edi, l10n_pk_edi_pos, sms, test_crm_full, test_website_modules). Their repair is explicitly out of scope until admission. The generator reports unresolved references in the unapproved inventory and fails if an approved dependency is missing. The IAP reverse count after exclusion is only a residual declared-reference signal, not the original full dependency closure.
+The current source retains the 15 default technical roots and two necessary support addons (rpc and http_routing). The other 632 addons from the VB-02 candidate are removed; no standalone test addon is retained. The current CSV is generated from the curated source, not the historical upstream tree. The original 660-addon inventory remains in Git at the VB-01 merge commit, and the intermediate 649-addon inventory is retained in PR #36. See [CURATED_SOURCE.md](CURATED_SOURCE.md).
+
+## Historical intermediate inventory after VB-02 source exclusions
+
+The intermediate catalog in PR #36 reflected the checkout after removing 11 Odoo subscription/IAP-specific addons. The original 660-row catalog is preserved in Git at the VB-01 merge commit `642229fced8a5f8080efaa77e6e92a5b77d54c58`. The current scan lists 649 source manifests; the approved closure is still 15 and has no missing declared dependencies. Seven reference addons have direct missing dependencies (l10n_fr_pdp, l10n_in, l10n_pk_edi, l10n_pk_edi_pos, sms, test_crm_full, test_website_modules). Their repair is explicitly out of scope until admission. The generator reports unresolved references in the unapproved inventory and fails if an approved dependency is missing. The IAP reverse count after exclusion is only a residual declared-reference signal, not the original full dependency closure.
 
 ## Historical reproducible inventory (VB-01 baseline)
 
