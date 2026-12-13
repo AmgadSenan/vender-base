@@ -95,3 +95,33 @@ class TestResConfig(TransactionCase):
         with patch('odoo.addons.base.models.ir_module.IrModuleModule.button_immediate_install', new=just_raise):
             with self.assertRaisesRegex(Exception, "We should not be here."):
                 self.config.execute()
+
+
+@tagged('post_install', '-at_install')
+class TestCuratedSettings(TransactionCase):
+    def test_curated_settings_view_and_save(self):
+        from lxml import etree
+
+        settings = self.env['res.config.settings']
+        view = settings.get_view(
+            self.env.ref('base.res_config_settings_view_form').id, 'form')
+        arch = etree.fromstring(view['arch'].encode())
+        module_fields = set(arch.xpath("//field[starts-with(@name, 'module_')]/@name"))
+        available = set(self.env['ir.module.module'].search([]).mapped('name'))
+        self.assertFalse({field[7:] for field in module_fields} - available)
+        for setting_id in ('company_details_settings', 'active_user_setting',
+                           'access_rights', 'languages_setting',
+                           'vender_currencies_setting', 'document_layout_setting'):
+            self.assertTrue(arch.xpath(f"//setting[@id='{setting_id}']"), setting_id)
+        if 'mail' in self.env.registry._init_modules:
+            for setting_id in ('email_servers_setting', 'email-alias-setting',
+                               'activities_setting', 'mail_templates_setting'):
+                self.assertTrue(arch.xpath(f"//setting[@id='{setting_id}']"), setting_id)
+        if 'portal' in self.env.registry._init_modules:
+            self.assertTrue(arch.xpath("//field[@name='portal_allow_api_keys']"))
+        before = self.env['ir.module.module'].search_read([], ['state'], order='id')
+        values = settings.default_get(list(settings._fields))
+        with patch('odoo.addons.base.models.ir_module.IrModuleModule.button_immediate_install', new=just_raise):
+            result = settings.create(values).execute()
+        self.assertNotEqual(result.get('res_model'), 'base.module.uninstall')
+        self.assertEqual(before, self.env['ir.module.module'].search_read([], ['state'], order='id'))
