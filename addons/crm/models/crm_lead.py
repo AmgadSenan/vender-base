@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from markupsafe import Markup
 
 from odoo import api, fields, models, modules, tools
-from odoo.addons.iap.tools import iap_tools
+from odoo.tools.mail import mail_prepare_for_domain_search
 from odoo.addons.phone_validation.tools import phone_validation
 from odoo.exceptions import UserError, AccessError, ValidationError
 from odoo.fields import Domain
@@ -462,7 +462,7 @@ class CrmLead(models.Model):
     def _compute_email_domain_criterion(self):
         self.email_domain_criterion = False
         for lead in self.filtered('email_normalized'):
-            lead.email_domain_criterion = iap_tools.mail_prepare_for_domain_search(
+            lead.email_domain_criterion = mail_prepare_for_domain_search(
                 lead.email_normalized
             )
 
