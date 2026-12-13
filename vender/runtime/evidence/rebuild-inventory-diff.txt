@@ -1,0 +1,67 @@
+# Vender Base Runtime 20.0 — Uncached-Layer Rebuild Verification & Inventory Comparison
+Rebuild Start UTC : 2026-12-13T14:14:21Z
+Duration          : 1325s (exit code 0)
+Command           : docker build --no-cache --pull=false --progress=plain --target runtime --build-context report_package=/home/amgad/projects/vender-base-package-cache/external/report-package-verified -f vender/runtime/Dockerfile -t vender/base-runtime:20.0-rebuild-check .
+
+## Image Comparison
+Original Image    : vender/base-runtime:20.0
+  ID              : sha256:9e2b61016d3219ad3385ffee5b7208f75db4c090b6ffc3643fba474b9f8499ca
+  Size (bytes)    : 1222212337
+  User            : 100:101
+  RootFS Layers   : 14
+Rebuilt Image     : vender/base-runtime:20.0-rebuild-check (temporary, removed after diff)
+  ID              : sha256:11ff88610098122672393feda681bf29f4d6fb7955dd2bbe08f57be2e6f5afce
+  Size (bytes)    : 1222209474
+  User            : 100:101
+  RootFS Layers   : 14
+Cached-Step Hits  : 0 (0 BuildKit RUN layer cache hits under --no-cache)
+
+## Rebuilt Image Sanity Checks
+  ID=uid=100(odoo) gid=101(odoo) groups=101(odoo)
+  OPT_ODOO_COUNT=0
+  pg_dump (PostgreSQL) 17.12 (Ubuntu 17.12-1.pgdg24.04+1)
+  wkhtmltopdf 0.12.6.1 (with patched qt)
+  rtlcss version: 4.3.0
+
+## APT & npm Cache Mount Behavior Observed in Plain Build Log
+  #10 9.053 Need to get 1161 kB of archives.
+  #13 8.817 Need to get 48.1 MB of archives.
+  #14 401.3 Need to get 12.5 MB/15.4 MB of archives.
+  #14 477.2 Need to get 120 MB/152 MB of archives.
+  #19 41.05 Need to get 10.6 MB of archives.
+  #22 7.554 Need to get 9492 kB/26.8 MB of archives.
+  #19 23.00 Get:6 https://apt.postgresql.org/pub/repos/apt noble-pgdg InRelease [189 kB]
+  #19 25.12 Get:8 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 Packages [1645 kB]
+  #19 46.16 Get:2 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 libpq5 amd64 19.0-2.pgdg24.04+1 [262 kB]
+  #19 47.71 Get:3 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 postgresql-client-common all 297.pgdg24.04+1 [49.0 kB]
+  #19 47.92 Get:4 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 postgresql-client-17 amd64 17.12-1.pgdg24.04+1 [2051 kB]
+  #17 [rtl-builder 4/4] RUN --mount=type=cache,id=vender-base-npm,target=/root/.npm,sharing=locked     npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+  #17 3.396 added 7 packages in 2s
+
+## Inventory File SHA-256 & Line-Count Comparison (/usr/share/vender-runtime/*)
+Overall Result    : ALL_4_IDENTICAL
+- dpkg.tsv: IDENTICAL
+    original (287 lines): 8d3e40029b673b13e8ff59c97fad5bd605ce832e0a4f25ab1534da9761d209f7
+    rebuilt  (287 lines): 8d3e40029b673b13e8ff59c97fad5bd605ce832e0a4f25ab1534da9761d209f7
+- dpkg-source.tsv: IDENTICAL
+    original (228 lines): 3d055ded67d6aae689644391204e31413fde47e524ce12a98a87066bf61c466d
+    rebuilt  (228 lines): 3d055ded67d6aae689644391204e31413fde47e524ce12a98a87066bf61c466d
+- python.json: IDENTICAL
+    original (302 lines): b3b698c5c041e6e20b5d76ef216ded50078b843b8bb6d0825fad5b4d45ac16db
+    rebuilt  (302 lines): b3b698c5c041e6e20b5d76ef216ded50078b843b8bb6d0825fad5b4d45ac16db
+- rtl-package-lock.json: IDENTICAL
+    original (108 lines): e2df60a3a8d50a429e360fdd4b9cd9b37924d66df344cd607f6f6f0459273be2
+    rebuilt  (108 lines): e2df60a3a8d50a429e360fdd4b9cd9b37924d66df344cd607f6f6f0459273be2
+
+## Unified Diff Output
+### dpkg.tsv (IDENTICAL)
+(no differences)
+
+### dpkg-source.tsv (IDENTICAL)
+(no differences)
+
+### python.json (IDENTICAL)
+(no differences)
+
+### rtl-package-lock.json (IDENTICAL)
+(no differences)

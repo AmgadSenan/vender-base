@@ -1,0 +1,210 @@
+python_dist	python_version	dpkg_source	dpkg_source_version	advisory_id	cve_ids	cvss_v3_score	cvss_v3_severity	pypi_fixed_versions	ubuntu_osv_overlap	disposition
+cbor2	5.6.2	cbor2	5.6.2-1build1	GHSA-3c37-wwvx-h642	CVE-2026-26209,PYSEC-2026-2123	7.5	HIGH	5.9.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+cbor2	5.6.2	cbor2	5.6.2-1build1	GHSA-9q9c-vjxh-p795	CVE-2025-64076,PYSEC-2025-238	7.5	HIGH	5.7.1	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+cbor2	5.6.2	cbor2	5.6.2-1build1	GHSA-wcj4-jw5j-44wh	CVE-2025-68131,PYSEC-2025-90		UNKNOWN	5.8.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+cbor2	5.6.2	cbor2	5.6.2-1build1	PYSEC-2025-238	CVE-2025-64076,GHSA-9q9c-vjxh-p795	7.5	HIGH	5.7.1	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+cbor2	5.6.2	cbor2	5.6.2-1build1	PYSEC-2025-90	CVE-2025-68131,GHSA-wcj4-jw5j-44wh	7.5	HIGH	5.8.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+cbor2	5.6.2	cbor2	5.6.2-1build1	PYSEC-2026-2123	CVE-2026-26209,GHSA-3c37-wwvx-h642	7.5	HIGH	5.9.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+certifi	2023.11.17	python-certifi	2023.11.17-1	GHSA-248v-346w-9cwc	CVE-2024-39689,PYSEC-2024-230		UNKNOWN	2024.7.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+certifi	2023.11.17	python-certifi	2023.11.17-1	GHSA-6q48-6c7w-9gw2	CVE-2026-144304,PYSEC-2026-4320		UNKNOWN	2026.10.18	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+certifi	2023.11.17	python-certifi	2023.11.17-1	PYSEC-2024-230	CVE-2024-39689,GHSA-248v-346w-9cwc	7.5	HIGH	2024.7.4;bd8153872e9c6fc98f4023df9c2deaffea2fa463	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+certifi	2023.11.17	python-certifi	2023.11.17-1	PYSEC-2026-4320	CVE-2026-144304,GHSA-6q48-6c7w-9gw2		UNKNOWN	2026.10.18	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	GHSA-3ww4-gg4f-jr7f	CVE-2023-50782,PYSEC-2026-1283	7.5	HIGH	42.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	GHSA-537c-gmf6-5ccf		7.5	HIGH	48.0.1	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	GHSA-6vqw-3v5j-54x4	CVE-2024-26130,PYSEC-2024-225	7.5	HIGH	42.0.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	GHSA-9v9h-cgj8-h64p	CVE-2024-0727,PYSEC-2026-1285	5.5	MEDIUM	42.0.2	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	GHSA-h4gh-qq45-vh27			UNKNOWN	43.0.1	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	GHSA-m959-cc7f-wv43	CVE-2026-34073,PYSEC-2026-35	5.3	MEDIUM	46.0.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	GHSA-r6ph-v2qm-q3c2	CVE-2026-26007,PYSEC-2026-2141		UNKNOWN	46.0.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	PYSEC-2024-225	CVE-2024-26130,GHSA-6vqw-3v5j-54x4	7.5	HIGH	42.0.4;97d231672763cdb5959a3b191e692a362f1b9e55	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	PYSEC-2026-1283	CVE-2023-50782,GHSA-3ww4-gg4f-jr7f	7.5	HIGH	42.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	PYSEC-2026-1285	CVE-2024-0727,GHSA-9v9h-cgj8-h64p	5.5	MEDIUM	42.0.2	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	PYSEC-2026-2141	CVE-2026-26007,GHSA-r6ph-v2qm-q3c2	6.5	MEDIUM	46.0.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	PYSEC-2026-35	CVE-2026-34073,GHSA-m959-cc7f-wv43	5.3	MEDIUM	46.0.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	PYSEC-2026-3553	CVE-2026-69249,GHSA-jwv3-5hgf-82ww		UNKNOWN	49.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+cryptography	41.0.7	python-cryptography	41.0.7-4ubuntu0.4	PYSEC-2026-3554	CVE-2026-69248,GHSA-m2h6-j472-rp4c		UNKNOWN	49.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+h11	0.14.0	python-h11	0.14.0-1ubuntu0.24.04.1	GHSA-vqfr-h8mv-ghfj	CVE-2025-43859,PYSEC-2026-348	9.1	CRITICAL	0.16.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+h11	0.14.0	python-h11	0.14.0-1ubuntu0.24.04.1	PYSEC-2026-348	CVE-2025-43859,GHSA-vqfr-h8mv-ghfj	9.1	CRITICAL	0.16.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+idna	3.6	python-idna	3.6-2ubuntu0.2	GHSA-65pc-fj4g-8rjx	CVE-2026-45409,PYSEC-2026-215	5.3	MEDIUM	3.15	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+idna	3.6	python-idna	3.6-2ubuntu0.2	GHSA-jjg7-2v4v-x38h	CVE-2024-3651,PYSEC-2024-60	6.2	MEDIUM	3.7	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+idna	3.6	python-idna	3.6-2ubuntu0.2	PYSEC-2024-60	CVE-2024-3651,GHSA-jjg7-2v4v-x38h	7.5	HIGH	1d365e17e10d72d0b7876316fc7b9ca0eebdd38d;3.7	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+idna	3.6	python-idna	3.6-2ubuntu0.2	PYSEC-2026-215	CVE-2026-45409,GHSA-65pc-fj4g-8rjx	5.3	MEDIUM	3.15	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	GHSA-cpwx-vrp4-4pq7	CVE-2025-27516,PYSEC-2026-1471		UNKNOWN	3.1.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	GHSA-gmj6-6f8f-6699	CVE-2024-56201,PYSEC-2026-1472	8.8	HIGH	3.1.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	GHSA-h5c8-rqwp-cp95	CVE-2024-22195,PYSEC-2026-1473	5.4	MEDIUM	3.1.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	GHSA-h75v-3vvj-5mfj	CVE-2024-34064,PYSEC-2026-1474	5.4	MEDIUM	3.1.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	GHSA-q2x7-8rv6-6q7h	CVE-2024-56326,PYSEC-2026-1475	7.8	HIGH	3.1.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	PYSEC-2026-1471	CVE-2025-27516,GHSA-cpwx-vrp4-4pq7		UNKNOWN	3.1.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	PYSEC-2026-1472	CVE-2024-56201,GHSA-gmj6-6f8f-6699	8.8	HIGH	3.1.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	PYSEC-2026-1473	CVE-2024-22195,GHSA-h5c8-rqwp-cp95	5.4	MEDIUM	3.1.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	PYSEC-2026-1474	CVE-2024-34064,GHSA-h75v-3vvj-5mfj	5.4	MEDIUM	3.1.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Jinja2	3.1.2	jinja2	3.1.2-1ubuntu1.3	PYSEC-2026-1475	CVE-2024-56326,GHSA-q2x7-8rv6-6q7h	7.8	HIGH	3.1.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+lxml	5.2.1	lxml	5.2.1-1ubuntu0.2	GHSA-vfmq-68hx-4jfw	CVE-2026-41066,PYSEC-2026-87	7.5	HIGH	6.1.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+lxml	5.2.1	lxml	5.2.1-1ubuntu0.2	PYSEC-2026-87	CVE-2026-41066,GHSA-vfmq-68hx-4jfw	7.5	HIGH	6.1.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	GHSA-4jhm-jv67-739f	CVE-2026-49825,PYSEC-2026-2614	8.2	HIGH	0.4.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	GHSA-5gvf-7wqf-r4cv	CVE-2026-141556	4.7	MEDIUM	0.4.7	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	GHSA-5jfw-gq64-q45f	CVE-2024-52595,PYSEC-2024-160	7.7	HIGH	0.4.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	GHSA-hw26-mmpg-fqfg	CVE-2026-28348,PYSEC-2026-2201	6.1	MEDIUM	0.4.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	GHSA-vfhw-gfwp-vxfj	CVE-2026-141555	4.7	MEDIUM	0.4.7	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	GHSA-xvp8-3mhv-424c	CVE-2026-28350,PYSEC-2026-2202	6.1	MEDIUM	0.4.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	PYSEC-2024-160	CVE-2024-52595,GHSA-5jfw-gq64-q45f	6.1	MEDIUM	0.4.0;c5d816f86eb3707d72a8ecf5f3823e0daa1b3808	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	PYSEC-2026-2201	CVE-2026-28348,GHSA-hw26-mmpg-fqfg	6.1	MEDIUM	0.4.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	PYSEC-2026-2202	CVE-2026-28350,GHSA-xvp8-3mhv-424c	6.1	MEDIUM	0.4.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+lxml-html-clean	0.1.1	lxml-html-clean	0.1.1-1	PYSEC-2026-2614	CVE-2026-49825,GHSA-4jhm-jv67-739f	8.2	HIGH	0.4.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pdfminer.six	20221105	pdfminer	20221105+dfsg-1	GHSA-f83h-ghpp-7wcc	CVE-2025-70559,PYSEC-2026-1761	7.8	HIGH	none	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pdfminer.six	20221105	pdfminer	20221105+dfsg-1	GHSA-wf5f-4jwr-ppcp	CVE-2025-64512,PYSEC-2026-1762	8.6	HIGH	none	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pdfminer.six	20221105	pdfminer	20221105+dfsg-1	PYSEC-2026-1761	CVE-2025-70559,GHSA-f83h-ghpp-7wcc	7.8	HIGH	none	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pdfminer.six	20221105	pdfminer	20221105+dfsg-1	PYSEC-2026-1762	CVE-2025-64512,GHSA-wf5f-4jwr-ppcp	8.6	HIGH	none	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-22hg-r758-rrw9	BIT-pillow-2026-112390,CVE-2026-112390		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-24rc-8hj2-v98c	BIT-pillow-2026-96638,CVE-2026-96638	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-254f-3936-288h	BIT-pillow-2026-112391,CVE-2026-112391		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-27h8-gf7j-v5hc	BIT-pillow-2026-112392,CVE-2026-112392,PYSEC-2026-4326		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-332p-7hrc-92wf	BIT-pillow-2026-112393,CVE-2026-112393		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-3j72-p6qg-6xp7	BIT-pillow-2026-96642,CVE-2026-96642,PYSEC-2026-4341		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-44wm-f244-xhp3	BIT-pillow-2024-28219,CVE-2024-28219,PYSEC-2026-1793	6.7	MEDIUM	10.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-4558-3h8r-v8xp	BIT-pillow-2026-112394,CVE-2026-112394,PYSEC-2026-4327		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-45hq-cxwh-f6vc	BIT-pillow-2026-55379,CVE-2026-55379,PYSEC-2026-2255	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-462x-pgg6-55fp	BIT-pillow-2026-112395,CVE-2026-112395	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-4rm8-3hmm-39fg	BIT-pillow-2026-96641,CVE-2026-96641,PYSEC-2026-4340	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-4x4j-2g7c-83w6	BIT-pillow-2026-55798,CVE-2026-55798,PYSEC-2026-2257	4.5	MEDIUM	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-58r4-6rv3-gfh8	BIT-pillow-2026-112397,CVE-2026-112397,PYSEC-2026-4329		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-5x8w-8jj5-q52h	BIT-pillow-2026-112398,CVE-2026-112398,PYSEC-2026-4330		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-5x94-69rx-g8h2	BIT-pillow-2026-54060,CVE-2026-54060,PYSEC-2026-2254	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-5xm2-6676-qcp9	BIT-pillow-2026-112399,CVE-2026-112399		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-62p4-gmf7-7g93	BIT-pillow-2026-54058,CVE-2026-54058,PYSEC-2026-3493		UNKNOWN	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-65qm-jvmh-6pqg	BIT-pillow-2026-112400,CVE-2026-112400		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-6r8x-57c9-28j4	BIT-pillow-2026-59199,CVE-2026-59199,PYSEC-2026-3451	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-74r2-7ff9-mjj2	BIT-pillow-2026-112401,CVE-2026-112401		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-7mwm-ghpf-9vrm	BIT-pillow-2026-112402,CVE-2026-112402,PYSEC-2026-4331		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-8g5g-8vmr-9782	BIT-pillow-2026-112403,CVE-2026-112403,PYSEC-2026-4332		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-8v84-f9pq-wr9x	BIT-pillow-2026-54059,CVE-2026-54059,PYSEC-2026-2253	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-9hw9-ch79-4vh6	BIT-pillow-2026-59205,CVE-2026-59205,PYSEC-2026-3453	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-9v9v-9qvf-h2hj	BIT-pillow-2026-96644,CVE-2026-96644,PYSEC-2026-4343		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-c6hw-5grf-ff96	BIT-pillow-2026-112404,CVE-2026-112404		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-f2g6-542v-9j58	BIT-pillow-2026-112406,CVE-2026-112406		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-fc9g-5qg7-mf45	BIT-pillow-2026-112891,CVE-2026-112891		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-fj7v-r99m-22gq	BIT-pillow-2026-59198,CVE-2026-59198,PYSEC-2026-3494	6.5	MEDIUM	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-g7cr-3p24-7wf7	BIT-pillow-2026-96778,CVE-2026-96778		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-g842-9rc4-69pw	BIT-pillow-2026-96637,CVE-2026-96637,PYSEC-2026-4338		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-gg2r-wvfm-q9rx	BIT-pillow-2026-112892,CVE-2026-112892		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-j4m9-6w36-pw47	BIT-pillow-2026-112893,CVE-2026-112893		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-jg86-v3jv-hrpm	BIT-pillow-2026-112894,CVE-2026-112894		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-jjj6-mw9f-p565	BIT-pillow-2026-59200,CVE-2026-59200,PYSEC-2026-3495	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-mrfp-p49p-3hf2	BIT-pillow-2026-96640,CVE-2026-96640		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-p4wg-p73j-c528	BIT-pillow-2026-112895,CVE-2026-112895		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-p8hx-v2p6-rp84	BIT-pillow-2026-96636,CVE-2026-96636,PYSEC-2026-4337	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-pchr-8j38-3x4p	BIT-pillow-2026-112896,CVE-2026-112896,PYSEC-2026-4334		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-phj9-mv4w-65pm	BIT-pillow-2026-55380,CVE-2026-55380,PYSEC-2026-2256	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-q45j-58j2-45rg	BIT-pillow-2026-112897,CVE-2026-112897		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-r73j-pqj5-w3x7	BIT-pillow-2026-42310,CVE-2026-42310,PYSEC-2026-2874	5.5	MEDIUM	12.2.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-rfgq-q3w2-pmv2	BIT-pillow-2026-112898,CVE-2026-112898		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-vjc4-5qp5-m44j	BIT-pillow-2026-59204,CVE-2026-59204,PYSEC-2026-3496		UNKNOWN	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-vx6w-vv9f-6gvg	BIT-pillow-2026-112899,CVE-2026-112899		UNKNOWN	13.0.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-w889-685w-c8fh	BIT-pillow-2026-112900,CVE-2026-112900		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-wjx4-4jcj-g98j	BIT-pillow-2026-42308,CVE-2026-42308,PYSEC-2026-165	5.5	MEDIUM	12.2.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-wqgw-9xfh-qf2g	BIT-pillow-2026-128066,CVE-2026-128066		UNKNOWN	13.0.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-xcvg-w56q-r89m	BIT-pillow-2026-128067,CVE-2026-128067		UNKNOWN	13.0.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-xgh8-jp6q-p5x8	BIT-pillow-2026-112901,CVE-2026-112901,PYSEC-2026-4335		UNKNOWN	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-xj96-63gp-2gmr	BIT-pillow-2026-59197,CVE-2026-59197,PYSEC-2026-3454	8.2	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	GHSA-xvh5-g6gv-559v	BIT-pillow-2026-112902,CVE-2026-112902,PYSEC-2026-4363		UNKNOWN	13.0.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-165	BIT-pillow-2026-42308,CVE-2026-42308,GHSA-wjx4-4jcj-g98j	5.5	MEDIUM	12.2.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-1793	BIT-pillow-2024-28219,CVE-2024-28219,GHSA-44wm-f244-xhp3	6.7	MEDIUM	10.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-2253	BIT-pillow-2026-54059,CVE-2026-54059,GHSA-8v84-f9pq-wr9x	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-2254	BIT-pillow-2026-54060,CVE-2026-54060,GHSA-5x94-69rx-g8h2	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-2255	BIT-pillow-2026-55379,CVE-2026-55379,GHSA-45hq-cxwh-f6vc	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-2256	BIT-pillow-2026-55380,CVE-2026-55380,GHSA-phj9-mv4w-65pm	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-2257	BIT-pillow-2026-55798,CVE-2026-55798,GHSA-4x4j-2g7c-83w6	4.5	MEDIUM	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-2874	BIT-pillow-2026-42310,CVE-2026-42310,GHSA-r73j-pqj5-w3x7	5.5	MEDIUM	12.2.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-3451	BIT-pillow-2026-59199,CVE-2026-59199,GHSA-6r8x-57c9-28j4	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-3453	BIT-pillow-2026-59205,CVE-2026-59205,GHSA-9hw9-ch79-4vh6	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-3454	BIT-pillow-2026-59197,CVE-2026-59197,GHSA-xj96-63gp-2gmr	8.2	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-3493	BIT-pillow-2026-54058,CVE-2026-54058,GHSA-62p4-gmf7-7g93		UNKNOWN	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-3494	BIT-pillow-2026-59198,CVE-2026-59198,GHSA-fj7v-r99m-22gq	6.5	MEDIUM	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-3495	BIT-pillow-2026-59200,CVE-2026-59200,GHSA-jjj6-mw9f-p565	7.5	HIGH	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-3496	BIT-pillow-2026-59204,CVE-2026-59204,GHSA-vjc4-5qp5-m44j		UNKNOWN	12.3.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4326	BIT-pillow-2026-112392,CVE-2026-112392,GHSA-27h8-gf7j-v5hc	7.5	HIGH	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4327	BIT-pillow-2026-112394,CVE-2026-112394,GHSA-4558-3h8r-v8xp	8.2	HIGH	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4329	BIT-pillow-2026-112397,CVE-2026-112397,GHSA-58r4-6rv3-gfh8	7.5	HIGH	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4330	BIT-pillow-2026-112398,CVE-2026-112398,GHSA-5x8w-8jj5-q52h	9.8	CRITICAL	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4331	BIT-pillow-2026-112402,CVE-2026-112402,GHSA-7mwm-ghpf-9vrm	7.5	HIGH	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4332	BIT-pillow-2026-112403,CVE-2026-112403,GHSA-8g5g-8vmr-9782	9.8	CRITICAL	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4334	BIT-pillow-2026-112896,CVE-2026-112896,GHSA-pchr-8j38-3x4p	7.1	HIGH	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4335	BIT-pillow-2026-112901,CVE-2026-112901,GHSA-xgh8-jp6q-p5x8	7.5	HIGH	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4337	BIT-pillow-2026-96636,CVE-2026-96636,GHSA-p8hx-v2p6-rp84	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4338	BIT-pillow-2026-96637,CVE-2026-96637,GHSA-g842-9rc4-69pw	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4340	BIT-pillow-2026-96641,CVE-2026-96641,GHSA-4rm8-3hmm-39fg	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4341	BIT-pillow-2026-96642,CVE-2026-96642,GHSA-3j72-p6qg-6xp7	6.5	MEDIUM	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4343	BIT-pillow-2026-96644,CVE-2026-96644,GHSA-9v9v-9qvf-h2hj	8.1	HIGH	13.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pillow	10.2.0	pillow	10.2.0-1ubuntu1.5	PYSEC-2026-4363	BIT-pillow-2026-112902,CVE-2026-112902,GHSA-xvh5-g6gv-559v	9.1	CRITICAL	13.0.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-2qm8-x737-gmw5	CVE-2026-119196	7.5	HIGH	0.6.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-8ppf-4f7h-5ppj	CVE-2026-59885,PYSEC-2026-3456	7.5	HIGH	0.6.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-9m75-vc3g-4x39	CVE-2026-119195	7.5	HIGH	0.6.5	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-fm9c-5rcf-2q5p	CVE-2026-119194	7.5	HIGH	0.6.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-hm4w-wwcw-mr6r	CVE-2026-59886,PYSEC-2026-3457	7.5	HIGH	0.6.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-jr27-m4p2-rc6r	CVE-2026-30922,PYSEC-2026-2263	7.5	HIGH	0.6.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-m4p7-r5rc-7g4j	CVE-2026-59884,PYSEC-2026-3455	7.5	HIGH	0.6.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	GHSA-mm57-4v3p-rchx	CVE-2026-119197	7.5	HIGH	0.6.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	PYSEC-2026-2263	CVE-2026-30922,GHSA-jr27-m4p2-rc6r	7.5	HIGH	0.6.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	PYSEC-2026-3455	CVE-2026-59884,GHSA-m4p7-r5rc-7g4j	7.5	HIGH	0.6.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	PYSEC-2026-3456	CVE-2026-59885,GHSA-8ppf-4f7h-5ppj	7.5	HIGH	0.6.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyasn1	0.4.8	pyasn1	0.4.8-4ubuntu0.4	PYSEC-2026-3457	CVE-2026-59886,GHSA-hm4w-wwcw-mr6r	7.5	HIGH	0.6.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyOpenSSL	23.2.0	pyopenssl	23.2.0-1ubuntu0.1	GHSA-5pwr-322w-8jr4	CVE-2026-27459,PYSEC-2026-2269		UNKNOWN	26.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyOpenSSL	23.2.0	pyopenssl	23.2.0-1ubuntu0.1	GHSA-vp96-hxj8-p424	CVE-2026-27448,PYSEC-2026-2268		UNKNOWN	26.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyOpenSSL	23.2.0	pyopenssl	23.2.0-1ubuntu0.1	PYSEC-2026-2268	CVE-2026-27448,GHSA-vp96-hxj8-p424	5.3	MEDIUM	26.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+pyOpenSSL	23.2.0	pyopenssl	23.2.0-1ubuntu0.1	PYSEC-2026-2269	CVE-2026-27459,GHSA-5pwr-322w-8jr4	9.8	CRITICAL	26.0.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+PyPDF2	2.12.1	pypdf2	2.12.1-4	GHSA-4vvm-4w3v-6mr8	CVE-2023-36464,PYSEC-2026-1835,PYSEC-2026-3008	6.2	MEDIUM	none	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+PyPDF2	2.12.1	pypdf2	2.12.1-4	PYSEC-2026-1835	CVE-2023-36464,GHSA-4vvm-4w3v-6mr8,PYSEC-2026-3008	6.2	MEDIUM	3.9.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+python-ldap	3.4.4	python-ldap	3.4.4-1ubuntu0.24.04.1	GHSA-p34h-wq7j-h5v6	CVE-2025-61912,PYSEC-2026-1846		UNKNOWN	3.4.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+python-ldap	3.4.4	python-ldap	3.4.4-1ubuntu0.24.04.1	GHSA-r7r6-cc7p-4v5m	CVE-2025-61911,PYSEC-2026-1847		UNKNOWN	3.4.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+python-ldap	3.4.4	python-ldap	3.4.4-1ubuntu0.24.04.1	PYSEC-2026-1846	CVE-2025-61912,GHSA-p34h-wq7j-h5v6		UNKNOWN	3.4.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+python-ldap	3.4.4	python-ldap	3.4.4-1ubuntu0.24.04.1	PYSEC-2026-1847	CVE-2025-61911,GHSA-r7r6-cc7p-4v5m		UNKNOWN	3.4.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+requests	2.31.0	requests	2.31.0+dfsg-1ubuntu1.2	GHSA-9hjg-9r4m-mvj7	CVE-2024-47081,PYSEC-2026-1872	5.3	MEDIUM	2.32.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+requests	2.31.0	requests	2.31.0+dfsg-1ubuntu1.2	GHSA-9wx4-h78v-vm56	CVE-2024-35195,PYSEC-2026-1873	5.6	MEDIUM	2.32.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+requests	2.31.0	requests	2.31.0+dfsg-1ubuntu1.2	GHSA-gc5v-m9x4-r6x2	CVE-2026-25645,PYSEC-2026-2275	4.4	MEDIUM	2.33.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+requests	2.31.0	requests	2.31.0+dfsg-1ubuntu1.2	PYSEC-2026-1872	CVE-2024-47081,GHSA-9hjg-9r4m-mvj7	5.3	MEDIUM	2.32.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+requests	2.31.0	requests	2.31.0+dfsg-1ubuntu1.2	PYSEC-2026-1873	CVE-2024-35195,GHSA-9wx4-h78v-vm56	5.6	MEDIUM	2.32.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+requests	2.31.0	requests	2.31.0+dfsg-1ubuntu1.2	PYSEC-2026-2275	CVE-2026-25645,GHSA-gc5v-m9x4-r6x2	5.5	MEDIUM	2.33.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+soupsieve	2.5	soupsieve	2.5-1	GHSA-2wc2-fm75-p42x	CVE-2026-49476,PYSEC-2026-3071	7.5	HIGH	2.8.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	GHSA-4j63-6c4x-wfg4	CVE-2026-126192		UNKNOWN	2.10.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	GHSA-6655-6qjp-jx7x	CVE-2026-126191	7.5	HIGH	3.0.2	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	GHSA-7g44-g9rc-x53w	CVE-2026-126193	5.3	MEDIUM	3.0.2	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	GHSA-836r-79rf-4m37	CVE-2026-49477,PYSEC-2026-3072	7.5	HIGH	2.8.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	GHSA-gjv8-xp57-g29c	CVE-2026-86000,PYSEC-2026-4170	5.3	MEDIUM	2.9.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	GHSA-j934-xhv5-fg8f	CVE-2026-85999,PYSEC-2026-4171	5.3	MEDIUM	2.9.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	GHSA-mmhr-3c5m-f64f	CVE-2026-126190	7.5	HIGH	4.0.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	PYSEC-2026-3071	CVE-2026-49476,GHSA-2wc2-fm75-p42x	7.5	HIGH	2.8.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	PYSEC-2026-3072	CVE-2026-49477,GHSA-836r-79rf-4m37	7.5	HIGH	2.8.4	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	PYSEC-2026-4170	CVE-2026-86000,GHSA-gjv8-xp57-g29c	5.3	MEDIUM	2.9.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+soupsieve	2.5	soupsieve	2.5-1	PYSEC-2026-4171	CVE-2026-85999,GHSA-j934-xhv5-fg8f	5.3	MEDIUM	2.9.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-2xpw-w6gg-jr37	CVE-2025-66471,PYSEC-2026-1994		UNKNOWN	2.6.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-34jh-p97f-mpxf	CVE-2024-37891,PYSEC-2026-1995	4.4	MEDIUM	1.26.19;2.2.2	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-38jv-5279-wg99	CVE-2026-21441,PYSEC-2026-1996	7.5	HIGH	2.6.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-8988-9cw3-xx77	CVE-2026-97687,PYSEC-2026-4175		UNKNOWN	2.8.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-gm62-xv2j-4w53	CVE-2025-66418,PYSEC-2026-1998		UNKNOWN	2.6.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-pq67-6m6q-mj2v	CVE-2025-50181,PYSEC-2026-1999	5.3	MEDIUM	2.5.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-qccp-gfcp-xxvc	CVE-2026-44431,PYSEC-2026-141	5.3	MEDIUM	2.7.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	GHSA-vxq7-64xx-v4gw	CVE-2026-97689,PYSEC-2026-4177		UNKNOWN	2.8.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-141	CVE-2026-44431,GHSA-qccp-gfcp-xxvc	5.3	MEDIUM	2.7.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-1994	CVE-2025-66471,GHSA-2xpw-w6gg-jr37		UNKNOWN	2.6.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-1995	CVE-2024-37891,GHSA-34jh-p97f-mpxf	4.4	MEDIUM	1.26.19;2.2.2	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-1996	CVE-2026-21441,GHSA-38jv-5279-wg99	7.5	HIGH	2.6.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-1998	CVE-2025-66418,GHSA-gm62-xv2j-4w53		UNKNOWN	2.6.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-1999	CVE-2025-50181,GHSA-pq67-6m6q-mj2v	5.3	MEDIUM	2.5.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-4175	CVE-2026-97687,GHSA-8988-9cw3-xx77		UNKNOWN	2.8.0	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+urllib3	2.0.7	python-urllib3	2.0.7-1ubuntu0.8	PYSEC-2026-4177	CVE-2026-97689,GHSA-vxq7-64xx-v4gw		UNKNOWN	2.8.0	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	GHSA-29vq-49wr-vm6x	CVE-2026-27199,PYSEC-2026-2320		UNKNOWN	3.1.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	GHSA-2g68-c3qc-8985	CVE-2024-34069,PYSEC-2026-2043	7.5	HIGH	3.0.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	GHSA-87hc-h4r5-73f7	CVE-2026-21860,PYSEC-2026-2044	5.3	MEDIUM	3.1.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	GHSA-f9vj-2wh5-fj8j	CVE-2024-49766,PYSEC-2026-2045		UNKNOWN	3.0.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	GHSA-g6x2-hccm-hh4m	CVE-2026-102598,PYSEC-2026-4312		UNKNOWN	3.1.9	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	GHSA-hgf8-39gv-g3f2	CVE-2025-66221,PYSEC-2026-2046		UNKNOWN	3.1.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	GHSA-q34m-jh98-gwm2	CVE-2024-49767,PYSEC-2026-1860,PYSEC-2026-3417	7.5	HIGH	3.0.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	PYSEC-2026-2043	CVE-2024-34069,GHSA-2g68-c3qc-8985	7.5	HIGH	3.0.3	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	PYSEC-2026-2044	CVE-2026-21860,GHSA-87hc-h4r5-73f7	5.3	MEDIUM	3.1.5	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	PYSEC-2026-2045	CVE-2024-49766,GHSA-f9vj-2wh5-fj8j		UNKNOWN	3.0.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	PYSEC-2026-2046	CVE-2025-66221,GHSA-hgf8-39gv-g3f2		UNKNOWN	3.1.4	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	PYSEC-2026-2320	CVE-2026-27199,GHSA-29vq-49wr-vm6x	5.3	MEDIUM	3.1.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	PYSEC-2026-3417	CVE-2024-49767,GHSA-q34m-jh98-gwm2,PYSEC-2026-1860	7.5	HIGH	3.0.6	not_in_ubuntu_24.04_osv	distro_packaged_verify_ubuntu_backport
+Werkzeug	3.0.1	python-werkzeug	3.0.1-3ubuntu0.2	PYSEC-2026-4312	CVE-2026-102598,GHSA-g6x2-hccm-hh4m		UNKNOWN	3.1.9	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+zeep	4.2.1	python-zeep	4.2.1-2ubuntu1	GHSA-4cc2-g9w2-fhf6	CVE-2026-58501,PYSEC-2026-2323	5.9	MEDIUM	4.3.3	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
+zeep	4.2.1	python-zeep	4.2.1-2ubuntu1	PYSEC-2026-2323	CVE-2026-58501,GHSA-4cc2-g9w2-fhf6	5.9	MEDIUM	4.3.3	open_in_ubuntu_24.04_osv	tracked_in_ubuntu_osv
