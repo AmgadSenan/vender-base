@@ -48,10 +48,12 @@ Source revisions and runtime images evolve on separate lifecycles:
 
 - **Odoo source series**: `20.0` (`MIN_PY_VERSION=(3, 12)`, `MAX_PY_VERSION=(3, 14)`, `MIN_PG_VERSION=16` in `odoo/release.py`).
 - **Database**: PostgreSQL `17` (`postgres:17.11-bookworm`).
-- **Local development runtime**: `vender/base-runtime:bae05-offline-qa` (Python `3.12.3`, non-root UID `100:101`, `wkhtmltopdf 0.12.6.1`, `rtlcss`) — development-only pending `#23`.
-- **Known runtime compatibility gaps deferred to `#23`**:
-  - `bae05-offline-qa` ships `pg_dump`/`psql` `16.15`, which cannot dump a PostgreSQL `17.11` server (`odoo-bin db dump` inside the runtime container fails until `postgresql-client-17` is included in `#23`). Use the `db` container's `pg_dump` / `pg_restore` (`17.11`) as documented in Section 6.
-  - Optional `phonenumbers` is absent in `bae05-offline-qa` (tracked under `#23`); `watchdog`/`inotify` and Chromium are development-only non-goals.
+- **Standard runtimes**:
+  - `vender/base-runtime:20.0` (`runtime` target): Python `3.12.3`, non-root UID `100:101`, `postgresql-client-17` (`17.12`), `phonenumbers` (`8.12.57`), `markdown2`, `wkhtmltopdf 0.12.6.1`, and `rtlcss 4.3.0`.
+  - `vender/base-runtime:20.0-dev` (`dev` target): adds `python3-watchdog` (`3.0.0`) for native `--dev=reload` in local development.
+- **Resolved and remaining boundaries**:
+  - The `#21`/`#22` runtime compatibility gaps (`postgresql-client-17`, `phonenumbers`, `markdown2`, and dev `watchdog`) are resolved in `vender/runtime/Dockerfile` (`#23`).
+  - Browser tour testing (`chromium`) remains excluded from the default images and isolated in [runtime/Dockerfile.browser](runtime/Dockerfile.browser) (see [runtime/BROWSER_TESTS.md](runtime/BROWSER_TESTS.md)). Downstream CI/CD and production hardening remain outside `#23` (`#24`).
 
 ## 5. Module Upgrades and Native Odoo Migrations
 
@@ -92,6 +94,8 @@ PostgreSQL rows (`ir.attachment`) reference content-addressed files in `/var/lib
 
 ### Capture Consistent Backup (Isolated Local Example)
 
+With `postgresql-client-17` (`17.12`) included in `vender/base-runtime:20.0` and `20.0-dev`, native `odoo-bin db dump` produces a combined PostgreSQL 17 dump + filestore ZIP archive directly from the runtime container:
+
 ```bash
 set -euo pipefail
 TARGET_DB=vender_base_dev  # Verify target: isolated local dev database only; never Business/staging/prod
@@ -100,12 +104,9 @@ BACKUP_DIR="/path/to/backups"
 
 docker compose -f vender/dev/compose.yaml stop odoo
 mkdir -p "${BACKUP_DIR}"
-docker compose -f vender/dev/compose.yaml exec -T db pg_dump -U vender -Fc "${TARGET_DB}" > "${BACKUP_DIR}/${TAG}.dump"
-docker compose -f vender/dev/compose.yaml run --rm --no-deps --entrypoint tar odoo -czf - -C /var/lib/odoo/filestore "${TARGET_DB}" > "${BACKUP_DIR}/${TAG}.filestore.tar.gz"
-sha256sum "${BACKUP_DIR}/${TAG}.dump" "${BACKUP_DIR}/${TAG}.filestore.tar.gz" > "${BACKUP_DIR}/${TAG}.sha256"
+docker compose -f vender/dev/compose.yaml run --rm --no-deps -v "${BACKUP_DIR}:/backups" odoo db -c /etc/odoo/odoo.conf dump "${TARGET_DB}" "/backups/${TAG}.zip"
+sha256sum "${BACKUP_DIR}/${TAG}.zip" > "${BACKUP_DIR}/${TAG}.sha256"
 ```
-
-*(Note: Once `#23` provides `postgresql-client-17` in the runtime image, native `odoo-bin db dump` and `odoo-bin db load --force --move` can produce and restore combined zip archives directly from the runtime container.)*
 
 ### Restore Consistent Backup (Isolated Local Example)
 
@@ -119,12 +120,11 @@ BACKUP_DIR="/path/to/backups"
 
 sha256sum -c "${BACKUP_DIR}/${TAG}.sha256"
 docker compose -f vender/dev/compose.yaml stop odoo
-docker compose -f vender/dev/compose.yaml exec -T db dropdb -U vender --if-exists --force "${TARGET_DB}"
-docker compose -f vender/dev/compose.yaml exec -T db createdb -U vender -O vender "${TARGET_DB}"
-docker compose -f vender/dev/compose.yaml exec -T db pg_restore -U vender -d "${TARGET_DB}" --no-owner --exit-on-error < "${BACKUP_DIR}/${TAG}.dump"
-docker compose -f vender/dev/compose.yaml run --rm --no-deps --entrypoint sh odoo -c 'rm -rf "/var/lib/odoo/filestore/$1" && tar -xzf - -C /var/lib/odoo/filestore' sh "${TARGET_DB}" < "${BACKUP_DIR}/${TAG}.filestore.tar.gz"
+docker compose -f vender/dev/compose.yaml run --rm --no-deps -v "${BACKUP_DIR}:/backups:ro" odoo db -c /etc/odoo/odoo.conf load --force --move "${TARGET_DB}" "/backups/${TAG}.zip"
 docker compose -f vender/dev/compose.yaml up -d odoo web
 ```
+
+*(Fallback for raw database-side dumps if needed without zip packaging: `docker compose -f vender/dev/compose.yaml exec -T db pg_dump -U vender -Fc "${TARGET_DB}"` plus `tar` on `/var/lib/odoo/filestore/${TARGET_DB}`, restored fail-closed with `dropdb --if-exists --force`, `createdb`, `pg_restore --exit-on-error`, and `tar -xzf` while `odoo` is stopped.)*
 
 After startup, verify `/web/health?db_server_status=1`, installed module versions, representative records, and attachment payload readability.
 

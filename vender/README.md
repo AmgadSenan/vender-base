@@ -8,7 +8,7 @@ Use Odoo's [source installation](https://www.odoo.com/documentation/20.0/adminis
 
 ### Local Docker Compose environment
 
-A minimal local development stack is provided under `vender/dev/` (`vender/dev/compose.yaml`, `vender/dev/compose.external.yaml`, and `vender/dev/odoo.conf`). It mounts only the Odoo runtime source (`odoo-bin`, `odoo/`, `addons/`, `vender/dev/odoo.conf`, and `vender/technical-core.json` for `init-db`) read-only inside the local development runtime (`vender/base-runtime:bae05-offline-qa`, dev-only pending clean runtime acceptance in `#23`) paired with PostgreSQL 17 (`postgres:17.11-bookworm`). `.git`, `vender/dev/.env`, and untracked root files are not mounted.
+A minimal local development stack is provided under `vender/dev/` (`vender/dev/compose.yaml`, `vender/dev/compose.external.yaml`, and `vender/dev/odoo.conf`). It mounts only the Odoo runtime source (`odoo-bin`, `odoo/`, `addons/`, `vender/dev/odoo.conf`, and `vender/technical-core.json` for `init-db`) read-only inside the standard development runtime (`vender/base-runtime:20.0-dev`, built from [runtime/Dockerfile](runtime/Dockerfile) as documented in [runtime/README.md](runtime/README.md)) paired with PostgreSQL 17 (`postgres:17.11-bookworm`). `.git`, `vender/dev/.env`, and untracked root files are not mounted.
 
 By default, `db`, `odoo`, and `init-db` run on an isolated `internal: true` Docker network with no outbound external access; the `web` reverse proxy (`caddy:2.11.7-alpine`) bridges `internal` and `ingress` to expose Odoo strictly on host loopback `http://127.0.0.1:18069`.
 
@@ -61,15 +61,17 @@ docker compose -f vender/dev/compose.yaml -f vender/dev/compose.external.yaml up
 ```
 
   Return to the isolated default with `docker compose -f vender/dev/compose.yaml up -d`.
-- Optional overrides via environment variables or a local `vender/dev/.env` file (ignored by `.gitignore`): `VENDER_HTTP_PORT` (default `18069`), `VENDER_DB_NAME` (default `vender_base_dev`), `VENDER_DB_USER` (default `vender`), `VENDER_DB_PASSWORD` (default `vender`), `VENDER_RUNTIME_IMAGE`, `VENDER_RUNTIME_PULL_POLICY` (default `never`), `VENDER_POSTGRES_IMAGE`, `VENDER_PROXY_IMAGE` (default `caddy:2.11.7-alpine`).
+- Optional overrides via environment variables or a local `vender/dev/.env` file (ignored by `.gitignore`): `VENDER_HTTP_PORT` (default `18069`), `VENDER_DB_NAME` (default `vender_base_dev`), `VENDER_DB_USER` (default `vender`), `VENDER_DB_PASSWORD` (default `vender`), `VENDER_RUNTIME_IMAGE` (default `vender/base-runtime:20.0-dev`), `VENDER_RUNTIME_PULL_POLICY` (default `never`), `VENDER_DEV_MODE` (set e.g. to `reload` for native `watchdog` auto-reload on Python edits), `VENDER_POSTGRES_IMAGE`, `VENDER_PROXY_IMAGE` (default `caddy:2.11.7-alpine`).
 
 #### Known limitations (development only)
 
-- Uses the local development runtime `vender/base-runtime:bae05-offline-qa` pending clean runtime and security validation (`#23`).
-- `watchdog` and `inotify` are not installed in the runtime image, so `--dev=reload` is unavailable; use `docker compose -f vender/dev/compose.yaml restart odoo` after Python edits.
-- Chromium is not installed in the runtime image, so JS browser tour tests cannot execute inside this container.
-- Optional Python packages not installed in `bae05-offline-qa` (such as `phonenumbers` for `phone_validation`) are skipped gracefully at runtime; tracking the missing `phonenumbers` dependency is deferred to `#23`.
+- Browser tour tests are excluded from the default runtime (`vender/base-runtime:20.0` / `20.0-dev`); an optional test-only Chrome image is defined in [runtime/Dockerfile.browser](runtime/Dockerfile.browser) (see [runtime/BROWSER_TESTS.md](runtime/BROWSER_TESTS.md)).
+- `postgresql-client-17` (`pg_dump`/`psql` `17.12`), `phonenumbers` (`8.12.57`), `markdown2`, and dev-only `python3-watchdog` (`3.0.0`) are included in the standard runtime targets (`20.0` / `20.0-dev`); downstream CI/CD and production hardening remain scoped outside `#23` (`#24`).
 - `list_db = False` disables the web database manager; manage databases with `init-db`, `psql`, or `odoo-bin`. Default credentials (`admin`/`admin`, `vender`/`vender`) are strictly for loopback local development.
+
+## Runtime
+
+See [runtime/README.md](runtime/README.md) for the clean source-independent runtime definition (`runtime` and `dev` targets), [runtime/SECURITY_VALIDATION.md](runtime/SECURITY_VALIDATION.md) for rebuildability, compatibility, dependency inventory, and OSV vulnerability validation, and [runtime/BROWSER_TESTS.md](runtime/BROWSER_TESTS.md) for optional browser testing.
 
 ## Development and release lifecycle
 

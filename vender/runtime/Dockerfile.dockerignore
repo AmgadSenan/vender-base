@@ -1,0 +1,12 @@
+**
+!setup/
+!setup/debinstall.sh
+!debian/
+!debian/control
+!vender/
+!vender/runtime/
+!vender/runtime/Dockerfile
+!vender/runtime/entrypoint.sh
+!vender/runtime/pgdg.asc
+!vender/runtime/package.json
+!vender/runtime/package-lock.json
