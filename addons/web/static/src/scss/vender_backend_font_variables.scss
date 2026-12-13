@@ -1,0 +1,6 @@
+// Issue #63: backend-only typography via Odoo 20's official Sass helper layer.
+// Prepend to web._assets_backend_helpers, before bootstrap_overridden.scss.
+// Reuse Odoo's existing font stacks (including Unicode Noto support) as
+// fallbacks; do not touch code/monospace or icon-font declarations.
+$o-font-family-sans-serif: join(("Tajawal",), $o-font-family-sans-serif, comma);
+$o-headings-font-family: join(("Tajawal",), $o-headings-font-family, comma);

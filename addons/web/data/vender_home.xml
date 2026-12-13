@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vender Home records are owned by native web, not by a bridge addon.
+         Preserve the Odoo action manager and root-menu ACL semantics. -->
+    <record id="action_home" model="ir.actions.client">
+        <field name="name">Home</field>
+        <field name="tag">web.vender_home</field>
+        <field name="target">main</field>
+        <field name="path">menu</field>
+    </record>
+    <menuitem id="menu_home" name="Home" action="action_home"
+              groups="base.group_user" sequence="-100"/>
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="web_icon">web,static/img/vender/apps/apps.svg</field>
+    </record>
+    <record id="base.menu_administration" model="ir.ui.menu">
+        <field name="web_icon">web,static/img/vender/apps/settings.svg</field>
+    </record>
+</odoo>

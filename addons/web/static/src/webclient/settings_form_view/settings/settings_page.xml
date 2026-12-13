@@ -2,11 +2,13 @@
 <templates xml:space="preserve">
     <t t-name="web.SettingsPage">
         <div class="o_setting_container">
-            <t t-if="this.uiService.isSmall">
-                <t t-call="web.SettingsPage.SidePanel.Small"/>
-            </t>
-            <t t-else="">
-                <t t-call="web.SettingsPage.SidePanel.Regular"/>
+            <t t-if="this.hasMultipleModules">
+                <t t-if="this.uiService.isSmall">
+                    <t t-call="web.SettingsPage.SidePanel.Small"/>
+                </t>
+                <t t-else="">
+                    <t t-call="web.SettingsPage.SidePanel.Regular"/>
+                </t>
             </t>
             <div class="settings border border-bottom-0 rounded-4 rounded-bottom-0 mx-3" t-ref="this.settingsRef">
                 <t t-call-slot="NoContentHelper" t-if="this.props.slots['NoContentHelper'].isVisible"/>

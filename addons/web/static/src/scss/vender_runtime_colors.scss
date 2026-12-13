@@ -1,0 +1,33 @@
+// Read-only semantic runtime tokens. Native Odoo components remain driven by
+// compiled Sass variables above; these tokens are for future scoped extensions.
+// No component selectors, login form replacement, or dark-mode behavior here.
+:root {
+    --vender-canvas: #{$vender-canvas};
+    --vender-surface: #{$vender-surface};
+    --vender-subtle: #{$vender-subtle};
+    --vender-overlay: #{$vender-overlay};
+    --vender-text: #{$vender-text};
+    --vender-secondary: #{$vender-secondary};
+    --vender-muted: #{$vender-muted};
+    --vender-brand: #{$vender-brand};
+    --vender-primary: #{$vender-primary};
+    --vender-primary-hover: #{$vender-primary-hover};
+    --vender-on-primary: #{$vender-on-primary};
+    --vender-link: #{$vender-link};
+    --vender-selected: #{$vender-selected};
+    --vender-selected-text: #{$vender-selected-text};
+    --vender-border: #{$vender-border};
+    --vender-control: #{$vender-control};
+    --vender-success: #{$vender-success};
+    --vender-success-bg: #{$vender-success-bg};
+    --vender-warning: #{$vender-warning};
+    --vender-warning-bg: #{$vender-warning-bg};
+    --vender-danger: #{$vender-danger};
+    --vender-danger-bg: #{$vender-danger-bg};
+    --vender-info: #{$vender-info};
+    --vender-info-bg: #{$vender-info-bg};
+    --vender-navbar-bg: #{$vender-navbar-bg};
+    --vender-navbar-text: #{$vender-navbar-text};
+    --vender-navbar-hover: #{$vender-navbar-hover};
+    --vender-navbar-border: #{$vender-navbar-border};
+}

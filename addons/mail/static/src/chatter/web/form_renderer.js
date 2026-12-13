@@ -1,9 +1,10 @@
 import { AttachmentView } from "@mail/core/common/attachment_view";
 import { Chatter } from "@mail/chatter/web_portal_project/chatter";
 
-import { onMounted, onWillUnmount, signal, types } from "@odoo/owl";
+import { onMounted, onWillUnmount, signal, types, useEffect } from "@odoo/owl";
 
 import { browser } from "@web/core/browser/browser";
+import { _t } from "@web/core/l10n/translation";
 import { SIZES } from "@web/core/ui/ui_utils";
 import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
@@ -27,9 +28,46 @@ patch(FormRenderer.prototype, {
         this.uiService = useService("ui");
         this.mailPopoutService = useService("mail.popout");
 
+        // Native bottom chatter is unchanged. Only aside chatter gets a toggle.
+        this.venderChatterOpen = signal(false);
+        this.venderChatterLabels = {
+            open: _t("Open chatter"),
+            close: _t("Close chatter"),
+            heading: _t("Chatter"),
+        };
+        useEffect(() => {
+            // Reset only when the record identity changes, not on other updates.
+            const recordId = this.props.record.resId;
+            if (this.venderChatterRecordId !== recordId) {
+                this.venderChatterRecordId = recordId;
+                this.venderChatterOpen.set(false);
+            }
+        });
+        this.onVenderChatterKeydown = (event) => {
+            if (event.key === "Escape" && this.venderChatterOpen()) {
+                if (event.target.closest(".modal, .o_dialog, .o-dropdown--menu")) {
+                    return;
+                }
+                this.closeVenderChatter(true);
+            }
+        };
+        onMounted(() => browser.addEventListener("keydown", this.onVenderChatterKeydown));
+        onWillUnmount(() => browser.removeEventListener("keydown", this.onVenderChatterKeydown));
+
         this.onResize = useDebounced(() => render(this), 200);
         onMounted(() => browser.addEventListener("resize", this.onResize));
         onWillUnmount(() => browser.removeEventListener("resize", this.onResize));
+    },
+    toggleVenderChatter() {
+        this.venderChatterOpen.set(!this.venderChatterOpen());
+    },
+    closeVenderChatter(restoreFocus = false) {
+        this.venderChatterOpen.set(false);
+        if (restoreFocus) {
+            browser.requestAnimationFrame(() => {
+                this.rootRef()?.querySelector(".o-vender-chatter-toggle")?.focus();
+            });
+        }
     },
     /**
      * @returns {boolean}

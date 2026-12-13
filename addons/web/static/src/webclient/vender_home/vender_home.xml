@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web.VenderHomeLauncher">
+        <main class="vender_home">
+            <div class="vender_home_content">
+                <div class="vender_home_header">
+                    <div>
+                        <h1 class="vender_home_title" t-out="this.labels.title"/>
+                        <p class="vender_home_subtitle" t-out="this.labels.subtitle"/>
+                    </div>
+                    <div class="vender_home_search" role="search">
+                        <label class="visually-hidden" for="vender_home_search" t-out="this.labels.search"/>
+                        <i class="oi" data-icon="search" aria-hidden="true"/>
+                        <input id="vender_home_search" type="search" autocomplete="off"
+                               t-att-placeholder="this.labels.search"
+                               t-att-aria-label="this.labels.search"
+                               t-att-value="this.state.query" t-on-input="ev => this.onSearch(ev)"
+                               t-on-keydown="ev => this.onSearchKeydown(ev)"/>
+                        <button t-if="this.state.query" type="button" class="vender_home_search_clear"
+                                t-att-aria-label="this.labels.clearSearch"
+                                t-on-click="() => this.clearSearch()">
+                            <i class="oi" data-icon="close" aria-hidden="true"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="vender_home_apps" role="list">
+                    <t t-foreach="this.apps" t-as="app" t-key="app.id">
+                        <div class="vender_home_item" role="listitem">
+                            <button class="vender_home_app" type="button"
+                                    t-att-data-menu-xmlid="app.xmlid"
+                                    t-on-click="() => this.openApp(app)">
+                                <span class="vender_home_icon" aria-hidden="true">
+                                    <img t-if="app.webIconData" t-att-src="app.webIconData" alt=""/>
+                                    <i t-elif="app.webIcon" class="oi oi-3x"
+                                       t-att-data-icon="app.webIcon.split(',')[0]"
+                                       t-att-style="'color:' + app.webIcon.split(',')[1]"/>
+                                    <span t-else="" t-out="app.name.slice(0, 1)"/>
+                                </span>
+                                <span class="vender_home_name" t-out="app.name"/>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+                <p t-if="!this.apps.length" class="vender_home_empty" role="status">
+                    <t t-out="this.hasSearch ? this.labels.noResults : this.labels.empty"/>
+                </p>
+            </div>
+        </main>
+    </t>
+</templates>

@@ -1,0 +1,126 @@
+// Odoo dark assets insert this source directly after web's Vender light
+// palette, before the upstream Bootstrap variables are computed.
+// Semantic values follow the former amg_web dark palette; no component rules.
+$vender-canvas: #0c131d;
+$vender-surface: #131c27;
+$vender-subtle: #1c2633;
+$vender-overlay: #253140;
+$vender-text: #f7f8fa;
+$vender-secondary: #c9cfd8;
+$vender-muted: #a2adbb;
+$vender-brand: #e2ecf8;
+$vender-primary: #a6c8f5;
+$vender-primary-hover: #c7dbf3;
+$vender-on-primary: #101d32;
+$vender-link: #a6c8f5;
+$vender-selected: #182d4b;
+$vender-selected-text: #e2ecf8;
+$vender-border: #465365;
+$vender-control: #7a8797;
+$vender-success: #7dd7a5;
+$vender-success-bg: #142e23;
+$vender-warning: #f0cf78;
+$vender-warning-bg: #352a14;
+$vender-danger: #f3a0a7;
+$vender-danger-bg: #3b2028;
+$vender-info: #91caec;
+$vender-info-bg: #192f43;
+$vender-navbar-bg: #131c27;
+$vender-navbar-text: #f7f8fa;
+$vender-navbar-hover: #1c2633;
+$vender-navbar-border: #465365;
+
+
+// Bootstrap's native <mark> is used by Odoo 20's debug-mode database badge
+// in web.UserMenu, and by highlighted text elsewhere. Its default yellow
+// background clashes with the navigation text; use Vender's semantic pair.
+$mark-bg: $vender-selected;
+$mark-color: $vender-selected-text;
+
+// Odoo 20 components use the central gray scale for muted surfaces,
+// input placeholders, secondary buttons and menus. Keep its ordering semantic
+// (100 = subtle surface, 900 = brightest foreground) in dark mode.
+$o-gray-100: #1c2633;
+$o-gray-200: #253140;
+$o-gray-300: #354456;
+$o-gray-400: #465365;
+$o-gray-500: #7a8797;
+$o-gray-600: #a2adbb;
+$o-gray-700: #c9cfd8;
+$o-gray-800: #e2ecf8;
+$o-gray-900: #f7f8fa;
+
+
+// Bootstrap's built-in light-mode defaults stay white unless overridden.
+// Configure shared surface and foreground tokens before its CSS is compiled.
+// These affect user/app menus, select menus, dialogs, popovers and tooltips.
+$dropdown-bg: $vender-surface;
+$dropdown-color: $vender-text;
+$dropdown-border-color: $vender-border;
+$dropdown-link-color: $vender-text;
+$dropdown-link-hover-color: $vender-text;
+$dropdown-link-hover-bg: $vender-overlay;
+$dropdown-link-active-color: $vender-selected-text;
+$dropdown-link-active-bg: $vender-selected;
+$dropdown-link-disabled-color: $vender-muted;
+$dropdown-header-color: $vender-secondary;
+$popover-bg: $vender-surface;
+$popover-body-color: $vender-text;
+$popover-header-bg: $vender-subtle;
+$popover-header-color: $vender-text;
+$popover-border-color: $vender-border;
+$tooltip-bg: $vender-overlay;
+$tooltip-color: $vender-text;
+$nav-tabs-link-active-bg: $vender-surface;
+$nav-tabs-link-active-color: $vender-text;
+$nav-tabs-border-color: $vender-border;
+$nav-tabs-link-hover-border-color: $vender-border;
+$input-bg: $vender-subtle;
+$input-color: $vender-text;
+$input-border-color: $vender-border;
+$input-placeholder-color: $vender-muted;
+$input-disabled-bg: $vender-overlay;
+$form-select-bg: $vender-subtle;
+$form-select-color: $vender-text;
+$form-select-border-color: $vender-border;
+$toast-background-color: $vender-surface;
+$toast-header-background-color: $vender-subtle;
+$toast-color: $vender-text;
+$toast-header-color: $vender-text;
+$modal-content-bg: $vender-surface;
+$modal-content-color: $vender-text;
+$btn-close-color: $vender-secondary;
+$btn-close-opacity: 0.85;
+$btn-close-hover-opacity: 1;
+
+// Override the previously assigned light Odoo variables before the standard
+// upstream Sass bundles are compiled. Keep Odoo's component geometry intact.
+$o-community-color: $vender-navbar-bg;
+$o-brand-odoo: $vender-navbar-bg;
+$o-brand-primary: $vender-primary;
+$o-brand-secondary: $vender-secondary;
+$o-brand-lightsecondary: $vender-subtle;
+$o-action: $vender-primary;
+$o-main-text-color: $vender-text;
+$o-main-headings-color: $vender-text;
+$o-main-color-muted: $vender-muted;
+$o-main-link-color: $vender-link;
+$o-border-color: $vender-border;
+$o-view-background-color: $vender-surface;
+$o-webclient-background-color: $vender-canvas;
+$o-webclient-color-scheme: dark;
+$o-component-active-color: $vender-selected-text;
+$o-component-active-bg: $vender-selected;
+$o-component-active-border: $vender-primary;
+$o-list-group-active-color: $vender-selected-text;
+$o-list-group-active-bg: $vender-selected;
+$o-success: $vender-success;
+$o-info: $vender-info;
+$o-warning: $vender-warning;
+$o-danger: $vender-danger;
+$o-theme-text-colors: (
+    "success": $vender-success,
+    "info": $vender-info,
+    "warning": $vender-warning,
+    "danger": $vender-danger,
+);

@@ -10,6 +10,7 @@ import { rpcBus } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { ActionContainer } from "@web/webclient/actions/action_container";
+import { clearUncommittedChanges } from "@web/webclient/actions/action_plugin";
 import { NavBar } from "@web/webclient/navbar/navbar";
 
 export class WebClient extends Component {
@@ -65,6 +66,8 @@ export class WebClient extends Component {
             this.env.bus.trigger("WEB_CLIENT_READY");
         });
         useListener(window, "click", this.onGlobalClick.bind(this), { capture: true });
+        // Use native action navigation with the same dirty-form guard on /vender links.
+        useListener(window, "click", this.onVenderBrandedLink.bind(this));
         this.serviceWorkerActivationResolvers = Promise.withResolvers();
         this.serviceWorkerIsActivated = this.serviceWorkerActivationResolvers.promise;
         onWillStart(this.registerServiceWorker);
@@ -170,17 +173,62 @@ export class WebClient extends Component {
         }
     }
 
+    async onVenderBrandedLink(ev) {
+        if (
+            ev.defaultPrevented || ev.button !== 0 ||
+            ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey ||
+            ev.target.closest("[contenteditable]")
+        ) {
+            return;
+        }
+        const a = ev.target.closest("a[href]");
+        const href = a?.getAttribute("href");
+        if (!href || href.startsWith("#") || a.hasAttribute("download") ||
+            (a.target && a.target !== "_self")) {
+            return;
+        }
+        let destination;
+        try {
+            destination = new URL(a.href);
+        } catch {
+            return;
+        }
+        const isBackendLink = ["/vender", "/odoo"].some(
+            (prefix) => destination.pathname === prefix ||
+                destination.pathname.startsWith(`${prefix}/`)
+        );
+        if (destination.origin !== window.location.origin || !isBackendLink) {
+            return;
+        }
+        ev.preventDefault();
+        const initialURL = window.location.href;
+        if (!(await clearUncommittedChanges(this.env.bus)) ||
+            window.location.href !== initialURL) {
+            return;
+        }
+        const destinationState = router.urlToState(destination);
+        const loaded = await this.actionService.loadState(destinationState);
+        if (!loaded) {
+            await this._loadDefaultApp();
+        }
+    }
+
     registerServiceWorker() {
         if (navigator.serviceWorker) {
             navigator.serviceWorker
-                .register("/web/service-worker.js", { scope: "/odoo" })
+                .register("/web/service-worker.js", { scope: "/vender" })
                 .then((registration) => {
+                    // A browser environment with service workers explicitly blocked
+                    // may resolve register() without a registration object.
+                    if (!registration) {
+                        return;
+                    }
                     if (registration.active && registration.active.state === "activated") {
                         this.serviceWorkerActivationResolvers.resolve();
                     } else {
                         const sw =
                             registration.installing || registration.waiting || registration.active;
-                        sw.addEventListener("statechange", (e) => {
+                        sw?.addEventListener("statechange", (e) => {
                             if (e.target.state === "activated") {
                                 this.serviceWorkerActivationResolvers.resolve();
                             }

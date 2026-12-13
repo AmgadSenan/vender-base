@@ -3,6 +3,133 @@
 
   <t t-name="web.NavBar">
     <header class="o_navbar" t-ref="this.root">
+      <!-- Vender's direct web shell, with native Odoo fallback when UX is absent. -->
+      <t t-if="this.venderHomeMenu">
+            <nav class="o_main_navbar d-print-none" data-command-category="disabled">
+                <button class="vender_shell_mobile_trigger" type="button" aria-controls="vender_shell_sidebar"
+                        t-att-aria-label="this.venderSidebarLabels.open"
+                        t-att-aria-expanded="this.venderSidebar.mobileOpen"
+                        t-on-click="() => this.toggleVenderMobileSidebar()">
+                    <i class="oi" data-icon="menu" aria-hidden="true"/>
+                </button>
+                <div class="o_navbar_breadcrumbs d-contents"/>
+            </nav>
+            <aside id="vender_shell_sidebar" class="vender_shell_sidebar d-print-none"
+                   t-att-role="this.venderSidebar.mobileOpen ? 'dialog' : 'complementary'"
+                   t-att-aria-modal="this.venderSidebar.mobileOpen ? 'true' : undefined"
+                   t-on-keydown="ev => this.onVenderSidebarKeydown(ev)"
+                   t-att-class="{'is-collapsed': this.venderSidebar.collapsed, 'is-mobile-open': this.venderSidebar.mobileOpen}"
+                   t-att-aria-label="this.venderSidebarLabels.sections">
+                <header class="vender_shell_header">
+                    <div class="vender_shell_identity_row">
+                        <a t-if="this.venderHomeMenu" t-att-href="this.venderHomeHref"
+                           class="vender_shell_app_home"
+                           t-att-aria-label="this.venderSidebarLabels.home"
+                           t-att-title="this.venderSidebarLabels.home"
+                           t-on-click.prevent="() => this.selectVenderSidebarMenu(this.venderHomeMenu)">
+                            <span class="vender_shell_identity_default">
+                                <span t-if="this.venderHeaderApp?.webIconData" class="vender_shell_appicon">
+                                    <img t-att-src="this.venderHeaderApp.webIconData" alt=""/>
+                                </span>
+                                <i t-elif="this.venderHeaderApp?.webIcon" class="oi vender_shell_appicon"
+                                   t-att-data-icon="this.venderHeaderApp.webIconClass"
+                                   t-att-style="'color:' + this.venderHeaderApp.webIconColor" aria-hidden="true"/>
+                                <span t-elif="!this.venderHeaderApp" class="vender_shell_appicon">
+                                    <img src="/web/static/img/vender/vender-mark.svg" alt=""/>
+                                </span>
+                                <i t-else="" class="oi vender_shell_appicon" data-icon="home" aria-hidden="true"/>
+                                <span class="vender_shell_identity_name"
+                                      t-out="this.venderHeaderApp?.name || this.venderSidebarLabels.home"/>
+                            </span>
+                            <span class="vender_shell_identity_hover" aria-hidden="true">
+                                <i class="oi vender_shell_appicon" data-icon="home"/>
+                                <span class="vender_shell_identity_name" t-out="this.venderSidebarLabels.home"/>
+                            </span>
+                        </a>
+                        <button type="button" class="vender_shell_collapse"
+                                t-att-aria-label="this.venderSidebarLabels.collapse"
+                                t-att-title="this.venderSidebarLabels.collapse"
+                                t-on-click="() => this.toggleVenderSidebar()">
+                            <svg class="vender_shell_collapse_icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="2"
+                                      fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M9 3v18m9-12-3 3 3 3" fill="none"
+                                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="vender_shell_mobile_close"
+                                t-att-aria-label="this.venderSidebarLabels.close"
+                                t-on-click="() => this.closeVenderMobileSidebar(true)">
+                            <i class="oi" data-icon="close" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <button type="button" class="vender_shell_back"
+                            t-att-title="this.venderSidebarLabels.back"
+                            t-att-aria-label="this.venderSidebarLabels.back"
+                            t-att-disabled="!this.venderCanGoBack"
+                            t-on-click="() => this.goVenderBack()">
+                        <svg class="vender_shell_back_icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor"
+                                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="vender_shell_back_label" t-out="this.venderSidebarLabels.back"/>
+                    </button>
+                </header>
+                <button type="button" class="vender_shell_edge_expand"
+                        t-att-title="this.venderSidebarLabels.expand"
+                        t-att-aria-label="this.venderSidebarLabels.expand"
+                        t-on-click="() => this.toggleVenderSidebar()">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m14 6-6 6 6 6" fill="none" stroke="currentColor"
+                              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <nav class="vender_shell_navigation" t-att-aria-label="this.venderSidebarLabels.sections"
+                     t-on-click="ev => this.onVenderSidebarNavigationClick(ev)">
+                    <t t-if="this.venderHeaderApp">
+                        <ul class="vender_shell_sections">
+                            <t t-foreach="this.currentAppSections" t-as="section" t-key="section.id">
+                                <t t-call="web.VenderSidebarMenuSection" section="section" depth="0"/>
+                            </t>
+                        </ul>
+                    </t>
+                </nav>
+                <div class="vender_shell_bottom">
+                    <!-- Render each original Odoo Systray Component exactly once,
+                         including user account, activities, notifications and debug. -->
+                    <div class="o_menu_systray vender_shell_systray" role="menu">
+                        <t t-foreach="this.systrayItems" t-as="item" t-key="item.key">
+                            <!-- Odoo's mobile BurgerMenu duplicates Vender's drawer,
+                                 account actions and app navigation. Keep the
+                                 original registry untouched; omit only its
+                                 redundant rendering in Vender's systray. -->
+                            <t t-if="item.key !== 'burger_menu'">
+                            <div t-att-data-index="item.index"/>
+                            <div class="vender_shell_systray_item"
+                                 t-on-click.capture="ev => this.onVenderSystrayClick(ev)"
+                                 t-att-class="{'is-utility': item.key === 'mail.messaging_menu' || item.key === 'mail.activity_menu'}">
+                                <div class="vender_shell_systray_component">
+                                    <ErrorHandler onError="error => this.handleItemError(error, item)">
+                                        <t t-component="item.Component" t-props="item.props"/>
+                                    </ErrorHandler>
+                                </div>
+                                <span t-if="item.key === 'mail.messaging_menu' || item.key === 'mail.activity_menu'"
+                                      class="vender_shell_utility_label"
+                                      t-out="item.key === 'mail.messaging_menu' ? this.venderSidebarLabels.messages : this.venderSidebarLabels.activities"/>
+                            </div>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </aside>
+            <div t-if="this.venderSidebar.flyoutId !== null"
+                 class="vender_shell_flyout_scrim d-print-none"
+                 t-on-click="() => this.closeVenderFlyout()"/>
+            <div t-if="this.venderSidebar.mobileOpen" class="vender_shell_scrim d-print-none"
+                 t-on-click="() => this.closeVenderMobileSidebar(true)"/>
+
+      </t>
+      <t t-else="">
       <nav
         class="o_main_navbar d-print-none"
         data-command-category="disabled"
@@ -37,6 +164,7 @@
           </t>
         </div>
       </nav>
+      </t>
     </header>
   </t>
 

@@ -1,0 +1,70 @@
+// Vender semantic palette, adapted from Odoo 19 amg_web/static/src/shared.scss.
+// Single Sass source of truth for the central Odoo/Bootstrap theme and CSS tokens.
+// Keep spacing, fonts, component states and dark-mode overrides in later issues.
+$vender-canvas: #f7f8fa;
+$vender-surface: #ffffff;
+$vender-subtle: #f0f2f5;
+$vender-overlay: #ffffff;
+$vender-text: #1c2633;
+$vender-secondary: #465365;
+$vender-muted: #5e6b7c;
+$vender-brand: #182d4b;
+$vender-primary: #203b63;
+$vender-primary-hover: #182d4b;
+$vender-on-primary: #ffffff;
+$vender-link: #375e8c;
+$vender-selected: #e2ecf8;
+$vender-selected-text: #182d4b;
+$vender-border: #e2e5ea;
+$vender-control: #5e6b7c;
+$vender-success: #176442;
+$vender-success-bg: #eaf6ee;
+$vender-warning: #805600;
+$vender-warning-bg: #fff5d6;
+$vender-danger: #a72d36;
+$vender-danger-bg: #fdedef;
+$vender-info: #245f82;
+$vender-info-bg: #eaf4fc;
+$vender-navbar-bg: #182d4b;
+$vender-navbar-text: #ffffff;
+$vender-navbar-hover: #203b63;
+$vender-navbar-border: #5e7290;
+
+
+// Bootstrap's native <mark> is used by Odoo 20's debug-mode database badge
+// in web.UserMenu, and by highlighted text elsewhere. Its default yellow
+// background clashes with the navigation text; use Vender's semantic pair.
+$mark-bg: $vender-selected;
+$mark-color: $vender-selected-text;
+
+// Odoo 20 official central Sass hooks are declared !default upstream.
+// Built into the Vender-owned web module itself before Odoo's central
+// primary_variables.scss; no external asset inheritance is required.
+$o-community-color: $vender-brand;
+$o-brand-odoo: $vender-brand;
+$o-brand-primary: $vender-primary;
+$o-brand-secondary: $vender-secondary;
+$o-brand-lightsecondary: $vender-subtle;
+$o-action: $vender-primary;
+$o-main-text-color: $vender-text;
+$o-main-headings-color: $vender-text;
+$o-main-color-muted: $vender-muted;
+$o-main-link-color: $vender-link;
+$o-border-color: $vender-border;
+$o-view-background-color: $vender-surface;
+$o-webclient-background-color: $vender-canvas;
+$o-component-active-color: $vender-selected-text;
+$o-component-active-bg: $vender-selected;
+$o-component-active-border: $vender-primary;
+$o-list-group-active-color: $vender-selected-text;
+$o-list-group-active-bg: $vender-selected;
+$o-success: $vender-success;
+$o-info: $vender-info;
+$o-warning: $vender-warning;
+$o-danger: $vender-danger;
+$o-theme-text-colors: (
+    "success": $vender-success,
+    "info": $vender-info,
+    "warning": $vender-warning,
+    "danger": $vender-danger,
+);

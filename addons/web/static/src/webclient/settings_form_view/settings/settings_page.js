@@ -59,6 +59,11 @@ export class SettingsPage extends Component {
         this.props.modules.find((module) => module.key === this.state.selectedTab)
     );
 
+    get hasMultipleModules() {
+        // Follow the same eligibility condition used by both native side panels.
+        return this.props.modules.filter((module) => !module.isVisible).length > 1;
+    }
+
     get invalidApps() {
         const invalidApps = [];
         for (const anchor of this.props.anchors) {

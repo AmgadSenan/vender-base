@@ -1,0 +1,23 @@
+// Vender's backend uses the original Tajawal files shipped by Odoo web.
+// No custom font binaries are copied into Vender.
+@font-face {
+    font-family: "Tajawal";
+    src: url("/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Tajawal";
+    src: url("/web/static/fonts/google/Tajawal/Tajawal-Medium.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Tajawal";
+    src: url("/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}

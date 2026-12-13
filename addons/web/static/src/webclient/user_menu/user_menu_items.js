@@ -2,28 +2,18 @@ import { Component, markup, usePlugin, t, useProps } from "@odoo/owl";
 import { isDisplayStandalone, isMacOS } from "@web/core/browser/feature_detection";
 import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
-import { session } from "@web/session";
 import { router } from "@web/core/browser/router";
 import { browser } from "../../core/browser/browser";
+import { cookie } from "@web/core/browser/cookie";
 import { registry } from "../../core/registry";
+import { GlobalBusPlugin } from "@web/core/global_bus_plugin";
+import { clearUncommittedChanges } from "@web/webclient/actions/action_plugin";
 import { post } from "@web/core/network/http_service";
 import { redirect } from "@web/core/utils/urls";
 import { useService } from "@web/core/utils/hooks";
 import { ORM } from "@web/core/orm_plugin";
 
-function supportItem() {
-    const url = session.support_url;
-    return {
-        type: "item",
-        id: "support",
-        description: _t("Help"),
-        href: url,
-        callback: () => {
-            browser.open(url, "_blank");
-        },
-        sequence: 20,
-    };
-}
+// Vender does not advertise an unconfigured Odoo commercial support destination.
 
 class ShortcutsFooterComponent extends Component {
     static template = "web.UserMenu.ShortcutsFooterComponent";
@@ -145,12 +135,34 @@ export function shareUrlMenuItem() {
     };
 }
 
+// Vender appearance belongs to web's native user menu and preserves Odoo's
+// unsaved-record navigation guard.
+function venderAppearanceItem() {
+    const bus = usePlugin(GlobalBusPlugin).bus;
+    const dark = cookie.get("color_scheme") === "dark";
+    return {
+        type: "item",
+        id: "vender_appearance",
+        description: user.lang?.toLowerCase().startsWith("ar")
+            ? (dark ? "المظهر الفاتح" : "المظهر الداكن")
+            : (dark ? _t("Light appearance") : _t("Dark appearance")),
+        sequence: 55,
+        callback: async () => {
+            if (!(await clearUncommittedChanges(bus))) {
+                return;
+            }
+            cookie.set("color_scheme", dark ? "light" : "dark");
+            browser.location.reload();
+        },
+    };
+}
+
 registry
     .category("user_menuitems")
-    .add("support", supportItem)
     .add("shortcuts", shortCutsItem)
     .add("separator", separator)
     .add("preferences", preferencesItem)
+    .add("vender_appearance", venderAppearanceItem)
     .add("install_pwa", installPWAItem)
     .add("log_out", logOutItem)
     .add("share_url", shareUrlMenuItem);

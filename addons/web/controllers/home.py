@@ -2,7 +2,7 @@
 
 import json
 import logging
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 import psycopg2
 
@@ -27,6 +27,13 @@ _logger = logging.getLogger(__name__)
 
 
 # Shared parameters for all login/signup flows
+def _vender_backend_url(url):
+    """Change only the exact backend path segment; preserve query and fragment."""
+    if url == '/odoo' or url.startswith(('/odoo/', '/odoo?', '/odoo#')):
+        return '/vender' + url[len('/odoo'):]
+    return url
+
+
 SIGN_UP_REQUEST_PARAMS = {'db', 'login', 'debug', 'token', 'message', 'error', 'scope', 'mode',
                           'redirect', 'redirect_hostname', 'email', 'name', 'partner_id',
                           'password', 'confirm_password', 'city', 'country_id', 'lang', 'signup_email'}
@@ -40,14 +47,18 @@ class Home(Controller):
     def index(self, s_action=None, db=None, **kw):
         if request.db and request.session.uid and not is_user_internal(request.session.uid):
             return request.redirect_query('/web/login_successful', query=request.params)
-        return request.redirect_query('/odoo', query=request.params)
+        return request.redirect_query('/vender', query=request.params)
 
     def _web_client_readonly(self, rule, args):
         return False
 
     # ideally, this route should be `auth="user"` but that don't work in non-monodb mode.
-    @route(['/web', '/odoo', '/odoo/<path:subpath>', '/scoped_app/<path:subpath>'], type='http', auth="none", readonly=_web_client_readonly)
+    @route(['/web', '/odoo', '/odoo/<path:subpath>', '/vender', '/vender/<path:subpath>', '/scoped_app/<path:subpath>'], type='http', auth="none", readonly=_web_client_readonly)
     def web_client(self, s_action=None, **kw):
+        # Keep core /odoo links inbound-compatible; serve the client at /vender.
+        path = request.httprequest.path
+        if path == '/odoo' or path.startswith('/odoo/'):
+            return request.redirect(_vender_backend_url(request.httprequest.full_path), 303)
 
         # Ensure we have both a database and a user
         ensure_db()
@@ -105,7 +116,7 @@ class Home(Controller):
         ])
 
     def _login_redirect(self, uid, redirect=None):
-        return _get_login_redirect_url(uid, redirect)
+        return _vender_backend_url(_get_login_redirect_url(uid, redirect))
 
     @route('/web/login', type='http', auth='none', readonly=False, list_as_website_content=_lt("Login"))
     def web_login(self, redirect=None, **kw):
@@ -125,6 +136,29 @@ class Home(Controller):
                 request.update_env(user=request.session.uid)
 
         values = {k: v for k, v in request.params.items() if k in SIGN_UP_REQUEST_PARAMS}
+        # Login language is a visitor preference, not a user or company setting.
+        # Respect explicit choices and only offer active database languages.
+        languages = request.env['res.lang'].get_installed()
+        if not request.session.uid:
+            codes = dict(languages)
+            selected = request.params.get('lang')
+            if selected in codes:
+                request.session['vender_login_lang'] = selected
+            preferred = request.session.get('vender_login_lang')
+            lang = preferred if preferred in codes else (
+                'ar_001' if 'ar_001' in codes else request.env.lang
+            )
+            if lang in codes:
+                request.update_context(lang=lang)
+            # Preserve the original login destination, never credentials.
+            query = {'redirect': redirect} if redirect else {}
+            if request.params.get('db'):
+                query['db'] = request.params['db']
+            values['vender_login_languages'] = [
+                (code, name, '/web/login?' + urlencode({**query, 'lang': code}))
+                for code, name in languages
+            ]
+            values['vender_login_language'] = request.env.lang
         try:
             values['databases'] = db_list()
         except odoo.exceptions.AccessDenied:
@@ -155,7 +189,7 @@ class Home(Controller):
             values['disable_database_manager'] = True
 
         safe_redirect = redirect if (redirect and redirect.startswith('/') and not redirect.startswith('//')) else None
-        values['disable_opengraph'] = bool(safe_redirect and safe_redirect.startswith('/odoo'))
+        values['disable_opengraph'] = bool(safe_redirect and safe_redirect.startswith(('/odoo', '/vender')))
         if values['disable_opengraph']:
             url_root = request.httprequest.url_root
             try:

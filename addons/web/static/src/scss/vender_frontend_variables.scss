@@ -1,0 +1,23 @@
+// Odoo 20 has a separate Bootstrap palette for frontend/website assets.
+// Imported before web/static/src/scss/bootstrap_overridden_frontend.scss.
+// Do not override component selectors; legacy website theme overrides may
+// still apply after this layer and will be recorded separately.
+$blue: $vender-primary;
+$primary: $vender-primary;
+$body-bg: $vender-canvas;
+$body-color: $vender-text;
+$link-color: $vender-link;
+$text-muted: $vender-muted;
+$border-color: $vender-border;
+$input-bg: $vender-surface;
+$input-color: $vender-text;
+$component-active-bg: $vender-selected;
+$component-active-color: $vender-selected-text;
+$success: $vender-success;
+$info: $vender-info;
+$warning: $vender-warning;
+$danger: $vender-danger;
+
+// Native frontend button generator has independent color maps.
+$o-btn-bg-colors: ("primary": $vender-primary) !default;
+$o-btn-border-colors: ("primary": $vender-primary) !default;

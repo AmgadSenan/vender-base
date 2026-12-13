@@ -76,7 +76,10 @@ class IrHttp(models.AbstractModel):
         }
 
     def color_scheme(self):
-        return "light"
+        # Directly owned by web: preserve Vender's native Odoo 20 light/dark
+        # bundle selection without accepting arbitrary cookie values.
+        selected = request.httprequest.cookies.get("color_scheme")
+        return selected if selected in ("light", "dark") else "light"
 
     @api.model
     def lazy_session_info(self):

@@ -352,7 +352,7 @@ msgstr "التموضع الجغرافي"
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid "Get the latitude and the longitude of your partners"
-msgstr ""
+msgstr "تحديد خطوط العرض والطول لجهات الاتصال."
 
 #. module: base_setup
 #: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_google_address_autocomplete
@@ -643,3 +643,73 @@ msgstr "reCAPTCHA"
 #~ msgstr ""
 #~ "<span class=\"oi oi-lg oi-filled\" data-icon=\"group\" aria-"
 #~ "label=\"Number of active users\"/>"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Matching companies may be suggested when adding contacts. Selecting one fills available company details and its logo."
+msgstr "قد تظهر اقتراحات لشركات مطابقة أثناء إضافة جهات الاتصال. يؤدي اختيار إحداها إلى تعبئة بيانات الشركة المتاحة وشعارها."
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "API keys let authorized users connect external tools to Vender when multi-factor authentication is enabled."
+msgstr "تتيح مفاتيح API للمستخدمين المخوّلين ربط الأدوات الخارجية بـ Vender عند تفعيل المصادقة متعددة العوامل."
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Vender is the application installed through your browser. Its brand identity is managed centrally."
+msgstr "يظهر تطبيق Vender عند التثبيت من المتصفح، وتُدار هويته البصرية مركزيًا."
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Companies and Branches"
+msgstr "الشركات والفروع"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Security and Access"
+msgstr "الأمان والصلاحيات"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Localization"
+msgstr "التوطين"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Currencies"
+msgstr "العملات"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Manage available currencies and exchange rates."
+msgstr "إدارة العملات المتاحة وأسعار الصرف."
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Manage Currencies"
+msgstr "إدارة العملات"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Appearance and Documents"
+msgstr "المظهر والمستندات"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Technical Administration"
+msgstr "الإدارة التقنية"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "New Employee Access Rights"
+msgstr "صلاحيات الموظفين الجدد"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Configure Employee Access"
+msgstr "تهيئة صلاحيات الموظفين"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Configure the default groups assigned to new internal users."
+msgstr "تهيئة مجموعات الصلاحيات الافتراضية للمستخدمين الداخليين الجدد."

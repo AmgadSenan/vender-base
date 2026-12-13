@@ -2017,8 +2017,9 @@ msgstr "مسح الكل"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.xml:0
 #: code:addons/web/static/src/search/search_bar/offline_search_bar.xml:0
+#: code:addons/web/static/src/webclient/vender_home/vender_home.js:0
 msgid "Clear search"
-msgstr ""
+msgstr "مسح البحث"
 
 #. module: web
 #. odoo-javascript
@@ -4089,6 +4090,14 @@ msgstr ""
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+#: model:ir.actions.client,name:web.action_home
+#: model:ir.ui.menu,name:web.menu_home
+msgid "Home"
+msgstr "الرئيسية"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 msgid "How about archiving it instead?"
 msgstr ""
@@ -5858,8 +5867,8 @@ msgstr "أودو"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Client Error"
-msgstr "خطأ بعميل أودو"
+msgid "Vender Client Error"
+msgstr "خطأ في واجهة Vender"
 
 #. module: web
 #. odoo-javascript
@@ -5889,21 +5898,21 @@ msgstr "أودو S.A."
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Server Error"
-msgstr "حطأ في خادم أودو"
+msgid "Vender Server Error"
+msgstr "خطأ في خادم Vender"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Odoo Session Expired"
-msgstr "انتهت صلاحية جلسة أودو"
+msgid "Session Expired"
+msgstr "انتهت جلسة العمل"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
-msgid "Odoo Warning"
-msgstr "تحذير من أودو"
+msgid "Vender Warning"
+msgstr "تنبيه Vender"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
@@ -9216,8 +9225,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
-msgid "Your Odoo session expired. The current page is about to be refreshed."
-msgstr "لقد انتهت صلاحية جلستك في أودو. الصفحة الحالية على وشك أن يتم تحديثها."
+msgid "Your session expired. The current page is about to be refreshed."
+msgstr "انتهت جلستك. سيتم تحديث الصفحة الحالية."
 
 #. module: web
 #. odoo-javascript
@@ -33761,3 +33770,124 @@ msgstr "فارغ"
 
 #~ msgid "Please enter save field list name"
 #~ msgstr "يرجى كتابة اسم لقائمة الحقول"
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.login_layout
+msgid "Everything in one place."
+msgstr "كل أعمالك في مكان واحد"
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.login_layout
+msgid "A clear and connected space to manage your daily work."
+msgstr "مساحة منظمة ومترابطة لإدارة أعمالك اليومية."
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.login
+msgid "Welcome back"
+msgstr "مرحبًا بعودتك"
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.login
+msgid "Sign in to continue to your workspace."
+msgstr "سجّل الدخول للمتابعة إلى مساحة عملك."
+
+# Vender native Home Arabic labels (2026-11-06)
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/vender_home/vender_home.js:0
+msgid "Applications"
+msgstr "التطبيقات"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/vender_home/vender_home.js:0
+msgid "Choose an application to start working."
+msgstr "اختر تطبيقًا لبدء العمل."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/vender_home/vender_home.js:0
+msgid "Search applications"
+msgstr "ابحث عن التطبيقات"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/vender_home/vender_home.js:0
+msgid "No applications are available."
+msgstr "لا توجد تطبيقات متاحة."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/vender_home/vender_home.js:0
+msgid "No applications match your search."
+msgstr "لا توجد تطبيقات تطابق بحثك."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Dark appearance"
+msgstr "المظهر الداكن"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Light appearance"
+msgstr "المظهر الفاتح"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+msgid "Application sections"
+msgstr "أقسام التطبيق"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+msgid "Collapse sidebar"
+msgstr "طي الشريط الجانبي"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+msgid "Expand sidebar"
+msgstr "توسيع الشريط الجانبي"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+msgid "Open navigation"
+msgstr "فتح التنقل"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+msgid "Close navigation"
+msgstr "إغلاق التنقل"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+msgid "Expand section"
+msgstr "توسيع القسم"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/navbar/navbar.js:0
+msgid "Collapse section"
+msgstr "طي القسم"
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.webclient_offline
+msgid "Check your network connection and try again. Vender will load when you are back online."
+msgstr "تحقق من اتصالك بالإنترنت ثم حاول مجددًا. سيعود تطبيق Vender للعمل عند استعادة الاتصال."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
+msgid "Based on Odoo"
+msgstr "مبني على Odoo"
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.login
+msgid "Language"
+msgstr "اللغة"

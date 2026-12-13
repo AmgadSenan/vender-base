@@ -62,3 +62,109 @@
 .o-mail-Chatter-topbar button.btn-link.text-muted:hover {
     color: $o-action !important;
 }
+
+// Vender: desktop-side chatter lives above the form rather than consuming a
+// third column. Odoo's bottom chatter, dialogs and attachment layouts are intact.
+.o_form_renderer:has(> .o-vender-chatter-toggle) {
+    position: relative;
+    isolation: isolate;
+
+    > .o-vender-chatter-toggle {
+        position: absolute;
+        z-index: 102;
+        // Leave room for the native form status bar and record toolbar.
+        inset-block-start: 68px;
+        inset-inline-end: 16px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .10);
+    }
+
+    > .o-vender-chatter-scrim {
+        position: absolute;
+        inset-block-start: 50px;
+        inset-block-end: 0;
+        inset-inline: 0;
+        z-index: 103;
+        background: transparent;
+    }
+
+    > .o-mail-Form-chatter.o-vender-chatter-overlay {
+        position: absolute;
+        // The native status bar is a sibling inside the form renderer.
+        inset-block-start: 50px;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        z-index: 104;
+        width: 368px;
+        max-width: calc(100% - 24px);
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        flex: none;
+        flex-direction: column;
+        overflow: hidden;
+        background: $o-webclient-background-color;
+        border-inline-start: 1px solid $border-color;
+        box-shadow: 0 10px 32px rgba(0, 0, 0, .14);
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 120ms ease;
+
+        &.is-vender-open {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .o-vender-chatter-panel-heading {
+            flex: 0 0 auto;
+            min-height: 48px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid $border-color;
+        }
+
+        .o-vender-chatter-close {
+            border-radius: 8px;
+            &:focus-visible { outline: 2px solid $o-action; }
+        }
+
+        > .o-mail-Chatter {
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto;
+        }
+    }
+}
+
+// Panel-only heading never appears in mobile/bottom or in-sheet chatter.
+.o-mail-Form-chatter:not(.o-vender-chatter-overlay) > .o-vender-chatter-panel-heading {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o-mail-Form-chatter.o-vender-chatter-overlay {
+        transition: none !important;
+    }
+}
+
+@media print {
+    .o_form_renderer > .o-mail-Form-chatter.o-vender-chatter-overlay {
+        position: static;
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        box-shadow: none;
+    }
+}

@@ -1,0 +1,700 @@
+// Vender application shell: one central NavBar layout for Odoo 20.
+// Keep action manager, search, breadcrumbs, native systray and access checks.
+// App navigation and Systray live in the sidebar now. The previous NavBar
+// row is deliberately empty, so collapse its 46px chrome while keeping its
+// breadcrumb mount and Owl NavBar root in the component tree.
+.o_web_client:has(.vender_shell_sidebar) {
+    > .o_navbar {
+        height: 0;
+        min-height: 0;
+        flex: 0 0 0;
+        > .o_main_navbar {
+            height: 0;
+            min-height: 0;
+            padding: 0;
+            border: 0;
+        }
+    }
+}
+.o_web_client:has(.vender_shell_sidebar) {
+    --vender-shell-width: 254px;
+    padding-inline-start: var(--vender-shell-width);
+    min-width: 0;
+}
+.o_web_client:has(.vender_shell_sidebar.is-collapsed) {
+    --vender-shell-width: 76px;
+}
+.vender_shell_sidebar {
+    // Surfaces and states come from shared Vender semantic tokens;
+    // a light interface uses a light sidebar and a dark interface a dark one.
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 1040;
+    width: 254px;
+    background: var(--vender-surface);
+    color: var(--vender-text);
+    display: flex;
+    flex-direction: column;
+    border-inline-end: 1px solid var(--vender-border);
+    box-shadow: 3px 0 14px rgba(0, 0, 0, .045);
+    transition: width .17s ease;
+    overflow: visible;
+
+    button, a { font-family: inherit; }
+    a { text-decoration: none; }
+    &.is-collapsed { width: 76px; }
+}
+// Header contains only global navigation: app identity/Home, collapse and Back.
+// Middle menu and native systray remain independent scroll/footer regions.
+.vender_shell_header {
+    flex: 0 0 auto;
+    border-bottom: 1px solid var(--vender-border);
+    padding: 11px 10px 12px;
+}
+.vender_shell_identity_row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+.vender_shell_app_home {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 46px;
+    padding-inline: 8px;
+    display: flex;
+    align-items: center;
+    border-radius: 9px;
+    color: var(--vender-text);
+    &:hover, &:focus-visible { background: var(--vender-overlay); color: var(--vender-text); }
+    &:focus-visible { outline: 2px solid var(--vender-primary); outline-offset: -2px; }
+}
+.vender_shell_identity_default, .vender_shell_identity_hover {
+    position: absolute;
+    inset-inline: 8px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    transition: opacity .12s ease;
+}
+.vender_shell_identity_hover { opacity: 0; pointer-events: none; }
+.vender_shell_app_home:hover, .vender_shell_app_home:focus-visible {
+    .vender_shell_identity_default { opacity: 0; }
+    .vender_shell_identity_hover { opacity: 1; }
+}
+.vender_shell_identity_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+}
+.vender_shell_appicon {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    object-fit: contain;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--vender-subtle);
+    color: var(--vender-secondary);
+    font-size: 18px;
+    img { width: 100%; height: 100%; object-fit: contain; }
+}
+.vender_shell_collapse, .vender_shell_mobile_close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    color: var(--vender-secondary);
+    background: transparent;
+    cursor: pointer;
+    &:hover { background: var(--vender-overlay); }
+    &:focus-visible { outline: 2px solid var(--vender-primary); outline-offset: 2px; }
+}
+.vender_shell_collapse_icon { width: 20px; height: 20px; }
+.vender_shell_back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 39px;
+    margin-block-start: 8px;
+    border: 1px solid var(--vender-border);
+    border-radius: 9px;
+    background: var(--vender-subtle);
+    color: var(--vender-text);
+    text-align: start;
+    padding-inline: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover:not(:disabled) { background: var(--vender-overlay); }
+    &:focus-visible { outline: 2px solid var(--vender-primary); outline-offset: 1px; }
+    &:disabled { opacity: .5; cursor: default; }
+}
+.vender_shell_back_icon { width: 19px; height: 19px; flex: 0 0 19px; }
+// The arrows point back/toward the work area in both writing directions.
+:dir(ltr) .vender_shell_back_icon,
+:dir(ltr) .vender_shell_edge_expand svg { scale: -1 1; }
+.vender_shell_edge_expand { display: none; }
+.vender_shell_group_chevron { width: 13px; height: 13px; transition: transform .15s ease; }
+.vender_shell_group_chevron.is-expanded { transform: rotate(-90deg); }
+.vender_shell_mobile_close, .vender_shell_mobile_trigger { display: none; }
+.vender_shell_navigation {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 10px 22px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--vender-muted) transparent;
+    a { color: inherit; }
+}
+.vender_shell_entry,
+.vender_shell_leaf a {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    min-height: 42px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    color: var(--vender-text);
+    font-size: 13px;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    &:hover { color: var(--vender-text); background: var(--vender-subtle); }
+    &:focus-visible { outline: 2px solid var(--vender-primary); outline-offset: 1px; }
+    &.is-active { color: var(--vender-selected-text); background: var(--vender-selected); font-weight: 700; }
+    .oi { flex: 0 0 18px; font-size: 18px; }
+}
+.vender_shell_sections, .vender_shell_sections ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+// Expandable group headings are built from the actual Odoo menu tree.
+.vender_shell_group_header {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-block: 3px;
+    border-radius: 9px;
+    &:hover, .has-active-child > & { background: var(--vender-subtle); }
+}
+.vender_shell_group_icon_trigger,
+.vender_shell_group_arrow,
+.vender_shell_group_toggle_name {
+    color: var(--vender-text);
+    background: transparent;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid var(--vender-primary); outline-offset: 1px; }
+}
+.vender_shell_group_icon_trigger {
+    flex: 0 0 34px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 17px;
+    &:hover { background: var(--vender-overlay); }
+}
+.vender_shell_menu_icon_image { width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; border-radius: 5px; }
+.vender_shell_menu_semantic_icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    color: var(--vender-secondary);
+}
+.vender_shell_groupname {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9px 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--vender-text);
+    text-align: start;
+    line-height: 1.35;
+    text-decoration: none;
+    &:hover, &.is-active { color: var(--vender-text); }
+}
+.vender_shell_group_arrow {
+    flex: 0 0 28px;
+    height: 36px;
+    margin-inline-end: 2px;
+    border-radius: 7px;
+    font-size: 11px;
+    &:hover { background: var(--vender-overlay); }
+}
+.vender_shell_group_children { padding-inline-start: 13px; }
+.vender_shell_group_children .vender_shell_group_header { margin-inline-start: 3px; }
+.vender_shell_group_children .vender_shell_leaf a { min-height: 37px; padding-block: 8px; }
+.vender_shell_group_children .vender_shell_group_children { padding-inline-start: 11px; }
+
+.vender_shell_menu_monogram {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    border-radius: 8px;
+    background: var(--vender-subtle);
+    color: var(--vender-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+// Both expanded and collapsed sidebars use the same click-only flyout.
+.vender_shell_flyout {
+    position: fixed;
+    inset-inline-start: var(--vender-shell-width, 254px);
+    top: var(--vender-flyout-top, 72px);
+    width: 252px;
+    max-height: calc(100dvh - var(--vender-flyout-top, 72px) - 12px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 11px;
+    background: var(--vender-surface);
+    color: var(--vender-text);
+    border: 1px solid var(--vender-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+    z-index: 1042;
+    scrollbar-width: thin;
+}
+.vender_shell_flyout_heading {
+    padding: 6px 8px 10px;
+    margin-block-end: 7px;
+    color: var(--vender-text);
+    font-size: 13px;
+    font-weight: 750;
+    border-bottom: 1px solid var(--vender-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.vender_shell_flyout_close {
+    border: 0;
+    background: transparent;
+    color: var(--vender-secondary);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 18px;
+    cursor: pointer;
+    &:hover { background: var(--vender-subtle); }
+    &:focus-visible { outline: 2px solid var(--vender-primary); }
+}
+.vender_shell_direct_action { border-bottom: 1px solid var(--vender-border); margin-bottom: 6px; }
+.vender_shell_flyout_scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1039;
+    background: transparent;
+}
+.vender_shell_flyout_children { padding: 0; }
+.vender_shell_leaf_icon {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: var(--vender-muted);
+}
+.vender_shell_label {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.vender_shell_bottom {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--vender-border);
+    background: var(--vender-subtle);
+    padding: 12px 8px;
+    overflow: visible;
+}
+.vender_shell_systray {
+    // Odoo systray components render as direct children, not wrappers.
+    // Group utility actions into a compact row while keeping each original
+    // component, dropdown and permission check intact.
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 3px;
+    width: 100%;
+    color: var(--vender-text);
+    background: transparent;
+    > * { min-width: 0; }
+    > [data-index], > :empty { display: none; } // Empty native ordering placeholders.
+    > .vender_shell_systray_item {
+        width: 100%;
+        justify-self: stretch;
+    }
+    .o_user_menu,
+    .o_user_menu > button,
+    .o-mail-DiscussSystray,
+    .o-mail-ActivityMenu {
+        color: var(--vender-text);
+    }
+    .dropdown-toggle, > button, .o_user_menu {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 38px;
+        border-radius: 8px;
+        padding: 7px 10px;
+        color: var(--vender-text);
+        background: transparent;
+        border: none;
+        text-align: start;
+        &:hover { background: var(--vender-overlay); }
+    }
+    // Native Odoo account component: keep avatar and username together.
+    // Odoo's original multi-company menu must keep its dropdown/action.
+    // Only the desktop-navbar responsive presentation is adapted here.
+    .o_switch_company_menu {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 100%;
+        min-width: 0;
+        .oi { flex: 0 0 18px; font-size: 18px; }
+        .oe_topbar_name { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+    }
+    .o_user_menu {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-direction: row;
+        min-width: 0;
+        .o_user_avatar { width: 32px; height: 32px; flex: 0 0 32px; object-fit: cover; }
+        .oe_topbar_name { display: block; min-width: 0; flex: 1 1 auto; margin: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; }
+        mark { max-width: 100%; }
+    }
+    .dropdown-menu { color: var(--vender-text); }
+
+    // A native Odoo component is rendered once inside each visual row.
+    // Button hit-targets cover their labels; names are presentation only.
+    grid-template-columns: minmax(0, 1fr);
+    > .vender_shell_systray_item {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        .vender_shell_systray_component { min-width: 0; width: 100%; }
+        &:has(.o_switch_company_menu) { order: 10; }
+        &:has(.o_user_menu) {
+            order: 20;
+            margin-top: 4px;
+            padding-top: 6px;
+            border-top: 1px solid var(--vender-border);
+        }
+    }
+    > .vender_shell_systray_item.is-utility {
+        height: 40px;
+        .o-dropdown, .dropdown-toggle, button { width: 100%; }
+        .dropdown-toggle, button {
+            position: relative;
+            justify-content: flex-start;
+            min-height: 40px;
+            padding-inline: 14px;
+        }
+        .vender_shell_utility_label {
+            position: absolute;
+            pointer-events: none;
+            inset-inline-start: 50px;
+            inset-inline-end: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--vender-text);
+            font-size: 13px;
+            font-weight: 500;
+            text-align: start;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        // Counters sit over their own icon instead of following it as text.
+        .o-mail-MessagingMenuInDropdown-counter,
+        .o-mail-ActivityMenu-counter {
+            position: absolute;
+            inset-block-start: 1px;
+            inset-inline-start: 29px;
+            inset-inline-end: auto;
+            z-index: 1;
+            min-width: 17px;
+            height: 17px;
+            padding: 1px 4px;
+            border-radius: 999px;
+            background: var(--vender-primary);
+            color: var(--vender-on-primary);
+            font-size: 10px;
+            line-height: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+    }
+}
+.vender_shell_sidebar.is-collapsed {
+    .vender_shell_header { padding-inline: 9px; }
+    .vender_shell_app_home { justify-content: center; padding: 0; height: 42px; }
+    .vender_shell_identity_default, .vender_shell_identity_hover {
+        inset-inline: 0;
+        justify-content: center;
+    }
+    .vender_shell_identity_name, .vender_shell_back_label,
+    .vender_shell_label, .vender_shell_groupname { display: none; }
+    .vender_shell_collapse { display: none; }
+    .vender_shell_back { justify-content: center; padding-inline: 0; }
+    // Keep the expand control visible and inside the rail, not over the workspace.
+    .vender_shell_edge_expand {
+        display: grid;
+        place-items: center;
+        position: relative;
+        flex: 0 0 32px;
+        align-self: center;
+        width: 48px;
+        height: 32px;
+        margin-block-start: 6px;
+        padding: 0;
+        border: 1px solid var(--vender-border);
+        border-radius: 8px;
+        background: var(--vender-surface);
+        color: var(--vender-secondary);
+        cursor: pointer;
+        svg { width: 18px; height: 18px; }
+        &:hover { background: var(--vender-overlay); color: var(--vender-text); }
+        &:focus-visible { outline: 2px solid var(--vender-primary); outline-offset: 1px; }
+    }
+    .vender_shell_navigation { padding-top: 10px; }
+    .vender_shell_entry, .vender_shell_leaf a { justify-content: center; padding-inline: 4px; }
+    // The collapsed rail hides descendants only on desktop. Phones open an
+    // expanded drawer even when the desktop collapsed preference is saved.
+    // Without the breakpoint this high-specificity rule wins over the mobile
+    // display:block rule and hides children after their group is expanded.
+    @media (min-width: 768px) {
+        .vender_shell_navigation > .vender_shell_sections > .vender_shell_group > .vender_shell_group_children { display: none; }
+    }
+    .vender_shell_navigation > .vender_shell_sections > .vender_shell_group > .vender_shell_group_header {
+        justify-content: center;
+    }
+    .vender_shell_navigation > .vender_shell_sections > .vender_shell_group > .vender_shell_group_header {
+        .vender_shell_groupname, .vender_shell_group_arrow { display: none; }
+        .vender_shell_group_icon_trigger { flex-basis: 44px; }
+    }
+    .vender_shell_flyout {
+        .vender_shell_label, .vender_shell_groupname, .vender_shell_group_arrow { display: flex; }
+        .vender_shell_group_header { justify-content: flex-start; }
+        .vender_shell_leaf a { justify-content: flex-start; padding-inline: 11px; }
+        .vender_shell_group_children { padding-inline-start: 12px; }
+    }
+    .vender_shell_systray {
+        grid-template-columns: minmax(0, 1fr);
+        .vender_shell_systray_item.is-utility {
+            .vender_shell_utility_label { display: none; }
+            .dropdown-toggle, button { justify-content: center; padding-inline: 3px; }
+        }
+        .dropdown-toggle, > button, .o_user_menu { justify-content: center; padding-inline: 3px; }
+        .o_user_menu { gap: 0; .oe_topbar_name { display: none; } }
+        .o_switch_company_menu { justify-content: center; gap: 0; .oe_topbar_name { display: none; } }
+    }
+}
+.vender_shell_mobile_trigger {
+    border: 0;
+    border-radius: 7px;
+    color: var(--vender-text);
+    background: transparent;
+    padding: 7px 12px;
+    font-size: 19px;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+.vender_shell_scrim { display: none; }
+
+@media (max-width: 767px) {
+    // Desktop hides the empty native NavBar row, but phones need its
+    // original mount to display the drawer trigger. Restore that strip only
+    // at the small breakpoint; the action control panel stays untouched.
+    .o_web_client:has(.vender_shell_sidebar) > .o_navbar {
+        height: 42px;
+        min-height: 42px;
+        flex: 0 0 42px;
+        > .o_main_navbar {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            min-height: 42px;
+            background: var(--vender-surface);
+            border-bottom: 1px solid var(--vender-border);
+        }
+    }
+    .o_web_client:has(.vender_shell_sidebar),
+    .o_web_client:has(.vender_shell_sidebar.is-collapsed) {
+        --vender-shell-width: 0px;
+        padding-inline-start: 0;
+    }
+    .vender_shell_mobile_trigger { display: inline-flex; align-items: center; }
+    .vender_shell_sidebar, .vender_shell_sidebar.is-collapsed {
+        width: 270px;
+        max-width: 85vw;
+        // Logical positioning works under both RTL and LTR after Odoo's
+        // RTL stylesheet transform rewriting; transforms did the opposite.
+        inset-inline-start: -270px;
+        transform: none;
+        transition: inset-inline-start .18s ease;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, .35);
+    }
+    .vender_shell_sidebar:not(.is-mobile-open) { visibility: hidden; }
+    .vender_shell_sidebar.is-mobile-open { inset-inline-start: 0; visibility: visible; }
+    // On phones the flyout overlays the drawer instead of opening beyond
+    // the viewport edge. The parent groups remain in place underneath it.
+    .vender_shell_flyout {
+        inset-inline-start: 0;
+        width: 270px;
+        max-width: 85vw;
+    }
+
+    // Mobile always uses a full-width drawer even when desktop was collapsed.
+    .vender_shell_sidebar.is-collapsed .vender_shell_identity_name,
+    .vender_shell_sidebar.is-collapsed .vender_shell_back_label,
+    .vender_shell_sidebar.is-collapsed .vender_shell_label,
+    .vender_shell_sidebar.is-collapsed .vender_shell_groupname { display: block; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_collapse { display: none; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_edge_expand { display: none; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_header { padding-inline: 10px; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_entry,
+    .vender_shell_sidebar.is-collapsed .vender_shell_leaf a { justify-content: flex-start; padding-inline: 13px; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_navigation { padding-top: 16px; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_group_header {
+        justify-content: flex-start;
+        .vender_shell_groupname, .vender_shell_group_arrow { display: flex; }
+    }
+    .vender_shell_sidebar.is-collapsed .vender_shell_navigation > .vender_shell_sections > .vender_shell_group > .vender_shell_group_header {
+        .vender_shell_groupname, .vender_shell_group_arrow { display: flex; }
+    }
+    .vender_shell_sidebar.is-collapsed .vender_shell_group_children { display: block; }
+    // The mobile drawer is expanded regardless of the persisted desktop
+    // collapsed setting. Never suppress its click-opened flyout.
+    .vender_shell_flyout_scrim { display: none; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_identity_row { justify-content: flex-start; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_systray .o_user_menu { justify-content: flex-start; gap: 10px; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_systray .o_user_menu .oe_topbar_name { display: block; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_systray .o_switch_company_menu { justify-content: flex-start; gap: 10px; }
+    .vender_shell_sidebar.is-collapsed .vender_shell_systray .o_switch_company_menu .oe_topbar_name { display: block; }
+    // The mobile drawer has less vertical space; leave original systray
+    // actions intact while reducing the spacing around them.
+    .vender_shell_bottom { padding-block: 6px; }
+    .vender_shell_systray { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+    // On phones the drawer is expanded even if the desktop rail preference
+    // was saved as collapsed. Override the more specific collapsed rule.
+    .vender_shell_sidebar.is-collapsed .vender_shell_systray .vender_shell_systray_item.is-utility,
+    .vender_shell_systray .vender_shell_systray_item.is-utility {
+        .vender_shell_utility_label { display: block; }
+        .dropdown-toggle, button { justify-content: flex-start; padding-inline: 14px; }
+    }
+    .vender_shell_systray .vender_shell_systray_item:has(.o_user_menu) {
+        margin-top: 5px;
+        padding-top: 6px;
+        // Odoo prints the debug DB name as a second line inside the user
+        // button. Preserve it on desktop, but keep the mobile account row
+        // one line tall so the avatar and user name remain visible.
+        .o_user_menu .oe_topbar_name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        // Native Odoo's debug-mode condition controls the database line.
+        // The ordinary account remains one line; in developer mode both
+        // username and database can use the available footer row height.
+    }
+    .vender_shell_systray .dropdown-toggle,
+    .vender_shell_systray > button { min-height: 34px; padding-block: 4px; }
+    // On mobile the account and company remain distinct native controls.
+    // Give both a consistent hit area and make the long account label legible.
+    .vender_shell_systray .o_user_menu,
+    .vender_shell_systray .o_switch_company_menu {
+        min-height: 42px;
+        padding: 7px 11px;
+        gap: 10px;
+        border-radius: 8px;
+    }
+    .vender_shell_systray .o_user_menu .oe_topbar_name {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+        min-width: 0;
+    }
+    .vender_shell_systray .o_switch_company_menu .oe_topbar_name {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+    .vender_shell_collapse, .vender_shell_edge_expand { display: none; }
+    .vender_shell_mobile_close { display: grid; }
+    .vender_shell_app_home:hover .vender_shell_identity_default { opacity: 1; }
+    .vender_shell_app_home:hover .vender_shell_identity_hover { opacity: 0; }
+    .vender_shell_scrim {
+        display: block;
+        position: fixed;
+        // Exclude the drawer itself from the backdrop's clickable region.
+        // An all-screen backdrop gets a click center UNDER the drawer.
+        inset-block: 0;
+        inset-inline-start: 270px;
+        inset-inline-end: 0;
+        background: rgba(0, 0, 0, .45);
+        z-index: 1039;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vender_shell_sidebar, .vender_shell_group_chevron { transition: none; }
+}
+
+// B4 direct web: override native responsive utility classes only in the
+// active Vender sidebar; the upstream navbar fallback keeps its own behavior.
+.vender_shell_sidebar .o_user_menu.d-none,
+.vender_shell_sidebar .o_switch_company_menu.d-none {
+    display: flex !important;
+}
+// The original Odoo company label does not always carry Bootstrap's d-none.
+// Explicitly hide *both* native labels on desktop instead of relying on
+// class-specific overrides that leave truncated text in the 76px icon rail.
+@media (min-width: 768px) {
+    .vender_shell_sidebar.is-collapsed .vender_shell_systray .o_user_menu .oe_topbar_name,
+    .vender_shell_sidebar.is-collapsed .vender_shell_systray .o_switch_company_menu .oe_topbar_name {
+        display: none !important;
+    }
+}
+// Keep native labels visible in the expanded sidebar, not the collapsed desktop icon rail.
+.vender_shell_sidebar:not(.is-collapsed) .o_user_menu .oe_topbar_name.d-none,
+.vender_shell_sidebar:not(.is-collapsed) .o_switch_company_menu .oe_topbar_name.d-none {
+    display: block !important;
+}
+@media (max-width: 767px) {
+    // The mobile drawer is always expanded, even with a saved collapsed preference.
+    .vender_shell_sidebar.is-collapsed .o_user_menu .oe_topbar_name.d-none,
+    .vender_shell_sidebar.is-collapsed .o_switch_company_menu .oe_topbar_name.d-none {
+        display: block !important;
+    }
+}
+.vender_shell_sidebar .o_switch_company_menu .oi.d-lg-none {
+    display: inline-block !important;
+}

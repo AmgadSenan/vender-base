@@ -1,0 +1,49 @@
+// Shared Bootstrap light buttons keep a #FFFFFF background in Odoo 20's
+// dark theme-color map, while their text inherits the light foreground.
+// Correct the shared button CSS variables (not any application's Kanban view).
+// This covers card menus, search/sidebar controls, split buttons and dialogs.
+.btn-light:not(.btn-link),
+.btn-group > .btn-light ~ .btn.dropdown-toggle-split {
+    --btn-bg: #{$vender-subtle};
+    --btn-color: #{$vender-text};
+    --btn-border-color: #{$vender-border};
+    --btn-hover-bg: #{$vender-overlay};
+    --btn-hover-color: #{$vender-text};
+    --btn-hover-border-color: #{$vender-control};
+    --btn-active-bg: #{$vender-selected};
+    --btn-active-color: #{$vender-selected-text};
+    --btn-active-border-color: #{$vender-primary};
+    --btn-disabled-bg: #{$vender-subtle};
+    --btn-disabled-color: #{$vender-muted};
+    --btn-disabled-border-color: #{$vender-border};
+}
+
+// Odoo 20 Bootstrap compiles .btn-primary with --btn-color: #FFFFFF,
+// regardless of a light custom primary background. Correct this single
+// demonstrated dark-contrast gap using Bootstrap's own button variables.
+// Do not change button geometry or Owl templates.
+.btn-primary:not(.btn-link),
+.btn-group > .btn-primary ~ .btn.dropdown-toggle-split {
+    --btn-color: #{$vender-on-primary};
+    --btn-hover-color: #{$vender-on-primary};
+    --btn-active-color: #{$vender-on-primary};
+}
+
+// Odoo combines a muted text color with 50% opacity for its empty activity
+// message. On a dark surface this is too faint. Keep Odoo's native opacity
+// and geometry, but use the central foreground token for the message text.
+// The combined color is readable without overriding Bootstrap utilities.
+.o-mail-ActivityMenu-empty > span {
+    color: var(--vender-text);
+}
+
+// Odoo 20 settings_form_view.scss hard-codes $black on the selected/hovered
+// settings tab, ignoring --settings__tab-color. In dark mode that becomes
+// black on Vender's dark blue active surface (measured in live RTL QA).
+// Limit the override to this actual upstream exception.
+.o_base_settings_view .o_form_renderer .o_setting_container .settings_tab .tab {
+    &.selected,
+    &:hover {
+        color: var(--settings__tab-color);
+    }
+}

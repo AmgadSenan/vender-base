@@ -4270,7 +4270,7 @@ msgstr "الرسالة المرتدة المخصصة"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Custom Call Servers"
-msgstr ""
+msgstr "خوادم المكالمات المخصصة"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
@@ -8513,7 +8513,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 msgid "Meetings"
-msgstr ""
+msgstr "الاجتماعات"
 
 #. module: mail
 #. odoo-javascript
@@ -9337,13 +9337,13 @@ msgstr "لم يتم العثور على أي رسائل"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 msgid "No messages yet!"
-msgstr ""
+msgstr "لا توجد رسائل حتى الآن!"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/thread.xml:0
 msgid "No messages yet."
-msgstr ""
+msgstr "لا توجد رسائل حتى الآن."
 
 #. module: mail
 #. odoo-javascript
@@ -12097,7 +12097,7 @@ msgstr "البحث في ألقاب البريد الإلكتروني"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/public_web/discuss_search.xml:0
 msgid "Search Conversation"
-msgstr ""
+msgstr "البحث في المحادثات"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_search
@@ -12383,7 +12383,7 @@ msgstr ""
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Send GIFs"
-msgstr ""
+msgstr "إرسال الصور المتحركة"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
@@ -12664,7 +12664,7 @@ msgstr "رابط URL لخادم Sfu"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Share GIFs in your conversations using the Klipy API."
-msgstr ""
+msgstr "مشاركة الصور المتحركة في المحادثات باستخدام واجهة Klipy البرمجية."
 
 #. module: mail
 #. odoo-javascript
@@ -14320,12 +14320,12 @@ msgstr "ترجِم"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Translate Messages"
-msgstr ""
+msgstr "ترجمة الرسائل"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Translate customer messages using the Google Translate API"
-msgstr ""
+msgstr "ترجمة رسائل العملاء باستخدام واجهة ترجمة Google البرمجية."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_message_translation__body
@@ -14688,7 +14688,7 @@ msgstr "تاريخ إلغاء التثبيت"
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_model.js:0
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 msgid "Unread"
-msgstr ""
+msgstr "غير مقروءة"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel_member__message_unread_counter
@@ -14932,7 +14932,7 @@ msgstr "استخدام قالب"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Use your own SFU or ICE servers for video calls"
-msgstr ""
+msgstr "استخدام خوادم SFU أو ICE الخاصة بك لمكالمات الفيديو."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
@@ -16879,3 +16879,31 @@ msgstr ""
 
 #~ msgid "You can still turn off your %s anytime."
 #~ msgstr "لا يزال بإمكانك إيقاف تشغيل %s في أي وقت."
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Configure your organization’s incoming and outgoing mail servers."
+msgstr "إعداد خوادم البريد الوارد والصادر الخاصة بالمؤسسة."
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Configure activity types and plans."
+msgstr "تهيئة أنواع الأنشطة وخططها."
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/chatter/web/form_renderer.js:0
+msgid "Chatter"
+msgstr "سجل الاتصالات"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/chatter/web/form_renderer.js:0
+msgid "Open chatter"
+msgstr "فتح سجل الاتصالات"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/chatter/web/form_renderer.js:0
+msgid "Close chatter"
+msgstr "إغلاق سجل الاتصالات"

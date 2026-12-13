@@ -1,0 +1,236 @@
+// Vender login presentation integrated into the owned Odoo web module.
+// Authentication and add-on hooks remain native to Odoo.
+// Vender auth-only presentation. Keep Odoo's original login forms and flows.
+// Scope Portal's company-email colors to Vender tokens without adding competing
+// priority overrides rules or changing company configuration.
+
+.vender-auth {
+    --portal-primary-color: var(--vender-primary, #203b63);
+    --portal-text-color: var(--vender-on-primary, #fff);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background: radial-gradient(ellipse at 80% 15%, #eaf1f9 0, transparent 46%),
+                var(--vender-canvas, #f7f8fa);
+    color: var(--vender-text, #1c2633);
+    font-family: Tajawal, "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.55;
+
+    &, * { box-sizing: border-box; }
+
+    &__shell {
+        width: 100%;
+        max-width: 1060px;
+        min-height: 640px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+        background: var(--vender-surface, #fff);
+        border: 1px solid var(--vender-border, #e2e5ea);
+        border-radius: 22px;
+        box-shadow: 0 24px 70px rgba(24, 45, 75, .12);
+        overflow: hidden;
+    }
+
+    &__hero {
+        min-width: 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 46px;
+        overflow: hidden;
+        color: #fff;
+        background: linear-gradient(155deg, #203b63 0%, #182d4b 62%, #101d32 100%);
+
+        &::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            inset-inline-end: -240px;
+            bottom: -210px;
+            pointer-events: none;
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            width: 310px;
+            height: 310px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            inset-inline-end: -178px;
+            bottom: -150px;
+            pointer-events: none;
+        }
+    }
+
+    &__hero-top, &__mobile-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        z-index: 1;
+    }
+    &__symbol {
+        display: grid;
+        place-items: center;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: #fff;
+        color: #182d4b;
+        font-family: Arial, sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        line-height: 1;
+    }
+    &__wordmark {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-weight: 700;
+        font-size: 27px;
+        letter-spacing: -.7px;
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+    &__hero-content { position: relative; z-index: 1; max-width: 370px; }
+    &__hero-content h2 {
+        color: inherit;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin: 16px 0;
+        max-width: 350px;
+    }
+    &__hero-content p {
+        max-width: 310px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #d9e5f4;
+        margin: 0;
+    }
+    &__hero-decoration {
+        display: flex;
+        align-items: flex-end;
+        gap: 9px;
+        margin-block-start: 34px;
+        height: 45px;
+        span {
+            display: block;
+            width: 8px;
+            height: 18px;
+            border-radius: 10px;
+            background: #9fbfe4;
+            &:nth-child(2) { height: 36px; background: #d3e4f8; }
+            &:nth-child(3) { height: 26px; background: #668ebf; }
+        }
+    }
+
+    &__main {
+        padding: 52px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        min-width: 0;
+    }
+    &__mobile-brand { display: none; color: #182d4b; }
+    &__form-panel { width: 100%; max-width: 372px; margin-inline: auto; }
+    &__languages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-block-end: 12px;
+        font-size: 13px;
+        a[aria-current="true"] { font-weight: 700; text-decoration: underline; }
+    }
+    &__heading { margin-block-end: 26px; }
+    &__heading h2 {
+        color: var(--vender-text, #1c2633);
+        font-size: 32px;
+        line-height: 1.25;
+        font-weight: 700;
+        margin: 10px 0 8px;
+    }
+    &__heading p { color: var(--vender-muted, #5e6b7c); margin: 0; font-size: 15px; }
+
+    .oe_login_form, .oe_signup_form, .oe_reset_password_form, .oe_check_identity_form {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        position: relative;
+    }
+    .form-label, .col-form-label { color: var(--vender-secondary, #465365); font-weight: 500; }
+    .form-control, .form-select {
+        min-height: 45px;
+        border-radius: 9px;
+        background: var(--vender-surface, #fff);
+        color: var(--vender-text, #1c2633);
+        border-color: #b6c2d0;
+        &:focus {
+            border-color: var(--vender-primary, #203b63);
+            box-shadow: 0 0 0 3px rgba(32, 59, 99, .13);
+        }
+    }
+    .btn { border-radius: 9px; }
+    .oe_login_buttons { margin-block-start: 22px; }
+    .oe_login_buttons .btn-primary {
+        min-height: 46px;
+        font-weight: 700;
+        // Authentication has one identity even when Portal is not installed.
+        --btn-bg: var(--vender-primary, #203b63);
+        --btn-border-color: var(--vender-primary, #203b63);
+        --btn-color: var(--vender-on-primary, #fff);
+        --btn-hover-bg: var(--vender-primary-hover, #182d4b);
+        --btn-hover-border-color: var(--vender-primary-hover, #182d4b);
+        --btn-hover-color: var(--vender-on-primary, #fff);
+        --btn-active-bg: var(--vender-primary-hover, #182d4b);
+        --btn-active-border-color: var(--vender-primary-hover, #182d4b);
+        --btn-active-color: var(--vender-on-primary, #fff);
+        --btn-disabled-bg: var(--vender-primary, #203b63);
+        --btn-disabled-border-color: var(--vender-primary, #203b63);
+        --btn-disabled-color: var(--vender-on-primary, #fff);
+        --btn-focus-shadow-rgb: 32, 59, 99;
+    }
+    .btn-link { white-space: normal; }
+    a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--vender-link, #375e8c);
+        outline-offset: 3px;
+    }
+    .alert { border-radius: 10px; }
+    &__footer {
+        max-width: 372px;
+        width: 100%;
+        margin: 32px auto 0;
+        padding-block-start: 18px;
+        border-top: 1px solid var(--vender-border, #e2e5ea);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--vender-muted, #5e6b7c);
+        font-size: 12px;
+    }
+    // Portal sets all links via priority overrides. The locally scoped CSS custom
+    // property, not a competing priority overrides selector, controls their color.
+    a { text-underline-offset: 3px; }
+
+    @media (max-width: 760px) {
+        padding: 12px;
+        align-items: stretch;
+        &__shell { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 16px; }
+        &__hero { display: none; }
+        &__main { padding: 32px 24px; justify-content: flex-start; }
+        &__mobile-brand { display: inline-flex; margin-block-end: 40px; }
+        &__heading { margin-block-end: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        &, * { scroll-behavior: auto; transition-duration: 0s; animation-duration: 0s; }
+    }
+}

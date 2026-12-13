@@ -1,0 +1,148 @@
+// Issue #66: Vender's central application entrypoint, not a parallel menu service.
+.vender_home {
+    // This client action lives in Odoo's overflow-hidden action manager.
+    // Constrain home itself and scroll inside it instead of growing beyond
+    // the viewport and losing lower application rows.
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px 24px 48px;
+    background: var(--vender-canvas, #f7f8fa);
+    color: var(--vender-text, #1c2633);
+    overflow-x: hidden;
+
+    .vender_home_content { max-width: 1280px; margin-inline: auto; }
+    .vender_home_header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-block-end: 22px;
+        padding-block-end: 18px;
+        border-bottom: 1px solid var(--vender-border, #e2e5ea);
+    }
+    .vender_home_title {
+        font-size: 30px;
+        line-height: 1.3;
+        margin: 0 0 7px;
+        font-weight: 700;
+        color: inherit;
+    }
+    .vender_home_subtitle { margin: 0; color: var(--vender-secondary, #465365); font-size: 15px; }
+    .vender_home_search {
+        position: relative;
+        width: 330px;
+        max-width: 100%;
+        > i { position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); color: var(--vender-muted, #5e6b7c); pointer-events: none; }
+        input {
+            width: 100%;
+            height: 46px;
+            border-radius: 12px;
+            border: 1px solid var(--vender-border, #e2e5ea);
+            background: var(--vender-surface, #fff);
+            color: var(--vender-text, #1c2633);
+            padding: 8px 42px;
+            &::-webkit-search-cancel-button { appearance: none; }
+            transition: border-color .16s ease, box-shadow .16s ease;
+            &:hover { border-color: var(--vender-control, #5e6b7c); }
+            &:focus { border-color: var(--vender-primary, #203b63); box-shadow: 0 0 0 3px var(--vender-selected, #e2ecf8); }
+            &:focus-visible { outline: 2px solid var(--vender-primary, #203b63); outline-offset: 2px; }
+        }
+    }
+    .vender_home_search_clear {
+        position: absolute;
+        inset-inline-end: 7px;
+        top: 5px;
+        height: 36px;
+        width: 36px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--vender-muted, #5e6b7c);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        &:hover { background: var(--vender-subtle, #f0f2f5); color: var(--vender-text, #1c2633); }
+        &:focus-visible { outline: 2px solid var(--vender-primary, #203b63); outline-offset: 1px; }
+    }
+    .vender_home_apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(unquote("min(100%, 160px)"), 1fr)); gap: 14px; }
+    .vender_home_item { min-width: 0; }
+    .vender_home_app {
+        width: 100%;
+        min-height: 140px;
+        padding: 18px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: var(--vender-surface, #fff);
+        border: 1px solid var(--vender-border, #e2e5ea);
+        border-radius: 15px;
+        color: var(--vender-text, #1c2633);
+        cursor: pointer;
+        text-align: center;
+        box-shadow: 0 4px 14px rgba(23, 42, 66, .045);
+        transition: border-color .17s ease, background-color .17s ease, transform .17s ease, box-shadow .17s ease;
+        &:hover {
+            border-color: var(--vender-control, #5e6b7c);
+            background: var(--vender-subtle, #f0f2f5);
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(23, 42, 66, .085);
+        }
+        &:focus-visible { outline: 2px solid var(--vender-primary, #203b63); outline-offset: 3px; }
+    }
+    .vender_home_icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 17px;
+        background: var(--vender-selected, #e2ecf8);
+        color: var(--vender-selected-text, #182d4b);
+        font-size: 35px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        img { width: 100%; height: 100%; object-fit: contain; }
+        .oi { font-size: 35px; }
+    }
+    .vender_home_name { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+    .vender_home_empty {
+        padding: 50px 15px;
+        color: var(--vender-muted, #5e6b7c);
+        text-align: center;
+    }
+    @media (max-width: 650px) {
+        padding: 28px 14px 42px;
+        .vender_home_header { flex-direction: column; align-items: stretch; gap: 18px; padding-block-end: 22px; margin-block-end: 22px; }
+        .vender_home_title { font-size: 24px; }
+        .vender_home_search { width: 100%; }
+        .vender_home_apps { grid-template-columns: repeat(auto-fill, minmax(unquote("min(100%, 120px)"), 1fr)); gap: 12px; }
+        .vender_home_app { min-height: 140px; padding: 15px 10px; gap: 12px; border-radius: 13px; }
+        .vender_home_icon { width: 62px; height: 62px; border-radius: 14px; font-size: 29px; }
+        .vender_home_icon .oi { font-size: 29px; }
+        .vender_home_name { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .vender_home_app, .vender_home_search input { transition: none; }
+        .vender_home_app:hover { transform: none; }
+    }
+}
+.o_main_navbar .vender_home_nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    .vender_home_nav_link {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        min-height: 38px;
+        padding-inline: 12px;
+        border-radius: 7px;
+        color: var(--vender-navbar-text, #fff);
+        text-decoration: none;
+        &:hover, &:focus-visible { background: var(--vender-navbar-hover, #203b63); }
+        &:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+    }
+}

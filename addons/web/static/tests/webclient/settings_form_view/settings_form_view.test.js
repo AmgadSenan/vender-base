@@ -139,7 +139,7 @@ test("change setting on nav bar click in base settings on desktop", async () => 
         `,
     });
 
-    expect(".selected").toHaveAttribute("data-key", "crm", { message: "crm setting selected" });
+    expect(".settings_tab").toHaveCount(0, { message: "a single settings app needs no selector" });
     expect(".settings .app_settings_block").toBeVisible({
         message: "res.config.settings settings show",
     });
@@ -319,7 +319,7 @@ test("change setting on nav bar click in base settings on mobile", async () => {
         `,
     });
 
-    expect(queryAllTexts(".settings_tab")).toEqual(["CRM"], { message: "crm setting selected" });
+    expect(".settings_tab").toHaveCount(0, { message: "a single settings app needs no selector" });
     expect(".settings .app_settings_block").toBeVisible({
         message: "res.config.settings settings show",
     });

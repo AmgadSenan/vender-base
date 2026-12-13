@@ -213,7 +213,10 @@ export class Many2One extends Component {
         const relation = this.props.relation.includes(".")
             ? this.props.relation
             : `m-${this.props.relation}`;
-        return `/odoo/${relation}/${this.props.value.id}`;
+        const prefix = window.location.pathname === "/vender" || window.location.pathname.startsWith("/vender/")
+            ? "/vender"
+            : "/odoo";
+        return `${prefix}/${relation}/${this.props.value.id}`;
     }
 
     async openBarcodeScanner() {

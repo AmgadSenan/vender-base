@@ -114,9 +114,18 @@
     </template>
 
     <template id="403">
+        <t t-set="no_header" t-value="True"/>
         <t t-call="web.frontend_layout">
             <div id="wrap" class="s_error_page">
                 <t t-set="editor_above_error_message">Drag blocks here to add them above the error message</t>
+                <!-- Preserve native authorization handling and the editable error container. -->
+                <section class="container pt-5 text-center" aria-label="Vender">
+                    <img src="/web/static/img/vender/vender-mark.svg"
+                         alt="Vender" width="112" height="112"/>
+                    <p class="mt-3" t-if="request.env.lang and request.env.lang.startswith('ar')">ليس لديك إذن للوصول إلى هذه الصفحة.</p>
+                    <p class="mt-3" t-else="">You don't have permission to access this page.</p>
+                    <a class="btn btn-primary" href="/odoo">Vender</a>
+                </section>
                 <div class="oe_structure oe_empty" id="oe_structure_403_layout_1" t-att-data-editor-message="editor_above_error_message"/>
                 <t t-call="http_routing.http_error_container"/>
                 <div class="oe_structure oe_empty" id="oe_structure_403_layout_2" data-editor-message.translate="Drag blocks here to add them below the error message"/>
@@ -136,6 +145,7 @@
     </template>
 
     <template id="404" name="Page Not Found">
+        <t t-set="no_header" t-value="True"/>
         <t t-call="web.frontend_layout">
             <div id="wrap">
                 <t t-out="0"/>
@@ -144,13 +154,14 @@
                         <div class="container">
                             <div class="row align-items-center">
                                 <div class="col-lg-4 pb32">
-                                    <img class="img img-fluid mx-auto" src="/html_editor/shape/http_routing/404.svg?c2=o-color-2" alt=""/>
+                                    <img class="img img-fluid mx-auto" src="/web/static/img/vender/vender-mark.svg" alt="Vender"/>
                                 </div>
                                 <div class="col-lg-8 text-lg-start text-center my-auto">
                                     <h1 class="visually-hidden">Error 404</h1>
                                     <h2>We couldn't find the page you're looking for!</h2>
                                     <p></p>
-                                    <p><b>Don't panic.</b> If you think it's our mistake, please send us a message on <a href="/contactus">this page</a>.</p>
+                                    <p t-if="request.env.lang and request.env.lang.startswith('ar')">تحقّق من عنوان الصفحة أو عد إلى Vender.</p>
+                                    <p t-else="">Check the address and try again, or return to Vender.</p>
                                 </div>
                                 <div class="col-lg-12">
                                     <div class="s_hr pt32 pb48" data-snippet="s_hr" data-name="Separator">
@@ -160,7 +171,7 @@
                                 <div class="col-lg-12">
                                     <p class="text-center">Maybe you were looking for one of these <b>popular pages?</b></p>
                                     <ul class="list-inline text-center">
-                                        <li class="list-inline-item mb-2"><a href="/" class="btn btn-primary">Home</a></li>
+                                        <li class="list-inline-item mb-2"><a href="/odoo" class="btn btn-primary">Home</a></li>
                                     </ul>
                                 </div>
                             </div>

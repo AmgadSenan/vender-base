@@ -2,6 +2,7 @@
 
 {
     'name': 'Web',
+    'version': '20.0.1.2',
     'category': 'Hidden',
     'description': """
 Odoo Web core module.
@@ -22,6 +23,7 @@ This module provides the core of the Odoo Web Client.
         'views/neutralize_views.xml',
         'views/ir_ui_view_views.xml',
         'data/ir_attachment.xml',
+        'data/vender_home.xml',
         'data/report_layout.xml',
         'security/ir.access.csv',
     ],
@@ -56,9 +58,17 @@ This module provides the core of the Odoo Web Client.
 
             ('include', 'web.icons_fonts'),
             'web/static/src/webclient/navbar/navbar.scss',
+            'web/static/src/webclient/navbar/vender_sidebar.scss',
+            'web/static/src/webclient/navbar/vender_sidebar_section.xml',
+            # Native web owns the Vender Home action/menu and its frontend.
+            'web/static/src/webclient/vender_home/vender_home.js',
+            'web/static/src/webclient/vender_home/vender_home.xml',
+            'web/static/src/webclient/vender_home/vender_home.scss',
             'web/static/src/scss/animation.scss',
             'web/static/src/scss/mimetypes.scss',
             'web/static/src/scss/ui.scss',
+            'web/static/src/scss/vender_runtime_colors.scss',
+            'web/static/src/scss/vender_tajawal.scss',
 
             'web/static/src/polyfills/clipboard.js',
 
@@ -181,6 +191,9 @@ This module provides the core of the Odoo Web Client.
             'web/static/src/scss/base_frontend.scss',
             'web/static/src/scss/mimetypes.scss',
             'web/static/src/scss/ui.scss',
+            'web/static/src/scss/vender_runtime_colors.scss',
+            'web/static/src/scss/vender_tajawal.scss',
+            'web/static/src/scss/vender_auth.scss',
             'web/static/src/views/fields/signature/signature_field.scss',
 
             ('include', 'web.assets_frontend_minimal'),
@@ -333,7 +346,9 @@ This module provides the core of the Odoo Web Client.
         # ---------------------------------------------------------------------
         "web.assets_web_dark": [
             ('include', 'web.assets_web'),
+            ('after', 'web/static/src/scss/vender_primary_variables.scss', 'web/static/src/scss/vender_dark_variables.scss'),
             'web/static/src/**/*.dark.scss',
+            'web/static/src/scss/vender_dark_controls.scss',
         ],
 
         # ---------------------------------------------------------------------
@@ -365,6 +380,7 @@ This module provides the core of the Odoo Web Client.
             ('remove', 'web/static/src/core/emoji_picker/emoji_data.js'), # always lazy-loaded
         ],
         'web._assets_primary_variables': [
+            'web/static/src/scss/vender_primary_variables.scss',
             'web/static/src/scss/primary_variables.scss',
             'web/static/src/**/*.variables.scss',
         ],
@@ -398,10 +414,12 @@ This module provides the core of the Odoo Web Client.
             'web/static/src/scss/bootstrap_review_frontend.scss',
         ],
         'web._assets_backend_helpers': [
+            'web/static/src/scss/vender_backend_font_variables.scss',
             'web/static/src/scss/bootstrap_overridden.scss',
             'web/static/src/scss/bs_mixins_overrides_backend.scss',
         ],
         'web._assets_frontend_helpers': [
+            'web/static/src/scss/vender_frontend_variables.scss',
             'web/static/src/scss/bootstrap_overridden_frontend.scss',
         ],
 

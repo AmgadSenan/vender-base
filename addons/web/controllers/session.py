@@ -14,6 +14,8 @@ from odoo.exceptions import AccessError
 from odoo.http import Controller, request, route
 from odoo.http.response import Response
 from odoo.http.router import db_filter
+from .home import _vender_backend_url
+
 from odoo.http.session import (
     authenticate,
     logout,
@@ -85,9 +87,9 @@ class Session(Controller):
         logout(request.session)
 
     @route('/web/session/logout', type='http', auth='none', methods=['POST'], readonly=True)
-    def logout(self, redirect='/odoo'):
+    def logout(self, redirect='/vender'):
         logout(request.session, keep_db=True)
-        return request.redirect(redirect, 303)
+        return request.redirect(_vender_backend_url(redirect), 303)
 
     @route('/web/session/identity', type='http', auth='user', methods=['GET'], sitemap=False, check_identity=False)
     def session_identity(self, redirect=None):

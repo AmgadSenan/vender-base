@@ -116,7 +116,7 @@ function pathFromActionState(state) {
 }
 
 export function startUrl() {
-    return isScopedApp() ? "scoped_app" : "odoo";
+    return isScopedApp() ? "scoped_app" : "vender";
 }
 
 /**
@@ -200,7 +200,7 @@ function urlToState(urlObj) {
 
     const [prefix, ...splitPath] = urlObj.pathname.split("/").filter(Boolean);
 
-    if (["odoo", "scoped_app"].includes(prefix)) {
+    if (["odoo", "vender", "scoped_app"].includes(prefix)) {
         const actionParts = [...splitPath.entries()].filter(
             ([_, part]) => !isNumeric(part) && part !== "new"
         );
@@ -246,7 +246,7 @@ function urlToState(urlObj) {
             state.actionStack = actions;
         }
         if (prefix === "scoped_app" && !isDisplayStandalone()) {
-            // make sure /scoped_app are redirected to /odoo when using the browser instead of the PWA
+            // Non-standalone scoped apps should return to the canonical Vender backend.
             const url = location.origin + router.stateToUrl(state);
             urlObj.href = url;
         }
@@ -255,8 +255,8 @@ function urlToState(urlObj) {
 }
 
 async function shareUrl() {
-    // avoid exposing /scoped_app urls to the user and replace them with /odoo when possible
-    const url = location.href.replace("/scoped_app", "/odoo");
+    // Do not expose scoped-app links; share the canonical Vender URL.
+    const url = location.href.replace("/scoped_app", "/vender");
     await browser.navigator
         .share({
             url,

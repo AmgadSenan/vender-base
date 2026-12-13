@@ -96,6 +96,49 @@ patch(FormCompiler.prototype, {
                 isChatterAside: "false",
             });
         }
+        // Only aside chatter gets the overlay. Native bottom chatter and
+        // the special COMBO attachment layout remain unchanged.
+        const sideChatter = `["SIDE_CHATTER", "EXTERNAL_COMBO_XXL"].includes(__comp__.mailLayout(${hasPreview}))`;
+        const toggle = createElement("button", {
+            type: "button",
+            class: "o-vender-chatter-toggle btn btn-secondary d-print-none",
+            "t-if": `!__comp__.env.inDialog && ${sideChatter}`,
+            "t-att-title": "__comp__.venderChatterOpen() ? __comp__.venderChatterLabels.close : __comp__.venderChatterLabels.open",
+            "t-att-aria-label": "__comp__.venderChatterOpen() ? __comp__.venderChatterLabels.close : __comp__.venderChatterLabels.open",
+            "t-att-aria-expanded": "__comp__.venderChatterOpen()",
+            "t-on-click": "() => __comp__.toggleVenderChatter()",
+        });
+        append(toggle, createElement("i", { class: "oi", "data-icon": "forum", "aria-hidden": "true" }));
+        append(toggle, createElement("span", {
+            class: "ms-2",
+            "t-out": "__comp__.venderChatterLabels.heading",
+        }));
+        parentXml.insertBefore(toggle, chatterContainerHookXml);
+
+        const scrim = createElement("div", {
+            class: "o-vender-chatter-scrim d-print-none",
+            "t-if": `!__comp__.env.inDialog && ${sideChatter} && __comp__.venderChatterOpen()`,
+            "t-on-click": "() => __comp__.closeVenderChatter(true)",
+        });
+        parentXml.insertBefore(scrim, chatterContainerHookXml);
+
+        const panelHeading = createElement("div", {
+            class: "o-vender-chatter-panel-heading d-print-none",
+        });
+        append(panelHeading, createElement("strong", {
+            "t-out": "__comp__.venderChatterLabels.heading",
+        }));
+        const close = createElement("button", {
+            type: "button",
+            class: "btn btn-link o-vender-chatter-close",
+            "t-att-title": "__comp__.venderChatterLabels.close",
+            "t-att-aria-label": "__comp__.venderChatterLabels.close",
+            "t-on-click": "() => __comp__.closeVenderChatter(true)",
+        });
+        append(close, createElement("i", { class: "oi", "data-icon": "close", "aria-hidden": "true" }));
+        append(panelHeading, close);
+        chatterContainerHookXml.insertBefore(panelHeading, chatterContainerHookXml.firstChild);
+
         // after sheet bg (standard position, either aside or below)
         setAttributes(chatterContainerXml, {
             isInFormSheetBg: `["COMBO", "BOTTOM_CHATTER"].includes(__comp__.mailLayout(${hasPreview}))`,
@@ -106,7 +149,9 @@ patch(FormCompiler.prototype, {
             "t-if": `${
                 tIf ? tIf : "true"
             } and (!["COMBO", "NONE"].includes(__comp__.mailLayout(${hasPreview})))`, // opposite of sheetBgChatterContainerHookXml
-            "t-attf-class": `{{ ["SIDE_CHATTER", "EXTERNAL_COMBO_XXL"].includes(__comp__.mailLayout(${hasPreview})) ? "o-aside w-print-100" : "mt-4 mt-md-0" }}`,
+            "t-attf-class": `{{ ${sideChatter} ? "o-aside w-print-100 o-vender-chatter-overlay" : "mt-4 mt-md-0" }} {{ ${sideChatter} && __comp__.venderChatterOpen() ? "is-vender-open" : "" }}`,
+            "t-att-aria-hidden": `${sideChatter} && !__comp__.venderChatterOpen() ? "true" : "false"`,
+            "t-att-inert": `${sideChatter} && !__comp__.venderChatterOpen() ? "" : undefined`,
         });
         append(parentXml, chatterContainerHookXml);
         return res;

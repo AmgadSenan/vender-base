@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+<t t-name="web.VenderSidebarMenuSection">
+        <li t-if="section.childrenTree.length" class="vender_shell_group" t-att-class="{'has-active-child': this.venderSectionHasMenu(section, this.venderSelectedMenuId)}">
+            <div class="vender_shell_group_header">
+                <button class="vender_shell_group_icon_trigger" type="button" t-att-title="section.name" t-att-aria-label="section.name" t-att-aria-expanded="depth === 0 ? this.isVenderFlyoutOpen(section) : this.isVenderSectionExpanded(section)" t-on-click="ev =&gt; this.toggleVenderSection(section, ev)">
+                    <img t-if="depth === 0 and section.webIconData" class="vender_shell_menu_icon_image" t-att-src="section.webIconData" alt="" />
+                    <i t-elif="depth === 0 and section.webIcon and (section.webIcon.startsWith('fa ') || section.webIcon.startsWith('oi '))" t-att-class="section.webIcon.split(',')[0]" t-att-style="'color:' + (section.webIcon.split(',')[1] || 'var(--vender-secondary)')" aria-hidden="true" />
+                    <svg t-elif="depth === 0 and this.venderSectionIconPath(section)" class="vender_shell_menu_semantic_icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path t-att-d="this.venderSectionIconPath(section)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span t-else="" class="vender_shell_menu_monogram" aria-hidden="true" t-out="this.venderSectionMonogram(section.name)" />
+                </button>
+                <a t-if="depth > 0 and section.actionID" class="vender_shell_groupname vender_shell_group_action" t-att-href="this.venderMenuHref(section)" t-att-title="section.name" t-att-class="{'is-active': this.isVenderMenuActive(section)}" t-on-click.prevent="() =&gt; this.selectVenderSidebarMenu(section)">
+                    <span class="vender_shell_label" t-out="section.name" />
+                </a>
+                <button t-else="" class="vender_shell_groupname vender_shell_group_toggle_name" type="button" t-att-title="section.name"
+                        t-att-aria-expanded="depth === 0 ? this.isVenderFlyoutOpen(section) : this.isVenderSectionExpanded(section)"
+                        t-on-click="ev =&gt; this.toggleVenderSection(section, ev)">
+                    <span class="vender_shell_label" t-out="section.name" />
+                </button>
+                <button class="vender_shell_group_arrow" type="button" t-att-title="(depth === 0 ? this.isVenderFlyoutOpen(section) : this.isVenderSectionExpanded(section)) ? this.venderSidebarLabels.collapseSection : this.venderSidebarLabels.expandSection" t-att-aria-label="section.name + ': ' + ((depth === 0 ? this.isVenderFlyoutOpen(section) : this.isVenderSectionExpanded(section)) ? this.venderSidebarLabels.collapseSection : this.venderSidebarLabels.expandSection)" t-att-aria-expanded="depth === 0 ? this.isVenderFlyoutOpen(section) : this.isVenderSectionExpanded(section)" t-on-click="ev =&gt; this.toggleVenderSection(section, ev)">
+                    <svg class="vender_shell_group_chevron" t-att-class="{'is-expanded': depth === 0 ? this.isVenderFlyoutOpen(section) : this.isVenderSectionExpanded(section)}" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m15 5-6 7 6 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+            <ul t-if="depth > 0 and this.isVenderSectionExpanded(section)" class="vender_shell_group_children">
+                <t t-foreach="section.childrenTree" t-as="child" t-key="child.id">
+                    <t t-call="web.VenderSidebarMenuSection" section="child" depth="depth + 1" />
+                </t>
+            </ul>
+            <div t-if="depth === 0 and this.isVenderFlyoutOpen(section)" class="vender_shell_flyout"
+                 role="dialog" t-att-aria-label="section.name"
+                 t-att-style="'--vender-flyout-top:' + this.venderSidebar.flyoutTop + 'px'">
+                <div class="vender_shell_flyout_heading">
+                    <span t-out="section.name" />
+                    <button type="button" class="vender_shell_flyout_close"
+                            t-att-aria-label="this.venderSidebarLabels.close"
+                            t-on-click="() => this.closeVenderFlyout(true)">&#215;</button>
+                </div>
+                <ul class="vender_shell_flyout_children">
+                    <!-- A parent with its own action retains that destination. -->
+                    <li t-if="section.actionID" class="vender_shell_leaf vender_shell_direct_action">
+                        <a t-att-href="this.venderMenuHref(section)"
+                           t-att-class="{'is-active': this.isVenderMenuActive(section)}"
+                           t-on-click.prevent="() => this.selectVenderSidebarMenu(section)">
+                            <span class="vender_shell_label" t-out="section.name" />
+                        </a>
+                    </li>
+                    <t t-foreach="section.childrenTree" t-as="child" t-key="child.id">
+                        <t t-call="web.VenderSidebarMenuSection" section="child" depth="depth + 1" />
+                    </t>
+                </ul>
+            </div>
+        </li>
+        <li t-else="" class="vender_shell_leaf">
+            <a t-att-href="this.venderMenuHref(section)" t-att-title="section.name" t-att-aria-label="section.name" t-att-aria-current="this.isVenderMenuActive(section) ? 'page' : undefined" t-att-data-menu-xmlid="section.xmlid" t-att-class="{'is-active': this.isVenderMenuActive(section)}" t-on-click.prevent="() =&gt; this.selectVenderSidebarMenu(section)">
+
+                <img t-if="depth === 0 and section.webIconData" class="vender_shell_menu_icon_image" t-att-src="section.webIconData" alt="" />
+                <i t-elif="depth === 0 and section.webIcon and (section.webIcon.startsWith('fa ') || section.webIcon.startsWith('oi '))" t-att-class="section.webIcon.split(',')[0]" t-att-style="'color:' + (section.webIcon.split(',')[1] || 'var(--vender-secondary)')" aria-hidden="true" />
+                <svg t-elif="depth === 0" class="vender_shell_menu_semantic_icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path t-att-d="this.venderSectionIconPath(section)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span t-else="" class="vender_shell_leaf_icon" aria-hidden="true" />
+                <span class="vender_shell_label" t-out="section.name" />
+            </a>
+        </li>
+    </t>
+
+</templates>

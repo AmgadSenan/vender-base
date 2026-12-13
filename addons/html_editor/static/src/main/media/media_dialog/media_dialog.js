@@ -129,7 +129,7 @@ export class MediaDialog extends Component {
 
         if (!this.props.noImages) {
             this.addTab(TABS.IMAGES, {
-                useMediaLibrary: this.props.useMediaLibrary,
+                useMediaLibrary: false, // Vender: local media only
                 multiSelect: this.props.multiImages,
                 addFieldImage: this.props.addFieldImage,
             });

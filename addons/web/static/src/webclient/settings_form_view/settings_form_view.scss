@@ -152,11 +152,11 @@ body:not(.o_touch_device) .o_settings_container .o_field_selection {
                }
 
                .o_settings_container {
-                   max-width: map-get($grid-breakpoints, lg); // Provide a maximum container size to ensure readability
+                   max-width: 1280px; // Use available workspace without excessively wide settings columns
                    @include media-breakpoint-up(md) {
                         @include o-base-settings-horizontal-padding(0);
                    }
-                   margin-bottom: 24px;
+                   margin-bottom: 12px;
                }
            }
 

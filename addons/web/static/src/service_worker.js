@@ -1,8 +1,8 @@
 // @odoo-module ignore
 
 /* eslint-disable no-restricted-globals */
-const cacheName = "odoo-sw-cache";
-const homepageURL = "/odoo";
+const cacheName = "vender-sw-cache";
+const homepageURL = "/vender";
 const offLineURL = `${homepageURL}/offline`;
 
 let sessionInfo = null;
@@ -59,7 +59,7 @@ const readDataOnCache = async (url) => {
     if (url === offLineURL) {
         return response;
     }
-    // if you come from /odoo to project the url is now /odoo/project, but it doesn't exist in cache so use /odoo instead
+    // A deep /vender URL uses the cached /vender entry when offline.
     if (!response) {
         return readDataOnCache(homepageURL);
     }
@@ -106,7 +106,7 @@ const navigateOrDisplayOfflinePage = async (request) => {
 
 const serveShareTarget = (event) => {
     // Redirect so the user can refresh the page without resending data.
-    event.respondWith(Response.redirect("/odoo?share_target=trigger"));
+    event.respondWith(Response.redirect("/vender?share_target=trigger"));
     event.waitUntil(
         (async () => {
             // The page sends this message to tell the service worker it's ready to receive the file.
