@@ -60,7 +60,7 @@ for line in result.stdout.splitlines():
     hosts[name].update(domains)
     if domains or re.search(r'odoo\.addons\.iap|iap_tools\.|iap\.account|odoo\.com/(pricing|trial|upgrade)', value):
         signals[name].add(path)
-iap = closure('iap')
+iap = closure('iap') - {'iap'} if 'iap' not in mods else closure('iap')
 profile = json.loads((ROOT / 'vender/technical-core.json').read_text())
 approved = set(profile['default_roots'])
 todo = list(approved)
@@ -72,6 +72,14 @@ while todo:
         if dep not in approved:
             approved.add(dep)
             todo.append(dep)
+
+support = set(profile.get('required_support_addons', {}))
+expected = approved | support
+if profile['source_policy'] == 'approved_addon_closure_only':
+    if set(mods) != expected:
+        raise ValueError(f'Unexpected source set: extra={sorted(set(mods)-expected)}, missing={sorted(expected-set(mods))}')
+    if any(missing[n] for n in expected):
+        raise ValueError('Missing dependency in retained source')
 
 rows = []
 for name, (path, m) in sorted(mods.items()):
@@ -91,6 +99,7 @@ for name, (path, m) in sorted(mods.items()):
                      depends=';'.join(sorted(m.get('depends',[]))),
                      missing_dependencies=';'.join(sorted(missing[name])),
                      approved_core=name in approved,
+                     required_support=name in support,
                      direct_reverse=';'.join(sorted(reverse[name])),
                      reverse_closure_including_self=len(closure(name)),
                      category=category,rationale=reason,review_status='static_provisional',
@@ -103,4 +112,4 @@ with OUT.open('w', encoding='utf-8', newline='') as f:
 print(json.dumps({'modules':len(rows),'categories':dict(Counter(r['category'] for r in rows)),
                   'licenses':dict(Counter(r['license'] for r in rows)),
                   'applications':sum(r['application'] for r in rows),
-                  'iap_closure':len(iap), 'approved_core':len(approved), 'missing_dependency_modules':sum(bool(v) for v in missing.values()),'signal_modules':len([n for n,s in signals.items() if s])},sort_keys=True))
+                  'iap_closure':len(iap), 'approved_core':len(approved), 'required_support':len(support), 'missing_dependency_modules':sum(bool(v) for v in missing.values()),'signal_modules':len([n for n,s in signals.items() if s])},sort_keys=True))

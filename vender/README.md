@@ -1,6 +1,6 @@
 # Vender technical core
 
-Vender is an independent technical platform based on Odoo Community 20.0. Vender Base is curated incrementally: only the approved technical roots in the profile and their resolved dependencies are in the current compatibility and acceptance scope. The upstream source tree is a reference, not an approved installation catalog. Product applications and their configurations remain downstream; admission of additional native modules requires a focused compatibility review.
+Vender is an independent technical platform based on Odoo Community 20.0. Vender Base is curated incrementally: only the approved technical roots in the profile and their resolved dependencies are in the current compatibility and acceptance scope. The full upstream tree is available in upstream Git and historical revisions, not in the current curated checkout. Product applications and their configurations remain downstream; admission of additional native modules requires a focused compatibility review.
 
 ## Development
 
@@ -83,9 +83,9 @@ See [LIFECYCLE.md](LIFECYCLE.md) for the branch and Pull Request workflow on `ve
 
 ## Technical profile
 
-The approved core starts with the 15 default roots in `technical-core.json`. The optional technical roots are candidates, not pre-approved additions. Remove unwanted commercial services and dependencies from the approved core without adapting every unapproved native addon. If a future module needs an excluded service, review and adapt that module and its actual dependency closure when it is admitted. Do not install unapproved modules as part of core acceptance merely because their files are present.
+The approved core starts with the 15 default roots in `technical-core.json`. The deferred technical candidates are not present in this checkout or pre-approved additions. Remove unwanted commercial services and dependencies from the approved core without adapting every unapproved native addon. If a future module needs an excluded service, review and adapt that module and its actual dependency closure when it is admitted. Do not install unapproved modules as part of core acceptance merely because their files are present.
 
-The checkout retains unapproved native addons as reference except the deliberately excluded commercial modules listed in [audit/CORE_EXCLUSIONS.md](audit/CORE_EXCLUSIONS.md). The remaining reference files may still be discovered by native Odoo; their presence does not confer support or approval. Do not install unapproved modules before admission. Further runtime catalog curation is separate from this source exclusion.
+The source checkout contains only the approved native addon closure and necessary support addons (15 default roots plus rpc and http_routing). Standalone test addons are deferred; tests embedded in retained modules and the engine remain. See [audit/CURATED_SOURCE.md](audit/CURATED_SOURCE.md) for the exact restoration and validation process. Product repositories still supply their own addons separately. Existing databases and downstream products must not be switched to this source without dependency and migration review.
 
 `technical-core.json` defines the default technical modules and optional technical extensions. On a new, isolated development database, disable automatic installation with Odoo's `skip_auto_install` configuration option (or `--skip-auto-install` for the installation command). Install the listed default roots explicitly, without demo data if desired. Resolve dependencies and inspect the actual installed modules. Do not use this profile to uninstall modules from an existing database. Product modules and bridges must be selected explicitly by the product.
 
