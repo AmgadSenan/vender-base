@@ -4,7 +4,7 @@
 
 Vender Base is the technical platform derived from Odoo Community `20.0`, retaining the complete native source (`complete_native_source`) while keeping ERP product applications, product configuration, and production deployments downstream.
 
-This lifecycle uses standard Git, Docker Compose, PostgreSQL 17, `tar`, and native Odoo 20.0 CLI tools (`odoo-bin`, `odoo-bin module`, `migrations/`, `--test-tags`). It does not introduce custom release orchestrators or wrappers. Runtime hardening and security validation are tracked separately under `#23`, and foundational technical release acceptance under `#24`.
+This lifecycle uses standard Git, Docker Compose, PostgreSQL 17, `tar`, and native Odoo 20.0 CLI tools (`odoo-bin`, `odoo-bin module`, `migrations/`, `--test-tags`). It does not introduce custom release orchestrators or wrappers. Runtime hardening and security validation are documented in `#23` ([runtime/SECURITY_VALIDATION.md](runtime/SECURITY_VALIDATION.md)), and foundational technical release acceptance (`vender-base/20.0.1` candidate) in `#24` ([releases/20.0.1.md](releases/20.0.1.md)).
 
 ## 2. Branch and Pull Request Workflow
 
@@ -53,7 +53,7 @@ Source revisions and runtime images evolve on separate lifecycles:
   - `vender/base-runtime:20.0-dev` (`dev` target): adds `python3-watchdog` (`3.0.0`) for native `--dev=reload` in local development.
 - **Resolved and remaining boundaries**:
   - The `#21`/`#22` runtime compatibility gaps (`postgresql-client-17`, `phonenumbers`, `markdown2`, and dev `watchdog`) are resolved in `vender/runtime/Dockerfile` (`#23`).
-  - Browser tour testing (`chromium`) remains excluded from the default images and isolated in [runtime/Dockerfile.browser](runtime/Dockerfile.browser) (see [runtime/BROWSER_TESTS.md](runtime/BROWSER_TESTS.md)). Downstream CI/CD and production hardening remain outside `#23` (`#24`).
+  - Browser tour testing (`chromium`) remains excluded from the default images and isolated in [runtime/Dockerfile.browser](runtime/Dockerfile.browser) (see [runtime/BROWSER_TESTS.md](runtime/BROWSER_TESTS.md)). Foundational technical release acceptance is recorded in [releases/20.0.1.md](releases/20.0.1.md) (`#24`), while downstream CI/CD and production hardening remain gated before external activation.
 
 ## 5. Module Upgrades and Native Odoo Migrations
 

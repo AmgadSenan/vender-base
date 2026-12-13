@@ -66,12 +66,16 @@ docker compose -f vender/dev/compose.yaml -f vender/dev/compose.external.yaml up
 #### Known limitations (development only)
 
 - Browser tour tests are excluded from the default runtime (`vender/base-runtime:20.0` / `20.0-dev`); an optional test-only Chrome image is defined in [runtime/Dockerfile.browser](runtime/Dockerfile.browser) (see [runtime/BROWSER_TESTS.md](runtime/BROWSER_TESTS.md)).
-- `postgresql-client-17` (`pg_dump`/`psql` `17.12`), `phonenumbers` (`8.12.57`), `markdown2`, and dev-only `python3-watchdog` (`3.0.0`) are included in the standard runtime targets (`20.0` / `20.0-dev`); downstream CI/CD and production hardening remain scoped outside `#23` (`#24`).
+- `postgresql-client-17` (`pg_dump`/`psql` `17.12`), `phonenumbers` (`8.12.57`), `markdown2`, and dev-only `python3-watchdog` (`3.0.0`) are included in the standard runtime targets (`20.0` / `20.0-dev`); foundational acceptance is recorded in [releases/20.0.1.md](releases/20.0.1.md), while downstream CI/CD, production hardening, and external exposure sign-off remain gated outside Vender Base.
 - `list_db = False` disables the web database manager; manage databases with `init-db`, `psql`, or `odoo-bin`. Default credentials (`admin`/`admin`, `vender`/`vender`) are strictly for loopback local development.
 
 ## Runtime
 
 See [runtime/README.md](runtime/README.md) for the clean source-independent runtime definition (`runtime` and `dev` targets), [runtime/SECURITY_VALIDATION.md](runtime/SECURITY_VALIDATION.md) for rebuildability, compatibility, dependency inventory, and OSV vulnerability validation, and [runtime/BROWSER_TESTS.md](runtime/BROWSER_TESTS.md) for optional browser testing.
+
+## Foundational Release
+
+See [releases/20.0.1.md](releases/20.0.1.md) for the `vender-base/20.0.1` foundational technical release acceptance candidate (`#24`), exact compatible source/runtime revisions, verified security controls, and carried-forward production/downstream deployment boundaries.
 
 ## Development and release lifecycle
 
