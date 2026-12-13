@@ -3,16 +3,12 @@
 import contextlib
 import datetime
 import logging
-import json
-from ast import literal_eval
 
-import requests
 
 from odoo import api, fields, release, SUPERUSER_ID
 from odoo.exceptions import UserError
 from odoo.models import AbstractModel
 from odoo.tools.translate import _
-from odoo.tools import config
 
 _logger = logging.getLogger(__name__)
 
@@ -70,17 +66,8 @@ class Publisher_WarrantyContract(AbstractModel):
 
     @api.model
     def _get_sys_logs(self):
-        """
-        Utility method to send a publisher warranty get logs messages.
-        """
-        msg = self._get_message()
-        arguments = {'arg0': json.dumps(msg), "action": "update"}
-
-        url = config.get("publisher_warranty_url")
-
-        r = requests.post(url, data=arguments, timeout=30)
-        r.raise_for_status()
-        return literal_eval(r.text)
+        """Vender does not contact the upstream subscription/telemetry service."""
+        return {"messages": []}
 
     def update_notification(self, cron_mode=True):
         """
