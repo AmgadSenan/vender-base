@@ -1,6 +1,6 @@
 # Vender technical core
 
-Vender is an independent technical platform based on Odoo Community 20.0. The complete native Odoo source is retained. Product applications and their configurations are selected and maintained by downstream projects.
+Vender is an independent technical platform based on Odoo Community 20.0. Vender Base is curated incrementally: only the approved technical roots in the profile and their resolved dependencies are in the current compatibility and acceptance scope. The upstream source tree is a reference, not an approved installation catalog. Product applications and their configurations remain downstream; admission of additional native modules requires a focused compatibility review.
 
 ## Development
 
@@ -82,6 +82,10 @@ See [releases/20.0.1.md](releases/20.0.1.md) for the `vender-base/20.0.1` founda
 See [LIFECYCLE.md](LIFECYCLE.md) for the branch and Pull Request workflow on `vender/20.0`, separation of merge, pinned Base releases (`vender-base/20.0.<n>`), and downstream product activation, source/runtime decoupling, safe module upgrades (`odoo-bin module upgrade --dry-run` and `-u`), consistent PostgreSQL 17 database and filestore backup/recovery, and the code-only vs. full consistent rollback policy.
 
 ## Technical profile
+
+The approved core starts with the 15 default roots in `technical-core.json`. The optional technical roots are candidates, not pre-approved additions. Remove unwanted commercial services and dependencies from the approved core without adapting every unapproved native addon. If a future module needs an excluded service, review and adapt that module and its actual dependency closure when it is admitted. Do not install unapproved modules as part of core acceptance merely because their files are present.
+
+The current checkout still contains the upstream reference tree; the policy does not itself restrict runtime discovery or delete source files. Commercial-service exclusion and separation of reference source from supported runtime availability require explicit implementation and validation under [#34](https://github.com/AmgadSenan/vender-base/issues/34).
 
 `technical-core.json` defines the default technical modules and optional technical extensions. On a new, isolated development database, disable automatic installation with Odoo's `skip_auto_install` configuration option (or `--skip-auto-install` for the installation command). Install the listed default roots explicitly, without demo data if desired. Resolve dependencies and inspect the actual installed modules. Do not use this profile to uninstall modules from an existing database. Product modules and bridges must be selected explicitly by the product.
 

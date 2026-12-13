@@ -2,7 +2,9 @@
 
 ## 1. Scope and Principles
 
-Vender Base is the technical platform derived from Odoo Community `20.0`, retaining the complete native source (`complete_native_source`) while keeping ERP product applications, product configuration, and production deployments downstream.
+Vender Base is the technical platform derived from Odoo Community `20.0`, with an incrementally curated approved technical core (`upstream_reference_curated_approved_core`). The upstream tree and history provide reference material, not a guarantee that all native modules are supported or remain installable. ERP product configuration and production deployments remain downstream.
+
+The 15 default roots and their actual dependency closure define the current acceptance scope. Optional technical roots and all other native addons are candidates until explicitly admitted. When excluding commercial services or changing shared code, review and adapt only the approved core and its dependencies. An unapproved module affected by a change is reviewed at admission, not preemptively modified. Admission requires a documented need, dependency and commercial-service review, necessary adaptation, and focused acceptance; update the approved scope only after review. Preserve applicable licenses and upstream ancestry.
 
 This lifecycle uses standard Git, Docker Compose, PostgreSQL 17, `tar`, and native Odoo 20.0 CLI tools (`odoo-bin`, `odoo-bin module`, `migrations/`, `--test-tags`). It does not introduce custom release orchestrators or wrappers. Runtime hardening and security validation are documented in `#23` ([runtime/SECURITY_VALIDATION.md](runtime/SECURITY_VALIDATION.md)), and foundational technical release acceptance (`vender-base/20.0.1` candidate) in `#24` ([releases/20.0.1.md](releases/20.0.1.md)).
 
@@ -10,7 +12,7 @@ This lifecycle uses standard Git, Docker Compose, PostgreSQL 17, `tar`, and nati
 
 - **`vender/20.0`**: Approved platform integration branch preserving upstream Odoo `20.0` ancestry (`official-baseline` / `upstream`). Never rewrite or force-push `vender/20.0`.
 - **Task branches**: Branch from the latest `origin/vender/20.0` using focused short-lived names (`vender/<task-slug>`). Keep each Pull Request scoped to one issue or technical change targeting `vender/20.0`.
-- **Upstream sync**: Integrate upstream Odoo `20.0` fixes through reviewed Pull Requests against `vender/20.0` while preserving `complete_native_source` and keeping diffs minimal and inspectable.
+- **Upstream sync**: Integrate upstream Odoo `20.0` fixes through reviewed Pull Requests against `vender/20.0` while preserving upstream ancestry, reviewing the approved core and its dependency closure, and keeping diffs minimal and inspectable. Unapproved reference addons do not require regression testing merely because a core change affects them.
 - **PR review checklist**:
   1. Link the tracking issue and state the exact base commit SHA.
   2. Keep changes minimal; avoid modifying unrelated Odoo modules or `vender/technical-core.json` unless explicitly intended.

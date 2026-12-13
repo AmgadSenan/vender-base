@@ -36,11 +36,17 @@ The initial issue counts were refined using source signals: 17 more modules ente
 
 None of the 15 default technical roots is in the declared IAP closure; this is not a runtime guarantee (CRM and website show why). Source-level targeted review above is complete for scoping the next batches, but individual provider and all transitive Python/XML/JS/data/cron paths must be verified in their implementing issue. Do not claim complete egress inventory or final per-module approval.
 
-## Proposed source policy (owner review)
+## Scope correction (owner-approved 2026-12-13)
+
+This catalog is historical discovery evidence, not a plan to adapt all 660 addons. The owner approved the 15 default technical roots and their actual dependencies as the current scope. The baseline closure is exactly those 15 names, with no declared IAP dependency. Optional roots are candidates. The classification and implementation batches below are historical proposals, superseded where they imply adapting unapproved modules. CRM #32/#33 is deferred and closed unmerged; Website, SMS, POS, accounting and other unapproved modules will be reviewed when admitted.
+
+Active implementation issue: [#34](https://github.com/AmgadSenan/vender-base/issues/34). Within the approved core, the first targeted scan identifies commercial upgrade links in base module views and the publisher-warranty call in mail/models/update.py plus its core configuration. The next implementation must review those and other approved-core call paths and exclude IAP/subscription without requiring all upstream dependents to work. Source presence does not equal approval; actual runtime/catalog exclusion is not yet implemented.
+
+## Historical proposed source policy (superseded by scope correction)
 
 Replace `complete_native_source` with a curated Vender distribution policy only in an implementation PR after approval; leave current profile unchanged in this audit. Preserve Git upstream ancestry and original license notices. Retain useful native modules and optional integrations; adapt shared functionality before excluding purely commercial addons. Record every excluded addon and replacement in a maintained allow/exclusion decision ledger, and re-run the catalog and check for reintroduced services on upstream sync. Keep existing explicit product roots and dependency closure. No new repository or separate runtime orchestrator. Source exclusions from future installations are distinct from supported migration/uninstall for previously installed addons; never delete files while an existing database still requires those modules.
 
-## Implementation batches and acceptance
+## Historical implementation batches (superseded by scope correction)
 
 - VB-02a: decouple local IAP helpers used by CRM/website, then eliminate dedicated lead enrichment/mining and autocomplete/postage bridges; inspect import, registry, XML IDs, JS assets, scheduled jobs and test dependencies for each removal. Use local isolated CRM, website, contacts, POS and invoice PDF/email checks.
 - VB-02b: separate SMS provider interface/automation from the default Odoo IAP path; confirm no provider configured fails clearly without network, and an explicitly configured test provider can dispatch and report status. Test native non-SMS automation and affected bridges. Remove remaining IAP core only after retained localizations and callers no longer need it; record any unsupported statutory connector.

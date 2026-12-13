@@ -34,7 +34,7 @@
     "without_demo": true,
     "default_language": "ar_001"
   },
-  "source_policy": "complete_native_source",
+  "source_policy": "upstream_reference_curated_approved_core",
   "product_policy": "explicit_product_roots_and_closure",
   "profile_note": "The platform revision identifies the tested source tree before this profile was added."
 }
