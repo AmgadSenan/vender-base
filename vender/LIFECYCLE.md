@@ -55,10 +55,10 @@ Source revisions and runtime images evolve on separate lifecycles:
 
 ## 5. Module Upgrades and Native Odoo Migrations
 
-Before applying an update, classify it:
+Before applying an update, classify it by **actual schema/data impact and backward compatibility**, not by file extension:
 
-- **Code-only change** (Python/controller/JS/CSS/translation adjustments without manifest version bumps, schema changes, or XML data/view changes): switch source revision and restart `odoo` (`docker compose -f vender/dev/compose.yaml restart odoo`).
-- **Schema/data/view upgrade** (field/table changes, `ir.model.access.csv`, views, security rules, or manifest version increments): capture a consistent DB + filestore backup first, stop `odoo`, and run native Odoo upgrades.
+- **Code-only change**: Valid only when the change is fully backward-compatible with the existing database schema, stored data, views, asset bundles, and translations (for example, pure runtime method or controller logic requiring no schema/data update, translation import, or asset invalidation). Deploy by updating the pinned source revision and restarting `odoo` (`docker compose -f vender/dev/compose.yaml restart odoo`).
+- **Upgrade-required change (schema, data, views, assets, or translations)**: Any change that modifies ORM fields/tables/constraints in Python files, security rules (`security/ir.access.csv`), XML views/data/templates, asset bundle definitions, manifest versions, or `.po` translations (which require `-u <module>`, plus `--i18n-overwrite` when overwriting existing translations, or explicit asset invalidation/regeneration). When in doubt, treat a change as upgrade-required: quiesce all writers, capture a consistent DB + filestore backup first, and run native Odoo module upgrades.
 
 ### Native Inspection, Dry-Run, and Upgrade Commands
 
@@ -83,30 +83,46 @@ Place schema or data transitions inside standard Odoo module migration scripts (
 
 ## 6. Consistent Database and Filestore Backup and Recovery
 
-PostgreSQL rows (`ir.attachment`) reference content-addressed files in `/var/lib/odoo/filestore/<db>`. Always capture and restore the database dump and filestore together while `odoo` is stopped so no writes occur between them. Store backup files outside the Git repository.
+PostgreSQL rows (`ir.attachment`) reference content-addressed files in `/var/lib/odoo/filestore/<db>`. Before any backup or recovery:
 
-### Capture Consistent Backup
+- **Quiesce all writers**: stop `odoo` (`docker compose -f vender/dev/compose.yaml stop odoo`) and ensure no cron workers, one-shot `odoo-bin`/`shell` runs, or external clients are writing to the target database or filestore.
+- **Verify target and matching metadata**: confirm the exact isolated local target database name, backup checksums (`sha256sum -c`), and that the backup's recorded pinned source SHA, compatible runtime image/digest, database name, and PostgreSQL major series match the target environment.
+- **Fail closed**: run every step with `set -euo pipefail` (or verify exit code `0` after each command) before proceeding. If `dropdb`, `createdb`, `pg_restore`, or filestore extraction fails, **do not start `odoo` or `web`** against a partial or mismatched database/filestore; investigate and re-verify first.
+- **Data-loss boundary**: full recovery replaces the target database and filestore with the backup snapshot and **discards all post-backup writes**. Store backup artifacts outside the Git repository.
+
+### Capture Consistent Backup (Isolated Local Example)
 
 ```bash
+set -euo pipefail
+TARGET_DB=vender_base_dev  # Verify target: isolated local dev database only; never Business/staging/prod
+TAG="<release-or-snapshot-tag>"
+BACKUP_DIR="/path/to/backups"
+
 docker compose -f vender/dev/compose.yaml stop odoo
-mkdir -p /path/to/backups
-docker compose -f vender/dev/compose.yaml exec -T db pg_dump -U vender -Fc <db_name> > /path/to/backups/<tag>.dump
-docker compose -f vender/dev/compose.yaml run --rm --no-deps --entrypoint tar odoo -czf - -C /var/lib/odoo/filestore <db_name> > /path/to/backups/<tag>.filestore.tar.gz
-sha256sum /path/to/backups/<tag>.dump /path/to/backups/<tag>.filestore.tar.gz > /path/to/backups/<tag>.sha256
+mkdir -p "${BACKUP_DIR}"
+docker compose -f vender/dev/compose.yaml exec -T db pg_dump -U vender -Fc "${TARGET_DB}" > "${BACKUP_DIR}/${TAG}.dump"
+docker compose -f vender/dev/compose.yaml run --rm --no-deps --entrypoint tar odoo -czf - -C /var/lib/odoo/filestore "${TARGET_DB}" > "${BACKUP_DIR}/${TAG}.filestore.tar.gz"
+sha256sum "${BACKUP_DIR}/${TAG}.dump" "${BACKUP_DIR}/${TAG}.filestore.tar.gz" > "${BACKUP_DIR}/${TAG}.sha256"
 ```
 
 *(Note: Once `#23` provides `postgresql-client-17` in the runtime image, native `odoo-bin db dump` and `odoo-bin db load --force --move` can produce and restore combined zip archives directly from the runtime container.)*
 
-### Restore Consistent Backup
+### Restore Consistent Backup (Isolated Local Example)
 
-Verify `sha256sum -c /path/to/backups/<tag>.sha256`, ensure `odoo` is stopped and source is checked out to the matching pinned revision, then restore the database and replace the filestore cleanly (removing any post-backup orphan files):
+Verify checksums, confirm all writers are quiesced and source is checked out to the pinned revision matching the backup, and verify every command completes cleanly before starting services (any post-backup writes on `TARGET_DB` are discarded):
 
 ```bash
+set -euo pipefail
+TARGET_DB=vender_base_dev  # Verify target: isolated local dev database only; never Business/staging/prod
+TAG="<release-or-snapshot-tag>"
+BACKUP_DIR="/path/to/backups"
+
+sha256sum -c "${BACKUP_DIR}/${TAG}.sha256"
 docker compose -f vender/dev/compose.yaml stop odoo
-docker compose -f vender/dev/compose.yaml exec -T db dropdb -U vender --if-exists --force <db_name>
-docker compose -f vender/dev/compose.yaml exec -T db createdb -U vender -O vender <db_name>
-docker compose -f vender/dev/compose.yaml exec -T db pg_restore -U vender -d <db_name> --no-owner --exit-on-error < /path/to/backups/<tag>.dump
-docker compose -f vender/dev/compose.yaml run --rm --no-deps --entrypoint sh odoo -c "rm -rf /var/lib/odoo/filestore/<db_name> && tar -xzf - -C /var/lib/odoo/filestore" < /path/to/backups/<tag>.filestore.tar.gz
+docker compose -f vender/dev/compose.yaml exec -T db dropdb -U vender --if-exists --force "${TARGET_DB}"
+docker compose -f vender/dev/compose.yaml exec -T db createdb -U vender -O vender "${TARGET_DB}"
+docker compose -f vender/dev/compose.yaml exec -T db pg_restore -U vender -d "${TARGET_DB}" --no-owner --exit-on-error < "${BACKUP_DIR}/${TAG}.dump"
+docker compose -f vender/dev/compose.yaml run --rm --no-deps --entrypoint sh odoo -c 'rm -rf "/var/lib/odoo/filestore/$1" && tar -xzf - -C /var/lib/odoo/filestore' sh "${TARGET_DB}" < "${BACKUP_DIR}/${TAG}.filestore.tar.gz"
 docker compose -f vender/dev/compose.yaml up -d odoo web
 ```
 
@@ -116,5 +132,5 @@ After startup, verify `/web/health?db_server_status=1`, installed module version
 
 | Change Type | Rollback Strategy | Action |
 |---|---|---|
-| **Code-only regression** (no `-u`, no schema/data migration) | **Code-only rollback** | Check out the previous pinned source SHA and run `docker compose -f vender/dev/compose.yaml restart odoo`. Preserves post-deploy database and filestore data with zero runtime rebuild. |
-| **Schema / data / view upgrade regression** (after `-u`) | **Full consistent rollback** | Stop `odoo`, check out the pre-upgrade pinned source SHA, restore the consistent pre-upgrade database dump and filestore archive (Section 6), then start `odoo` and `web`. Never perform a code-only rollback across an incompatible schema or data upgrade. |
+| **Code-only regression** (verified backward-compatible with existing DB schema, data, views, assets, and translations; no `-u` applied) | **Code-only rollback** | Check out the previous pinned source SHA and run `docker compose -f vender/dev/compose.yaml restart odoo`. Preserves post-deploy database and filestore data with zero runtime rebuild. |
+| **Upgrade-required regression** (after `-u`, schema/field, view, asset, or translation changes) | **Full consistent rollback** | Quiesce all writers (`stop odoo`), verify matching pre-upgrade pinned source SHA, runtime image, and target database, execute fail-closed restore of the pre-upgrade database dump and filestore archive (Section 6 — **discards all post-backup writes**), and start `odoo` and `web` only after every restore step succeeds. Never perform a code-only rollback across an incompatible schema, data, view, or translation change. |
