@@ -49,6 +49,7 @@ class TestSessionInfo(common.HttpCase):
 
         data = response.json()
         result = data["result"]
+        self.assertFalse(result["support_url"])
 
         expected_allowed_companies = {
             str(company.id): {

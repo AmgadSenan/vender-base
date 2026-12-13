@@ -30,7 +30,7 @@ test("widget upgrade_boolean in a form view - dialog", async () => {
     await click(".o-checkbox .form-check-input");
     await animationFrame();
     expect(".o_dialog .modal").toHaveCount(1, {
-        message: "the 'Upgrade to Enterprise' dialog should be opened",
+        message: "the unavailable feature dialog should be opened",
     });
 });
 
@@ -51,11 +51,11 @@ test("widget upgrade_boolean in a form view - label", async () => {
     expect(".o_field .badge").toHaveCount(0, {
         message: "the upgrade badge shouldn't be inside the field section",
     });
-    expect(".o_form_label .badge").toHaveCount(1, {
-        message: "the upgrade badge should be inside the label section",
+    expect(".o_form_label .badge").toHaveCount(0, {
+        message: "no commercial badge should appear in the label section",
     });
-    expect(".o_form_label").toHaveText("Coucou\nEnterprise", {
-        message: "the upgrade label should be inside the label section",
+    expect(".o_form_label").toHaveText("Coucou", {
+        message: "the label should contain only its original text",
     });
 });
 
@@ -76,7 +76,7 @@ test("widget upgrade_boolean in a form view - dialog (enterprise version)", asyn
     await animationFrame();
 
     expect(".o_dialog .modal").toHaveCount(0, {
-        message: "the 'Upgrade to Enterprise' dialog shouldn't be opened",
+        message: "the unavailable feature dialog shouldn't be opened",
     });
 });
 
