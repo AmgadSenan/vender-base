@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+# Optional testing image only. Supply an explicitly selected clean runtime.
+ARG VENDER_RUNTIME_IMAGE
+FROM ${VENDER_RUNTIME_IMAGE}
+USER 0:0
+ARG DEBIAN_FRONTEND=noninteractive
+RUN --mount=type=bind,from=browser_package,source=google-chrome-stable_159.0.8154.58-1_amd64.deb,target=/tmp/browser.deb,readonly \
+    --mount=type=cache,id=vender-base-noble-archives,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,id=vender-base-noble-lists,target=/var/lib/apt/lists,sharing=locked \
+    set -eu; \
+    echo '5ab9d93f3a84a2b1d9b5f40ef0561a5f67a242c073988054654f97ba2fa98e9a  /tmp/browser.deb' | sha256sum -c -; \
+    apt-get -o APT::Update::Error-Mode=any update; \
+    apt-get install -y --no-install-recommends /tmp/browser.deb; \
+    google-chrome --version
+ENV ODOO_BROWSER_BIN=/usr/bin/google-chrome
+USER 100:101
