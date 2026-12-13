@@ -1,8 +1,8 @@
 <html>
 <head>
     <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-    <title>Odoo</title>
-    <link rel="shortcut icon" href="/web/static/img/favicon.ico" type="image/x-icon" />
+    <title>Vender</title>
+    <link rel="shortcut icon" href="/web/static/img/vender/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="/web/static/src/libs/materialsymbols/material_symbols_outlined.css" />
     <link rel="stylesheet" href="/web/static/src/libs/materialsymbols/material_symbols_sharp.css" />
     <link rel="stylesheet" href="/web/static/lib/bootstrap/dist/css/bootstrap.css" />
@@ -31,13 +31,13 @@
         <!-- Database List -->
         <div class="row">
             <div class="col-lg-6 offset-lg-3 o_database_list">
-                <img src="/web/static/img/logo2.png" class="img-fluid d-block mx-auto"/>
+                <img src="/web/static/img/vender/vender-mark.svg" width="64" height="64" alt="Vender" class="d-block mx-auto my-4"/>
                 <t t-if="not list_db">
                     <div class="alert alert-danger text-center">The database manager has been disabled by the administrator</div>
                 </t>
                 <t t-elif="insecure and databases">
                     <div class="alert alert-warning">
-                        Warning, your Odoo database manager is not protected.<br/>
+                        Warning, your Vender database manager is not protected.<br/>
                         Please <a href="#" data-bs-toggle="modal" data-bs-target=".o_database_master">set a master password</a> to secure it.
                     </div>
                 </t>
@@ -49,7 +49,7 @@
 
                         <t t-foreach="databases" t-as="db">
                             <div class="list-group-item d-flex align-items-center">
-                                <a t-attf-href="/odoo?db={{ db }}" class="d-block flex-grow-1">
+                                <a t-attf-href="/vender?db={{ db }}" class="d-block flex-grow-1">
                                     <t t-if="db in incompatible_databases">
                                         <i class="icon oi float-end text-warning" data-icon="warning" title="This database may not be compatible"></i>
                                     </t>
