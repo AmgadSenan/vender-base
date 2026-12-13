@@ -5,7 +5,11 @@ Baseline: `f5cd59fe2e03e77b63770534a230796ebab01704` on `vender/20.0`, checked a
 
 ## Current curated inventory
 
-The current source retains the 15 default technical roots and two necessary support addons (rpc and http_routing). The other 632 addons from the VB-02 candidate are removed; no standalone test addon is retained. The current CSV is generated from the curated source, not the historical upstream tree. The original 660-addon inventory remains in Git at the VB-01 merge commit, and the intermediate 649-addon inventory is retained in PR #36. See [CURATED_SOURCE.md](CURATED_SOURCE.md).
+Issue #39 admits ten optional shared technical roots after the Vender Business review. The source now contains 27 native addons, while default installation remains 15. The optional dependency closure also contains http_routing, already retained as support. See [SHARED_TECHNICAL_ADMISSION.md](SHARED_TECHNICAL_ADMISSION.md).
+
+### Historical initial curation (#37)
+
+The initial curated source retained the 15 default technical roots and two necessary support addons (rpc and http_routing). The other 632 addons from the VB-02 candidate are removed; no standalone test addon is retained. The CSV is generated from the current curated source, not the historical upstream tree. The original 660-addon inventory remains in Git at the VB-01 merge commit, and the intermediate 649-addon inventory is retained in PR #36. See [CURATED_SOURCE.md](CURATED_SOURCE.md).
 
 ## Historical intermediate inventory after VB-02 source exclusions
 

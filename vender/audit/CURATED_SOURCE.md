@@ -1,5 +1,7 @@
 # Curated native addon source
 
+Historical initial curation (#37). For the subsequent optional admission of ten shared addons, see [SHARED_TECHNICAL_ADMISSION.md](SHARED_TECHNICAL_ADMISSION.md).
+
 Issue #37. Parent candidate: PR #36, commit `0541cf9997069b65dfe16adac13ab75e6f2a5c6c`. The current source is intentionally not the entire Odoo distribution. Preserve upstream Git history, engine code and legal notices.
 
 ## Retention decisions
@@ -14,7 +16,7 @@ Issue #37. Parent candidate: PR #36, commit `0541cf9997069b65dfe16adac13ab75e6f2
 1. Identify a compatible pinned upstream revision (the baseline upstream revision is recorded in the technical profile) and inspect the addon and all transitive dependencies. Inspect imports, assets, XML IDs, external-service calls, optional bridges and auto-install behavior beyond manifests.
 2. Restore only the selected paths from Git, for example `git restore --source=<reviewed-upstream-sha> -- addons/<addon>` in a task branch. Restore required dependency paths in the same reviewed change. Do not restore an unreviewed entire upstream addons tree.
 3. Adapt incompatible or commercial-service-dependent functionality only for admitted scope. Preserve notices and document changes.
-4. Update the approved roots/profile and regenerate the catalog. Validate exact source set (default closure plus required support), dependencies and representative fresh/upgrade tests. Merge after review.
+4. Update the default or approved optional roots/profile and regenerate the catalog. Validate exact source set (default closure plus required support), dependencies and representative fresh/upgrade tests. Merge after review.
 
 Upstream sync must preserve the curated set rather than automatically reintroducing deleted addon directories. This is not a history rewrite and does not reduce existing Git object storage. Existing database and downstream activation remain separate decisions; do not switch a database with installed absent modules to the curated source. No downstream migrations are implied by this change.
 

@@ -29,14 +29,23 @@
   "profile_note": "The platform revision identifies the tested source tree before this profile was added.",
   "deferred_technical_candidates": [
     "api_doc",
-    "base_address_extended",
-    "web_hierarchy",
-    "portal",
     "auth_oauth",
     "auth_ldap"
   ],
   "required_support_addons": {
     "rpc": "Native server-wide module, loaded at startup without installation",
     "http_routing": "Native web test helper (MockRequest) required during test discovery; not installed by default"
-  }
+  },
+  "optional_approved_roots": [
+    "base_address_extended",
+    "web_hierarchy",
+    "portal",
+    "resource",
+    "onboarding",
+    "auth_totp_portal",
+    "attachment_indexation",
+    "mail_tracking",
+    "resource_mail",
+    "html_builder"
+  ]
 }

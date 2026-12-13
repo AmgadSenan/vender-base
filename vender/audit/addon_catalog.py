@@ -62,19 +62,23 @@ for line in result.stdout.splitlines():
         signals[name].add(path)
 iap = closure('iap') - {'iap'} if 'iap' not in mods else closure('iap')
 profile = json.loads((ROOT / 'vender/technical-core.json').read_text())
-approved = set(profile['default_roots'])
-todo = list(approved)
-while todo:
-    name = todo.pop()
-    if name not in mods or missing[name]:
-        raise ValueError(f'Approved addon {name}: missing source or dependencies {missing[name]}')
-    for dep in mods[name][1].get('depends', []):
-        if dep not in approved:
-            approved.add(dep)
-            todo.append(dep)
+def forward_closure(roots):
+    result = set(roots)
+    todo = list(result)
+    while todo:
+        name = todo.pop()
+        if name not in mods or missing[name]:
+            raise ValueError(f'Approved addon {name}: missing source or dependencies {missing[name]}')
+        for dep in mods[name][1].get('depends', []):
+            if dep not in result:
+                result.add(dep)
+                todo.append(dep)
+    return result
 
+approved = forward_closure(profile['default_roots'])
+optional = forward_closure(profile.get('optional_approved_roots', [])) - approved
 support = set(profile.get('required_support_addons', {}))
-expected = approved | support
+expected = approved | optional | support
 if profile['source_policy'] == 'approved_addon_closure_only':
     if set(mods) != expected:
         raise ValueError(f'Unexpected source set: extra={sorted(set(mods)-expected)}, missing={sorted(expected-set(mods))}')
@@ -99,6 +103,7 @@ for name, (path, m) in sorted(mods.items()):
                      depends=';'.join(sorted(m.get('depends',[]))),
                      missing_dependencies=';'.join(sorted(missing[name])),
                      approved_core=name in approved,
+                     approved_optional=name in optional,
                      required_support=name in support,
                      direct_reverse=';'.join(sorted(reverse[name])),
                      reverse_closure_including_self=len(closure(name)),
@@ -112,4 +117,4 @@ with OUT.open('w', encoding='utf-8', newline='') as f:
 print(json.dumps({'modules':len(rows),'categories':dict(Counter(r['category'] for r in rows)),
                   'licenses':dict(Counter(r['license'] for r in rows)),
                   'applications':sum(r['application'] for r in rows),
-                  'iap_closure':len(iap), 'approved_core':len(approved), 'required_support':len(support), 'missing_dependency_modules':sum(bool(v) for v in missing.values()),'signal_modules':len([n for n,s in signals.items() if s])},sort_keys=True))
+                  'iap_closure':len(iap), 'approved_core':len(approved), 'approved_optional_closure':len(optional), 'required_support':len(support), 'missing_dependency_modules':sum(bool(v) for v in missing.values()),'signal_modules':len([n for n,s in signals.items() if s])},sort_keys=True))
