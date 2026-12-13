@@ -1,0 +1,136 @@
+name: vender-base-dev
+
+services:
+  db:
+    image: ${VENDER_POSTGRES_IMAGE:-postgres:17.11-bookworm}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${VENDER_PGDATABASE_SYSTEM:-postgres}
+      POSTGRES_USER: ${VENDER_DB_USER:-vender}
+      POSTGRES_PASSWORD: ${VENDER_DB_PASSWORD:-vender}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    image: ${VENDER_RUNTIME_IMAGE:-vender/base-runtime:bae05-offline-qa}
+    pull_policy: ${VENDER_RUNTIME_PULL_POLICY:-never}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: ${VENDER_DB_USER:-vender}
+      PGPASSWORD: ${VENDER_DB_PASSWORD:-vender}
+    volumes:
+      - ../../odoo-bin:/opt/odoo/odoo-bin:ro
+      - ../../odoo:/opt/odoo/odoo:ro
+      - ../../addons:/opt/odoo/addons:ro
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - odoo_data:/var/lib/odoo
+    networks:
+      - internal
+    command:
+      - -c
+      - /etc/odoo/odoo.conf
+      - --db-filter=^${VENDER_DB_NAME:-vender_base_dev}$$
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8069/web/health?db_server_status=1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  web:
+    image: ${VENDER_PROXY_IMAGE:-caddy:2.11.7-alpine}
+    restart: unless-stopped
+    depends_on:
+      odoo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${VENDER_HTTP_PORT:-18069}:8080"
+    command:
+      - caddy
+      - reverse-proxy
+      - --from
+      - http://:8080
+      - --to
+      - http://odoo:8069
+    networks:
+      - internal
+      - ingress
+
+  init-db:
+    image: ${VENDER_RUNTIME_IMAGE:-vender/base-runtime:bae05-offline-qa}
+    pull_policy: ${VENDER_RUNTIME_PULL_POLICY:-never}
+    profiles: ["init"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: ${VENDER_DB_USER:-vender}
+      PGPASSWORD: ${VENDER_DB_PASSWORD:-vender}
+      VENDER_DB_NAME: ${VENDER_DB_NAME:-vender_base_dev}
+      VENDER_TECHNICAL_PROFILE: /opt/odoo/vender/technical-core.json
+    volumes:
+      - ../../odoo-bin:/opt/odoo/odoo-bin:ro
+      - ../../odoo:/opt/odoo/odoo:ro
+      - ../../addons:/opt/odoo/addons:ro
+      - ../technical-core.json:/opt/odoo/vender/technical-core.json:ro
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - odoo_data:/var/lib/odoo
+    networks:
+      - internal
+    entrypoint: ["python3", "-c"]
+    command:
+      - |
+        import json, os, pathlib, psycopg2, sys
+
+        db_name = os.environ["VENDER_DB_NAME"]
+        with psycopg2.connect(dbname="postgres") as conn, conn.cursor() as cur:
+            cur.execute("SELECT 1 FROM pg_database WHERE datname = %s", (db_name,))
+            if cur.fetchone():
+                sys.exit(
+                    f"Database '{db_name}' already exists. Drop it first to reinitialize "
+                    "a fresh technical-profile database, or update modules with native odoo-bin -u."
+                )
+
+        profile = json.loads(pathlib.Path(os.environ["VENDER_TECHNICAL_PROFILE"]).read_text(encoding="utf-8"))
+        inst = profile.get("installation", {})
+        cmd = [
+            "/usr/local/bin/vender-runtime",
+            "-c", "/etc/odoo/odoo.conf",
+            "-d", db_name,
+            "-i", ",".join(profile["default_roots"]),
+            "--stop-after-init",
+        ]
+        if inst.get("skip_auto_install", True):
+            cmd.append("--skip-auto-install")
+        if inst.get("without_demo", True):
+            cmd.append("--without-demo=True")
+        elif inst.get("without_demo") is False:
+            cmd.append("--with-demo")
+        if inst.get("default_language"):
+            cmd.append(f"--load-language={inst['default_language']}")
+
+        os.execv(cmd[0], cmd)
+
+networks:
+  internal:
+    internal: true
+  ingress:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  odoo_data:
