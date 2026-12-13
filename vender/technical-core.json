@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "platform_revision": "9cf105eb58a4f3891badd8cecea322870b434e54",
+  "upstream_revision": "1cf08cf159a01c3d040a061de3c138e943918ac4",
+  "default_roots": [
+    "auth_passkey",
+    "auth_signup",
+    "auth_totp",
+    "auth_totp_mail",
+    "base",
+    "base_import",
+    "base_report_wkhtmltox",
+    "base_setup",
+    "bus",
+    "html_editor",
+    "mail",
+    "phone_validation",
+    "privacy_lookup",
+    "web",
+    "web_tour"
+  ],
+  "optional_technical_roots": [
+    "api_doc",
+    "rpc",
+    "base_address_extended",
+    "web_hierarchy",
+    "http_routing",
+    "portal",
+    "auth_oauth",
+    "auth_ldap"
+  ],
+  "installation": {
+    "skip_auto_install": true,
+    "without_demo": true,
+    "default_language": "ar_001"
+  },
+  "source_policy": "complete_native_source",
+  "product_policy": "explicit_product_roots_and_closure",
+  "profile_note": "The platform revision identifies the tested source tree before this profile was added."
+}
