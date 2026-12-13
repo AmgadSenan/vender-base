@@ -125,3 +125,14 @@ class TestCuratedSettings(TransactionCase):
             result = settings.create(values).execute()
         self.assertNotEqual(result.get('res_model'), 'base.module.uninstall')
         self.assertEqual(before, self.env['ir.module.module'].search_read([], ['state'], order='id'))
+
+    def test_vender_fresh_profile_defaults(self):
+        if 'auth_signup' not in self.env.registry._init_modules:
+            self.skipTest("Authentication signup module is not installed")
+        params = self.env['ir.config_parameter'].sudo()
+        self.assertEqual(params.get_str('auth_signup.invitation_scope'), 'b2b')
+        self.assertTrue(params.get_bool('auth_signup.reset_password'))
+        template = self.env.ref('auth_signup.set_password_email').with_context(lang='en_US')
+        self.assertIn('Vender', template.subject)
+        self.assertNotIn('https://odoo.com', template.body_html)
+        self.assertEqual(self.env.ref('base.partner_root').with_context(lang='en_US').name, 'Vender')
