@@ -15,8 +15,6 @@ export class ClickbotStopError extends Error {}
 
 const MOUSE_EVENTS = ["mouseover", "mouseenter", "mousedown", "mouseup", "click"];
 const BLACKLISTED_MENUS = new Set([
-    "base.menu_theme_store", // Open a new tab
-    "base.menu_third_party", // Open a new tab
     "event.menu_event_registration_desk", // there's no way to come back from this menu (tablet mode)
     "hr_attendance.menu_action_open_form", // same here (tablet mode)
     "hr_attendance.menu_hr_attendance_onboarding", // same here (tablet mode)
