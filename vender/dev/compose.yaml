@@ -19,7 +19,7 @@ services:
       retries: 20
 
   odoo:
-    image: ${VENDER_RUNTIME_IMAGE:-vender/base-runtime:bae05-offline-qa}
+    image: ${VENDER_RUNTIME_IMAGE:-vender/base-runtime:20.0-dev}
     pull_policy: ${VENDER_RUNTIME_PULL_POLICY:-never}
     restart: unless-stopped
     depends_on:
@@ -30,6 +30,7 @@ services:
       PGPORT: "5432"
       PGUSER: ${VENDER_DB_USER:-vender}
       PGPASSWORD: ${VENDER_DB_PASSWORD:-vender}
+      ODOO_DEV: ${VENDER_DEV_MODE:-}
     volumes:
       - ../../odoo-bin:/opt/odoo/odoo-bin:ro
       - ../../odoo:/opt/odoo/odoo:ro
@@ -69,7 +70,7 @@ services:
       - ingress
 
   init-db:
-    image: ${VENDER_RUNTIME_IMAGE:-vender/base-runtime:bae05-offline-qa}
+    image: ${VENDER_RUNTIME_IMAGE:-vender/base-runtime:20.0-dev}
     pull_policy: ${VENDER_RUNTIME_PULL_POLICY:-never}
     profiles: ["init"]
     depends_on:
