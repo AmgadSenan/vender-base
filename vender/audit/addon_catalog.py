@@ -25,10 +25,11 @@ for folder in ('addons', 'odoo/addons'):
             raise ValueError(f'duplicate addon: {name}')
         mods[name] = (p.parent.relative_to(ROOT).as_posix(), ast.literal_eval(p.read_text()))
 reverse = defaultdict(set)
+missing = defaultdict(set)
 for name, (_, manifest) in mods.items():
     for dep in manifest.get('depends', []):
         if dep not in mods:
-            raise ValueError(f'{name}: missing {dep}')
+            missing[name].add(dep)
         reverse[dep].add(name)
 
 def closure(name):
@@ -60,9 +61,23 @@ for line in result.stdout.splitlines():
     if domains or re.search(r'odoo\.addons\.iap|iap_tools\.|iap\.account|odoo\.com/(pricing|trial|upgrade)', value):
         signals[name].add(path)
 iap = closure('iap')
+profile = json.loads((ROOT / 'vender/technical-core.json').read_text())
+approved = set(profile['default_roots'])
+todo = list(approved)
+while todo:
+    name = todo.pop()
+    if name not in mods or missing[name]:
+        raise ValueError(f'Approved addon {name}: missing source or dependencies {missing[name]}')
+    for dep in mods[name][1].get('depends', []):
+        if dep not in approved:
+            approved.add(dep)
+            todo.append(dep)
+
 rows = []
 for name, (path, m) in sorted(mods.items()):
-    if name in REMOVE:
+    if missing[name]:
+        category, reason = 'adapt_review', 'Missing reference dependency; review only on admission'
+    elif name in REMOVE:
         category, reason = 'remove_candidate', 'Odoo subscription/credit service or bridge; verify all references before exclusion'
     elif name in iap or name in REVIEW or signals[name]:
         category, reason = 'adapt_review', 'IAP dependency, vendor/upsell code signal or targeted review; preserve native functions'
@@ -74,6 +89,8 @@ for name, (path, m) in sorted(mods.items()):
                      application=bool(m.get('application')),installable=m.get('installable',True),
                      auto_install=json.dumps(m.get('auto_install',False),sort_keys=True),
                      depends=';'.join(sorted(m.get('depends',[]))),
+                     missing_dependencies=';'.join(sorted(missing[name])),
+                     approved_core=name in approved,
                      direct_reverse=';'.join(sorted(reverse[name])),
                      reverse_closure_including_self=len(closure(name)),
                      category=category,rationale=reason,review_status='static_provisional',
@@ -86,4 +103,4 @@ with OUT.open('w', encoding='utf-8', newline='') as f:
 print(json.dumps({'modules':len(rows),'categories':dict(Counter(r['category'] for r in rows)),
                   'licenses':dict(Counter(r['license'] for r in rows)),
                   'applications':sum(r['application'] for r in rows),
-                  'iap_closure':len(iap),'signal_modules':len([n for n,s in signals.items() if s])},sort_keys=True))
+                  'iap_closure':len(iap), 'approved_core':len(approved), 'missing_dependency_modules':sum(bool(v) for v in missing.values()),'signal_modules':len([n for n,s in signals.items() if s])},sort_keys=True))
