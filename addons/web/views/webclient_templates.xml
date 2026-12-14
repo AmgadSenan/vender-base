@@ -15,7 +15,7 @@
     </template>
 
     <template id="web.layout" name="Web layout">&lt;!DOCTYPE html&gt;
-<html t-att="html_data or {}">
+<html t-att="{'lang': (request.env.lang or 'en_US').replace('_', '-'), **(html_data or {})}">
     <head>
         <meta charset="utf-8"/>
         <meta http-equiv="X-UA-Compatible" content="IE=edge"/>

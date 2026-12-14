@@ -1,0 +1,15 @@
+# Standalone administration UX (#46)
+
+Base: 211320b7d69005791b62f495b30fb899988f6182 (20.0.2).
+
+The native Apps action now defaults to all modules, list on desktop and native mobile Kanban fallback. Search filters and scope badges distinguish 15 core, 10 optional, two support modules and any extensions. Scope is descriptive, not a permission or dependency policy; preserve native installation, upgrade/uninstall and access semantics. The existing catalog audit enforces consistency with technical-core.json. List displays technical names, actual installed version and state. Cards retain local Module Info and installed labels, without promotional links. Remove Discuss's commercial product URL while keeping upstream authorship and licenses.
+
+Arabic overrides in native i18n_extra/ar.po localize all 27 names and the ten nonempty manifest summaries, scope and first-run labels. No changes to technical IDs, English source names, or user-created names. General Settings now starts with native company/user/language/currency/module actions and guidance to review MFA and change the admin password. This is a simple guide, not an additional wizard or compulsory onboarding flow; existing signup policies remain untouched. HTML language metadata now reflects the request language while preserving caller-provided attributes.
+
+Correct measured dark search-panel contrast: remove upstream hard-coded text-black from active categories and filters; use theme-aware selection/hover foregrounds in the shared component.
+
+## Verified
+
+Isolated vender-base-admin-ux-qa, database vender_admin_ux_qa, standard runtime, loopback 18096. Fresh Arabic init: 27 catalog entries, 15 installed, 27 localized names, ten localized nonempty summaries; six focused native tests passed, no failures/errors (catalog scope/search, combined settings/defaults and session). Then web upgrade passed; regenerated generated assets only in disposable QA while server stopped. Actual Amgad MCP Chrome smoke: desktop 1366x768 and mobile 390x844, RTL login and authenticated home, list and Kanban, dark settings and mobile card/setting views, no overflow or JS errors on inspected final screens. All 27 card detail actions local, zero external links in cards. Native mobile fallback to Kanban observed. Fresh signup invitation-only verified visually. Selected category on dark background rgb(24,45,75): measured black rgb(0,0,0) before, rgb(226,236,248) after final fix. First attempted CSS-only correction did not override native text-black utility; fixed template plus shared CSS, regenerated QA assets and rechecked. A transient browser-inspection error during navigation resolved after page load.
+
+Existing DB translations may need targeted native upgrade/translation overwrite after backup; not validated on a product database. No complete browser tour suite, exhaustive WCAG audit, or optional-profile acceptance rerun. No new addon, runtime rebuild, product modification, or production activation. QA retained for owner review; published 20.0.2 trial remains unchanged.

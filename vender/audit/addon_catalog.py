@@ -62,6 +62,20 @@ for line in result.stdout.splitlines():
         signals[name].add(path)
 iap = closure('iap') - {'iap'} if 'iap' not in mods else closure('iap')
 profile = json.loads((ROOT / 'vender/technical-core.json').read_text())
+# The administration labels must remain aligned with the admitted profile.
+scope_tree = ast.parse((ROOT / 'odoo/addons/base/models/ir_module.py').read_text())
+scope_labels = next(ast.literal_eval(node.value) for node in scope_tree.body
+                    if isinstance(node, ast.Assign) and any(
+                        isinstance(target, ast.Name) and target.id == 'VENDER_MODULE_SCOPES'
+                        for target in node.targets))
+expected_labels = {
+    'core': sorted(profile['default_roots']),
+    'optional': sorted(profile.get('optional_approved_roots', [])),
+    'support': sorted(profile.get('required_support_addons', {})),
+}
+if scope_labels != expected_labels:
+    raise SystemExit('Administration module scopes differ from the technical profile')
+
 def forward_closure(roots):
     result = set(roots)
     todo = list(result)

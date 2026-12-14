@@ -97,3 +97,21 @@ class TestModuleCategory(TransactionCase):
             category_a.write({'parent_id': category_c.id})
         with self.assertRaises(ValidationError):
             category_b.write({'parent_id': category_b.id})
+
+
+@tagged('post_install', '-at_install')
+class TestVenderModuleCatalogue(TransactionCase):
+    def test_scope_filters_and_catalogue(self):
+        Module = self.env['ir.module.module']
+        for name, scope in [('base', 'core'), ('portal', 'optional'), ('rpc', 'support')]:
+            module = Module.search([('name', '=', name)])
+            self.assertEqual(module.vender_scope, scope)
+            self.assertIn(module, Module.search([('vender_scope', '=', scope)]))
+            self.assertNotIn(module, Module.search([('vender_scope', '!=', scope)]))
+        extension = Module.create({'name': 'vender_test_extension_scope'})
+        self.assertEqual(extension.vender_scope, 'extension')
+        self.assertIn(extension, Module.search([('vender_scope', '=', 'extension')]))
+        self.assertNotIn(extension, Module.search([('vender_scope', '!=', 'extension')]))
+        action = self.env.ref('base.open_module_tree')
+        self.assertNotIn('search_default_app', action.context)
+        self.assertTrue(action.view_mode.startswith('list'))
