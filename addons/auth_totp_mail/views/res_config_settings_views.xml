@@ -13,6 +13,7 @@
                         <field name="auth_totp_enforce" />
                         <div class="mt16" invisible="not auth_totp_enforce">
                             <field name="auth_totp_policy" class="o_light_label" widget="radio"/>
+                            <p class="text-muted mt8 mb-0">Verify outgoing email and account email addresses before enforcing email-based authentication.</p>
                         </div>
                     </setting>
                 </xpath>

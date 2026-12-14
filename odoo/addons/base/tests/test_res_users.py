@@ -948,43 +948,43 @@ class TestApiKeys(UsersCommonCase):
 
         # Attempting to create a key raises an error
         with self.assertRaisesRegex(UserError, 'Programmatic API keys are not enabled'):
-            self.env['res.users.apikeys'].with_user(self.user_internal).generate(
+            self.env['res.users.apikeys'].with_user(self.user_internal).with_context(lang='en_US').generate(
                 self.api_key, 'scope', 'Another key', self.tomorrow)
 
         # Attempting to revoke a key raises an error
         with self.assertRaisesRegex(UserError, 'Programmatic API keys are not enabled'):
-            self.env['res.users.apikeys'].with_user(self.user_internal).revoke(self.api_key)
+            self.env['res.users.apikeys'].with_user(self.user_internal).with_context(lang='en_US').revoke(self.api_key)
 
     def test_generate_apikey_is_limited(self):
         # create 9 new keys, which makes 10 keys in total for user_internal
         for i in range(9):
-            self.env['res.users.apikeys'].with_user(self.user_internal).generate(
+            self.env['res.users.apikeys'].with_user(self.user_internal).with_context(lang='en_US').generate(
                 self.api_key, 'scope', 'Another key', self.tomorrow)
 
         with self.assertRaisesRegex(UserError, 'Limit of 10 API keys is reached'):
-            self.env['res.users.apikeys'].with_user(self.user_internal).generate(
+            self.env['res.users.apikeys'].with_user(self.user_internal).with_context(lang='en_US').generate(
                 self.api_key, 'scope', 'Another key', self.tomorrow)
 
         # This ICP can change the limit
         self.env['ir.config_parameter'].set_int('base.programmatic_api_keys_limit', 11)
-        self.env['res.users.apikeys'].with_user(self.user_internal).generate(
+        self.env['res.users.apikeys'].with_user(self.user_internal).with_context(lang='en_US').generate(
             self.api_key, 'scope', 'Another key', self.tomorrow)
 
     def test_generate_apikey_raises_when_creating_key_from_differently_scoped_key(self):
         # Creating a key with a different scope raises an error
         with self.assertRaisesRegex(UserError, 'The provided API key is invalid or does not belong to the current user'):
-            self.env['res.users.apikeys'].with_user(self.user_internal).generate(
+            self.env['res.users.apikeys'].with_user(self.user_internal).with_context(lang='en_US').generate(
                 self.api_key, 'other', 'Another key with another scope', self.tomorrow)
 
     def test_generate_apikey_accepts_creating_key_from_identically_scoped_key(self):
         # Creating a key with the same scope doesn't raise
-        self.env['res.users.apikeys'].with_user(self.user_internal).generate(
+        self.env['res.users.apikeys'].with_user(self.user_internal).with_context(lang='en_US').generate(
             self.api_key, 'scope', 'Another key with same scope', self.tomorrow)
 
     def test_generate_apikey_checks_ownership(self):
         # Check that an API key cannot be generated from another user's API key
         with self.assertRaisesRegex(UserError, 'The provided API key is invalid or does not belong to the current user'):
-            self.env['res.users.apikeys'].with_user(SUPERUSER_ID).generate(
+            self.env['res.users.apikeys'].with_user(SUPERUSER_ID).with_context(lang='en_US').generate(
                 self.api_key, 'scope', 'Another key', self.tomorrow)
 
 

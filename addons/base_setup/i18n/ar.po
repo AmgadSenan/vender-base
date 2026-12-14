@@ -651,11 +651,6 @@ msgstr "قد تظهر اقتراحات لشركات مطابقة أثناء إض
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
-msgid "API keys let authorized users connect external tools to Vender when multi-factor authentication is enabled."
-msgstr "تتيح مفاتيح API للمستخدمين المخوّلين ربط الأدوات الخارجية بـ Vender عند تفعيل المصادقة متعددة العوامل."
-
-#. module: base_setup
-#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid "Vender is the application installed through your browser. Its brand identity is managed centrally."
 msgstr "يظهر تطبيق Vender عند التثبيت من المتصفح، وتُدار هويته البصرية مركزيًا."
 
