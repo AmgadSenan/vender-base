@@ -10,6 +10,31 @@
                     <field name="is_root_company" invisible="1"/>
                     <app data-string="General Settings" string="General Settings" name="general_settings" logo="/base/static/description/settings.png">
 
+                        <block title="Getting Started" name="vender_getting_started">
+                            <setting id="vender_initial_setup" string="Prepare your workspace"
+                                     help="Review company information, user access, language and currency before inviting users.">
+                                <div class="content-group">
+                                    <div class="mt8">
+                                        <button name="open_company" type="object" string="Update Info" icon="east" class="btn-link"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <button name="%(base.action_res_users)d" type="action" string="Manage Users" icon="east" class="btn-link"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <button name="%(base.action_view_base_language_install)d" type="action" string="Add Languages" icon="east" class="btn-link"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <button name="%(base.action_currency_form)d" type="action" string="Manage Currencies" icon="east" class="btn-link"/>
+                                    </div>
+                                    <p class="text-muted mt8 mb-0">Use a unique administrator password and review multi-factor authentication before enabling external access.</p>
+                                </div>
+                            </setting>
+                            <setting id="vender_initial_modules" string="Technical Modules"
+                                     help="Review available core and optional modules. Activate only the extensions you need.">
+                                <button name="%(base.open_module_tree)d" type="action" string="Manage Modules" icon="east" class="btn-link"/>
+                            </setting>
+                        </block>
+
                         <div id="companies">
                             <block title="Companies and Branches" name="companies_setting_container">
                                 <field name="company_id" invisible="1"/>

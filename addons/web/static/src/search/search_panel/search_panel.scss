@@ -140,7 +140,7 @@
     }
 
     .o_search_panel_category_value:hover > .o_search_panel_category_value_header {
-        --list-group-color: #{$black};
+        --list-group-color: var(--vender-text, #{$body-color});
 
         .o_search_panel_label_btn {
             color: inherit;
@@ -149,6 +149,11 @@
 }
 
 .o_search_panel_category_value_header, .o_search_panel_filter_value {
+    &.active {
+        --list-group-active-color: var(--vender-selected-text, #{$o-list-group-active-color});
+        color: var(--vender-selected-text, #{$o-list-group-active-color});
+    }
+
     &:focus-visible {
         box-shadow: var(--SearchPanelHeader-focus, #{$focus-ring-box-shadow});
         outline: none;
@@ -160,9 +165,14 @@
         color: $text-muted;
     }
 
-    .o_search_panel_category_value_header.active:hover {
-        .o_toggle_fold {
-            color: var(--SearchPanelHeader-hover-fold-color, #{$black});
+    // Vender selection foreground is theme-aware; the upstream black token
+    // fails contrast in the dark theme. Apply to desktop and mobile panels.
+    .o_search_panel_category_value_header.active {
+        --list-group-active-color: var(--vender-selected-text, #{$o-list-group-active-color});
+        color: var(--vender-selected-text, #{$o-list-group-active-color});
+
+        .o_search_panel_label_title, .o_toggle_fold {
+            color: inherit;
         }
     }
 }

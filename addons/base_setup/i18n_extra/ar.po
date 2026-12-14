@@ -1,0 +1,59 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vender Base 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: base_setup
+#: model:ir.module.module,shortdesc:base.module_base_setup
+msgid "Initial Setup Tools"
+msgstr "أدوات الإعداد الأولي"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Getting Started"
+msgstr "البدء والتهيئة"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Prepare your workspace"
+msgstr "جهّز مساحة العمل"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid ""
+"Review company information, user access, language and currency before "
+"inviting users."
+msgstr "راجع بيانات الشركة وصلاحيات المستخدمين واللغة والعملة قبل دعوتهم."
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid ""
+"Use a unique administrator password and review multi-factor authentication "
+"before enabling external access."
+msgstr ""
+"استخدم كلمة مرور فريدة للمدير وراجع المصادقة متعددة العوامل قبل إتاحة الوصول"
+" الخارجي."
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Technical Modules"
+msgstr "الوحدات التقنية"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid ""
+"Review available core and optional modules. Activate only the extensions you"
+" need."
+msgstr ""
+"راجع وحدات النواة والوحدات الاختيارية المتاحة، وفعّل الإضافات التي تحتاج "
+"إليها فقط."
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Manage Modules"
+msgstr "إدارة الوحدات"

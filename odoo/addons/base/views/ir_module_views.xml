@@ -28,6 +28,11 @@
                     <filter name="app" string="Apps" domain="[('application', '=', True)]"/>
                     <filter name="extra" string="Extra" domain="[('application', '=', False)]"/>
                     <separator/>
+                    <filter name="vender_core" string="Technical Core" domain="[('vender_scope', '=', 'core')]"/>
+                    <filter name="vender_optional" string="Optional Technical Module" domain="[('vender_scope', '=', 'optional')]"/>
+                    <filter name="vender_support" string="Support Module" domain="[('vender_scope', '=', 'support')]"/>
+                    <filter name="vender_extensions" string="Extension Module" domain="[('vender_scope', '=', 'extension')]"/>
+                    <separator/>
                     <filter name="installed" string="Installed" domain="[('state', 'in', ['installed', 'to upgrade', 'to remove'])]"/>
                     <filter name="not_installed" string="Not Installed" domain="[('state', 'in', ['uninstalled', 'uninstallable', 'to install'])]"/>
                     <field name="category_id"/>
@@ -55,6 +60,7 @@
                     <div class="mb32">
                         <h1 class="d-flex flex-column">
                             <field name="shortdesc" placeholder="Module Name"/>
+                            <field name="vender_scope" widget="badge" class="fs-6"/>
                             <field class="fs-2 text-muted" name="summary" invisible="not summary"/>
                         </h1>
                         <h4 class="text-muted d-flex flex-column">
@@ -133,10 +139,11 @@
                         <button name="button_immediate_upgrade" type="object" string="Upgrade" groups="base.group_system"/>
                     </header>
                     <field name="shortdesc"/>
-                    <field name="name" groups="base.group_no_one"/>
-                    <field name="author"/>
-                    <field name="website"/>
-                    <field name="installed_version"/>
+                    <field name="name" optional="show"/>
+                    <field name="vender_scope" widget="badge"/>
+                    <field name="author" optional="hide"/>
+                    <field name="website" optional="hide"/>
+                    <field name="latest_version"/>
                     <field name="state" widget="badge"
                         decoration-muted="state == 'uninstallable'"
                         decoration-info="state  == 'uninstalled'"
@@ -159,7 +166,6 @@
                     <t t-name="menu">
                         <t t-set="installed" t-value="record.state.raw_value == 'installed'"/>
                         <a type="open" class="dropdown-item">Module Info</a>
-                        <a t-if="record.website.raw_value" role="menuitem" class="dropdown-item o-hidden-ios" t-att-href="record.website.raw_value" target="_blank">Learn More</a>
                         <a t-if="installed" name="button_immediate_upgrade" type="object" role="menuitem" class="dropdown-item" groups="base.group_system">Upgrade</a>
                         <a t-if="installed" name="button_uninstall_wizard" type="object" role="menuitem" class="dropdown-item" groups="base.group_system">Uninstall…</a>
                     </t>
@@ -172,15 +178,15 @@
                             <h2 class="h5 mb-0">
                                 <field name="shortdesc"/>
                             </h2>
-                            <small class="text-muted lh-sm">
-                                <field groups="!base.group_no_one" name="summary"/>
-                                <code groups="base.group_no_one"><field name="name"/></code>
-                            </small>
+                            <div class="d-flex flex-wrap align-items-center gap-1 my-1">
+                                <field name="vender_scope" widget="badge"/>
+                                <code class="text-muted"><field name="name"/></code>
+                            </div>
+                            <small class="text-muted lh-sm"><field name="summary"/></small>
                             <footer>
                                 <button type="object" class="btn btn-primary btn-sm" name="button_immediate_install" invisible="state != 'uninstalled'" t-if="! record.to_buy.raw_value" groups="base.group_system">Activate</button>
-                                <button t-if="installed" class="d-flex align-items-center text-muted float-start">Installed</button>
-                                <a t-att-href="record.website.raw_value" target="_blank" invisible="website in (False, '')" class="btn btn-sm btn-secondary float-end o-hidden-ios" role="button">Learn More</a>
-                                <a type="open" class="btn btn-secondary btn-sm float-end" id="module_info" role="button" invisible="website != ''">Module Info</a>
+                                <span t-if="record.state.raw_value == 'installed'" class="text-success fw-semibold">Installed</span>
+                                <a type="open" class="btn btn-secondary btn-sm float-end" id="module_info" role="button">Module Info</a>
                                 <button invisible="state != 'to remove'" class="btn btn-sm btn-secondary" groups="base.group_system" disabled="1">Removing</button>
                                 <button invisible="state != 'to upgrade'" class="btn btn-sm btn-secondary" groups="base.group_system" disabled="1">Upgrading</button>
                                 <button invisible="state != 'to install'" class="btn btn-sm btn-secondary" groups="base.group_system" disabled="1">Installing</button>
@@ -196,8 +202,8 @@
             <field name="path">apps</field>
             <field name="cache">False</field>
             <field name="res_model">ir.module.module</field>
-            <field name="view_mode">kanban,list,form</field>
-            <field name="context">{'search_default_app':1}</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="context">{}</field>
             <field name="search_view_id" ref="view_module_filter"/>
             <field name="help" type="html">
               <p class="o_view_nocontent_empty_folder">

@@ -158,6 +158,11 @@ XML_DECLARATION = (
 )
 
 
+# Scope labels describe the curated distribution, not permissions or installation state.
+# Keep these lists aligned with vender/technical-core.json when admitting an addon.
+VENDER_MODULE_SCOPES = {'core': ['auth_passkey', 'auth_signup', 'auth_totp', 'auth_totp_mail', 'base', 'base_import', 'base_report_wkhtmltox', 'base_setup', 'bus', 'html_editor', 'mail', 'phone_validation', 'privacy_lookup', 'web', 'web_tour'], 'optional': ['attachment_indexation', 'auth_totp_portal', 'base_address_extended', 'html_builder', 'mail_tracking', 'onboarding', 'portal', 'resource', 'resource_mail', 'web_hierarchy'], 'support': ['http_routing', 'rpc']}
+
+
 class IrModuleModule(models.Model):
     _name = 'ir.module.module'
     _rec_name = "shortdesc"
@@ -326,6 +331,32 @@ class IrModuleModule(models.Model):
     reports_by_module = fields.Text(string='Reports', compute='_get_views', store=True)
     views_by_module = fields.Text(string='Views', compute='_get_views', store=True)
     application = fields.Boolean('Application', readonly=True)
+    vender_scope = fields.Selection([
+        ('core', 'Technical Core'),
+        ('optional', 'Optional Technical Module'),
+        ('support', 'Support Module'),
+        ('extension', 'Extension Module'),
+    ], string='Distribution Scope', compute='_compute_vender_scope',
+        search='_search_vender_scope')
+
+    @api.depends('name')
+    def _compute_vender_scope(self):
+        for module in self:
+            module.vender_scope = next(
+                (scope for scope, names in VENDER_MODULE_SCOPES.items()
+                 if module.name in names), 'extension')
+
+    def _search_vender_scope(self, operator, value):
+        if operator not in ('in', 'not in'):
+            return NotImplemented
+        known = [name for names in VENDER_MODULE_SCOPES.values() for name in names]
+        selected = [name for scope, names in VENDER_MODULE_SCOPES.items()
+                    if scope in value for name in names]
+        if 'extension' in value:
+            return [('name', 'not in' if operator == 'in' else 'in',
+                     [name for name in known if name not in selected])]
+        return [('name', operator, selected)]
+
     icon = fields.Char('Icon URL')
     icon_image = fields.Binary(string='Icon', compute='_get_icon_image')
     icon_flag = fields.Char(string='Flag', compute='_get_icon_image')
