@@ -17,3 +17,18 @@ msgstr "المناقشة"
 #: model:ir.module.module,summary:base.module_mail
 msgid "Chat, mail gateway and private channels"
 msgstr "المحادثات وبوابة البريد والقنوات الخاصة"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Email Delivery"
+msgstr "تسليم البريد الإلكتروني"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Review queued and failed emails. Configure and test your outgoing mail server before relying on email notifications."
+msgstr "راجع رسائل البريد المنتظرة والمتعثرة. اضبط خادم البريد الصادر واختبره قبل الاعتماد على إشعارات البريد الإلكتروني."
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Manage Emails"
+msgstr "إدارة رسائل البريد الإلكتروني"

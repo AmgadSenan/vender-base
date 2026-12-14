@@ -33,3 +33,5 @@ from . import test_update_notification
 from . import test_websocket_controller
 
 from .discuss import *
+
+from . import test_vender_messaging
