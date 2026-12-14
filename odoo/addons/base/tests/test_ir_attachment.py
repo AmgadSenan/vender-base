@@ -595,14 +595,16 @@ class TestPermissions(TransactionCaseWithUserDemo):
             self.assertEqual(attachment.raw.content, b'test cifs content')
 
     def test_write_create_url_binary_attachment(self):
+        # This test asserts the original English validation message.
+        attachments = self.Attachments.with_context(lang="en_US")
         with self.assertRaisesRegex(ValidationError, r"Sorry, you are not allowed to write on this document"):
-            self.Attachments.create({'name': 'Py', 'url': '/blabla.js', 'raw': b'Something'})
+            attachments.create({'name': 'Py', 'url': '/blabla.js', 'raw': b'Something'})
         with self.assertRaisesRegex(ValidationError, r"Sorry, you are not allowed to write on this document"):
-            self.Attachments.create({'name': 'Py', 'url': '/blabla.js', 'raw': b'Something'})
+            attachments.create({'name': 'Py', 'url': '/blabla.js', 'raw': b'Something'})
         with self.assertRaisesRegex(ValidationError, r"Sorry, you are not allowed to write on this document"):
-            self.Attachments.with_context(default_url='/blabla.js').create({'name': 'Py', 'raw': b'Something'})
+            attachments.with_context(default_url='/blabla.js').create({'name': 'Py', 'raw': b'Something'})
 
-        existing_attachment = self.Attachments.create({'name': 'aaa'})
+        existing_attachment = attachments.create({'name': 'aaa'})
         with self.assertRaisesRegex(ValidationError, r"Sorry, you are not allowed to write on this document"):
             existing_attachment.url = '/blabla.js'
         existing_attachment.type = 'url'
