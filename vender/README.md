@@ -30,6 +30,7 @@ docker compose -f vender/dev/compose.yaml run --rm init-db
 docker compose -f vender/dev/compose.yaml up -d
 ```
 
+- PDF reports: the local `init-db` step sets native `report.url` to `http://127.0.0.1:8069` inside the Odoo container, not the host proxy port. It preserves any already configured value and leaves `web.base.url` unchanged. Override the initialization value with `VENDER_REPORT_URL` (empty disables initialization of this parameter). For an existing local Compose database, review the current value in Settings > Technical > System Parameters and set `report.url` to the same internal URL if missing and appropriate. For other deployments, use an address reachable by the PDF renderer and test the actual assets; do not blindly copy the local loopback value to a different topology. Back up the database and filestore before changes. See [document acceptance](audit/DOCUMENTS_AND_DATA_EXCHANGE.md).
 - Web UI / login: `http://127.0.0.1:18069/web/login` (redirects to `/vender` after login; default Odoo dev credentials `admin` / `admin`).
 - Code-edit cycle without image rebuild: edit source files on the host, then restart only the `odoo` service:
 

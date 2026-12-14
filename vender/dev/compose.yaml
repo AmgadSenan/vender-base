@@ -83,6 +83,7 @@ services:
       PGPASSWORD: ${VENDER_DB_PASSWORD:-vender}
       VENDER_DB_NAME: ${VENDER_DB_NAME:-vender_base_dev}
       VENDER_TECHNICAL_PROFILE: /opt/odoo/vender/technical-core.json
+      VENDER_REPORT_URL: ${VENDER_REPORT_URL-http://127.0.0.1:8069}
     volumes:
       - ../../odoo-bin:/opt/odoo/odoo-bin:ro
       - ../../odoo:/opt/odoo/odoo:ro
@@ -95,7 +96,7 @@ services:
     entrypoint: ["python3", "-c"]
     command:
       - |
-        import json, os, pathlib, psycopg2, sys
+        import json, os, pathlib, psycopg2, subprocess, sys
 
         db_name = os.environ["VENDER_DB_NAME"]
         with psycopg2.connect(dbname="postgres") as conn, conn.cursor() as cur:
@@ -124,7 +125,20 @@ services:
         if inst.get("default_language"):
             cmd.append(f"--load-language={inst['default_language']}")
 
-        os.execv(cmd[0], cmd)
+        subprocess.run(cmd, check=True)
+        # wkhtmltopdf runs inside the Odoo container, not the host browser.
+        # Keep the public web.base.url untouched; use the native internal URL.
+        report_url = os.environ.get("VENDER_REPORT_URL")
+        if report_url:
+            subprocess.run([
+                cmd[0], "shell", "-c", "/etc/odoo/odoo.conf", "-d", db_name,
+                "--no-http",
+            ], input=(
+                "params = env['ir.config_parameter'].sudo()\n"
+                "if not params.get_str('report.url'):\n"
+                "    params.set_str('report.url', " + repr(report_url) + ")\n"
+                "env.cr.commit()\n"
+            ), text=True, check=True)
 
 networks:
   internal:
