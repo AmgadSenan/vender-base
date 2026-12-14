@@ -41,3 +41,27 @@ msgstr "وحدة امتداد"
 #: model:ir.model.fields,field_description:base.field_ir_module_module__vender_scope
 msgid "Distribution Scope"
 msgstr "نطاق الوحدة"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_users_form
+#: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
+msgid ""
+"<span class=\"text-muted\">\n"
+"                                            Connect external services with your account permissions. Revoke keys that are no longer needed.\n"
+"                                        </span>"
+msgstr ""
+"<span class=\"text-muted\">\n"
+"                                            اربط الخدمات الخارجية بصلاحيات حسابك، وألغِ المفاتيح التي لم تعد بحاجة إليها.\n"
+"                                        </span>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_users_form
+#: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
+msgid ""
+"<span class=\"text-muted\">\n"
+"                                            Review signed-in devices and log out of unrecognized sessions. API keys must be revoked separately.\n"
+"                                        </span>"
+msgstr ""
+"<span class=\"text-muted\">\n"
+"                                            راجع الأجهزة المسجل دخولها وأنهِ الجلسات غير المعروفة. يجب إلغاء مفاتيح API بصورة مستقلة.\n"
+"                                        </span>"

@@ -12,3 +12,8 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_auth_totp_mail
 msgid "2FA Invite mail"
 msgstr "المصادقة الثنائية بالبريد"
+
+#. module: auth_totp_mail
+#: model_terms:ir.ui.view,arch_db:auth_totp_mail.res_config_settings_view_form
+msgid "Verify outgoing email and account email addresses before enforcing email-based authentication."
+msgstr "تحقق من عمل البريد الصادر وصحة عناوين البريد الإلكتروني للحسابات قبل فرض المصادقة عبر البريد."
