@@ -82,6 +82,10 @@ See [releases/20.0.1.md](releases/20.0.1.md) for the `vender-base/20.0.1` founda
 
 See [LIFECYCLE.md](LIFECYCLE.md) for the branch and Pull Request workflow on `vender/20.0`, separation of merge, pinned Base releases (`vender-base/20.0.<n>`), and downstream product activation, source/runtime decoupling, safe module upgrades (`odoo-bin module upgrade --dry-run` and `-u`), consistent PostgreSQL 17 database and filestore backup/recovery, and the code-only vs. full consistent rollback policy.
 
+## Independent extensions
+
+Use native addon composition with independently pinned downstream sources. See [composition contract and verified lifecycle](audit/INDEPENDENT_EXTENSIONS.md).
+
 ## Technical profile
 
 The approved core starts with the 15 default roots in `technical-core.json`. The deferred technical candidates are not present in this checkout or pre-approved additions. The ten shared technical addons in optional_approved_roots are available on explicit installation, but not enabled by the default profile. Remove unwanted commercial services and dependencies from the approved core without adapting every unapproved native addon. If a future module needs an excluded service, review and adapt that module and its actual dependency closure when it is admitted. Do not install unapproved modules as part of core acceptance merely because their files are present.
