@@ -869,7 +869,31 @@ class IrModuleModule(models.Model):
 
             mod._update_from_terp(terp)
 
+        # The native language-install wizard refreshes non-installed manifests,
+        # but the CLI upgrade path does not. Keep our curated catalogue bilingual
+        # on both paths, without importing unrelated UI or product translations.
+        self._refresh_vender_catalogue_terms()
         return res
+
+    def _refresh_vender_catalogue_terms(self):
+        if 'ar_001' not in dict(self.env['res.lang'].get_installed()):
+            return
+        names = [name for scope in VENDER_MODULE_SCOPES.values() for name in scope]
+        for module in self.search([('name', 'in', names)]):
+            manifest = Manifest.for_addon(module.name, display_warning=False)
+            if not manifest:
+                continue
+            source = self.get_values_from_terp(manifest)
+            values = {}
+            for field, translations in manifest.get_translations(['ar_001']).items():
+                if field not in ('shortdesc', 'summary') or not translations.get('ar_001'):
+                    continue
+                expected = {'en_US': source[field], 'ar_001': translations['ar_001']}
+                if any(module.with_context(lang=lang)[field] != term
+                       for lang, term in expected.items()):
+                    values[field] = expected
+            if values:
+                module.write(values)
 
     def _update_from_terp(self, terp):
         self._update_dependencies(terp.get('depends', []), terp.get('auto_install'))
