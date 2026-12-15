@@ -115,3 +115,24 @@ class TestVenderModuleCatalogue(TransactionCase):
         action = self.env.ref('base.open_module_tree')
         self.assertNotIn('search_default_app', action.context)
         self.assertTrue(action.view_mode.startswith('list'))
+
+    def test_catalogue_refresh_repairs_curated_arabic_terms(self):
+        Module = self.env['ir.module.module']
+        lang = self.env['res.lang'].with_context(active_test=False).search([('code', '=', 'ar_001')])
+        lang.active = True
+        # Cover both installed and uninstalled records, and keep extensions untouched.
+        for name in ('base', 'portal'):
+            module = Module.search([('name', '=', name)])
+            module.write({'shortdesc': {'en_US': 'Stale source', 'ar_001': 'Stale Arabic'}})
+        extension = Module.create({'name': 'vender_test_translation_extension',
+                                   'shortdesc': 'Extension name'})
+        extension.write({'shortdesc': {'en_US': 'Extension name', 'ar_001': 'Custom Arabic'}})
+        Module.update_list()
+        for name in ('base', 'portal'):
+            module = Module.search([('name', '=', name)])
+            manifest = Manifest.for_addon(name, display_warning=False)
+            self.assertEqual(module.with_context(lang='en_US').shortdesc,
+                             Module.get_values_from_terp(manifest)['shortdesc'])
+            self.assertEqual(module.with_context(lang='ar_001').shortdesc,
+                             manifest.get_translations(['ar_001'])['shortdesc']['ar_001'])
+        self.assertEqual(extension.with_context(lang='ar_001').shortdesc, 'Custom Arabic')
