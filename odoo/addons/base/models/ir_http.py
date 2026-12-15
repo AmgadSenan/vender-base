@@ -340,7 +340,7 @@ class IrHttp(models.AbstractModel):
             )
 
         if token := get_http_authorization_bearer_token():
-            # 'rpc' scope does not really exist, we basically require a global key (scope NULL)
+            # Validate the key against the exact bearer scope declared by the route.
             uid = request.env['res.users.apikeys']._check_credentials(scope=routing['bearer_scope'], key=token)
             if not uid:
                 e = "Invalid apikey"
