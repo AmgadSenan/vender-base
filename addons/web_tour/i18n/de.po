@@ -11,17 +11,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~14.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 17:40+0000\n"
-"PO-Revision-Date: 2026-09-09 14:02+0000\n"
+"POT-Creation-Date: 2026-12-11 17:38+0000\n"
+"PO-Revision-Date: 2026-12-17 09:35+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
-"Language-Team: German <https://translate.odoo.com/projects/odoo-master/"
-"web_tour/de/>\n"
+"Language-Team: German <https://translate.odoo.com/projects/odoo-20/web_tour/"
+"de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web_tour
 #: model:ir.module.module,description:base.module_web_tour
@@ -31,6 +31,10 @@ msgid ""
 "========================\n"
 "\n"
 msgstr ""
+"\n"
+"Odoo-Web-Touren.\n"
+"========================\n"
+"\n"
 
 #. module: web_tour
 #. odoo-javascript
@@ -60,7 +64,7 @@ msgstr ""
 #. module: web_tour
 #: model:ir.model.fields,field_description:web_tour.field_web_tour_tour__active
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
 #. module: web_tour
 #. odoo-javascript
@@ -108,6 +112,12 @@ msgstr "Alle Schritte löschen?"
 
 #. module: web_tour
 #. odoo-javascript
+#: code:addons/web_tour/static/src/tour_interactive/tour_step_interactive.js:0
+msgid "Click on element"
+msgstr "Auf Element klicken"
+
+#. module: web_tour
+#. odoo-javascript
 #: code:addons/web_tour/static/src/tour_utils.js:0
 msgid "Click the top left corner to navigate across apps."
 msgstr "Klicken Sie auf die obere linke Ecke, um durch die Apps zu navigieren."
@@ -139,19 +149,19 @@ msgstr "Inhalt"
 #. odoo-javascript
 #: code:addons/web_tour/static/src/tour_scenarios.js:0
 msgid "Create a new %s."
-msgstr ""
+msgstr "Erstellen Sie %s neu."
 
 #. module: web_tour
 #. odoo-javascript
 #: code:addons/web_tour/static/src/tour_scenarios.js:0
 msgid "Create and edit the %s."
-msgstr ""
+msgstr "Erstellen und bearbeiten Sie %s."
 
 #. module: web_tour
 #. odoo-javascript
 #: code:addons/web_tour/static/src/tour_scenarios.js:0
 msgid "Create the %s."
-msgstr ""
+msgstr "Erstellen Sie %s."
 
 #. module: web_tour
 #: model:ir.model.fields,field_description:web_tour.field_web_tour_tour__create_uid
@@ -186,6 +196,18 @@ msgstr "Anzeigename"
 
 #. module: web_tour
 #. odoo-javascript
+#: code:addons/web_tour/static/src/tour_interactive/tour_step_interactive.js:0
+msgid "Drag element"
+msgstr "Element platzieren"
+
+#. module: web_tour
+#. odoo-javascript
+#: code:addons/web_tour/static/src/tour_interactive/tour_step_interactive.js:0
+msgid "Edit element"
+msgstr "Element bearbeiten"
+
+#. module: web_tour
+#. odoo-javascript
 #: code:addons/web_tour/static/src/tour_recorder/tour_recorder_command_provider.js:0
 msgid "Enable the tour recorder"
 msgstr "Tour-Aufzeichnung aktivieren"
@@ -194,7 +216,7 @@ msgstr "Tour-Aufzeichnung aktivieren"
 #. odoo-javascript
 #: code:addons/web_tour/static/src/tour_scenarios.js:0
 msgid "Enter the %s."
-msgstr ""
+msgstr "Geben Sie %s ein."
 
 #. module: web_tour
 #: model:ir.actions.server,name:web_tour.tour_export_js_action
@@ -205,6 +227,12 @@ msgstr "JS exportieren"
 #: model:ir.model,name:web_tour.model_ir_http
 msgid "HTTP Routing"
 msgstr "HTTP-Routing"
+
+#. module: web_tour
+#. odoo-javascript
+#: code:addons/web_tour/static/src/tour_interactive/tour_step_interactive.js:0
+msgid "Hover element"
+msgstr "Element herüberstreifen lassen"
 
 #. module: web_tour
 #: model:ir.model.fields,field_description:web_tour.field_ir_http__id
@@ -245,6 +273,12 @@ msgstr "Name"
 #: model:ir.model.fields,field_description:web_tour.field_res_users__tour_enabled
 msgid "Onboarding"
 msgstr "Einführungsphase"
+
+#. module: web_tour
+#. odoo-javascript
+#: code:addons/web_tour/static/src/tour_interactive/tour_step_interactive.js:0
+msgid "Press %s"
+msgstr "%s drücken"
 
 #. module: web_tour
 #: model:ir.model.fields,field_description:web_tour.field_web_tour_tour__rainbow_man_message
@@ -289,7 +323,7 @@ msgstr "Speichern"
 #. odoo-javascript
 #: code:addons/web_tour/static/src/tour_scenarios.js:0
 msgid "Save the %s."
-msgstr ""
+msgstr "Speichern Sie %s."
 
 #. module: web_tour
 #. odoo-javascript
@@ -318,14 +352,14 @@ msgstr "Nach oben scrollen, um zum nächsten Schritt zu gelangen."
 #. module: web_tour
 #. odoo-javascript
 #: code:addons/web_tour/static/src/tour_scenarios.js:0
-msgid "Search or create %s."
-msgstr ""
+msgid "Select \"%(value)s\" as %(label)s."
+msgstr "Wählen Sie „%(value)s“ als %(label)s aus."
 
 #. module: web_tour
 #. odoo-javascript
 #: code:addons/web_tour/static/src/tour_scenarios.js:0
 msgid "Select this %s."
-msgstr ""
+msgstr "Wählen Sie %s aus."
 
 #. module: web_tour
 #: model:ir.model.fields,field_description:web_tour.field_web_tour_tour__sequence
@@ -446,3 +480,6 @@ msgstr "z. B. Meine_Tour"
 #: model:ir.model.fields.selection,name:web_tour.selection__web_tour_tour_step__tooltip_position__left
 msgid "left"
 msgstr "links"
+
+#~ msgid "Search or create %s."
+#~ msgstr "Suchen oder erstellen Sie %s."

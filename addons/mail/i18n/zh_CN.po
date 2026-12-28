@@ -25,8 +25,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 17:39+0000\n"
-"PO-Revision-Date: 2026-10-11 06:33+0000\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-22 10:43+0000\n"
 "Last-Translator: 张飞虎 <feihu.zhang@live.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
 "projects/odoo-20/mail/zh_Hans/>\n"
@@ -35,7 +35,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail
 #: model:ir.module.module,description:base.module_mail
@@ -310,6 +310,12 @@ msgid ""
 msgstr "分配给您在“%(res_name)s”（%(model_description)s）上的 %(count)s 个活动"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_empty_channel.js:0
+msgid "%(count)s followers"
+msgstr ""
+
+#. module: mail
 #. odoo-python
 #: code:addons/mail/models/res_role.py:0
 msgid "%(count)s unassigned activity(ies)"
@@ -471,9 +477,9 @@ msgid ""
 msgstr ""
 "%(new_line)s%(new_line)s%(bold_start)s@username%(bold_end)s 提及某人%"
 "(new_line)s%(bold_start)s@role%(bold_end)s 通知多个人%(new_line)s%"
-"(bold_start)s/command%(bold_end)s 运行命令%(new_line)s%(bold_start)"
-"s::shortcut%(bold_end)s 插入预设回复%(new_line)s%(bold_start)s:emoji:%"
-"(bold_end)s 插入表情符号"
+"(bold_start)s/command%(bold_end)s 运行命令%(new_line)s%"
+"(bold_start)s::shortcut%(bold_end)s 插入预设回复%(new_line)s%"
+"(bold_start)s:emoji:%(bold_end)s 插入表情符号"
 
 #. module: mail
 #. odoo-javascript
@@ -503,7 +509,7 @@ msgstr "%(user)s 将频道名称更改为 %(name)s"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "%(user)s changed the thread name to %(name)s"
-msgstr "%(user)s 将线程名称更改为 %(name)s"
+msgstr "%(user)s 将讨论名称更改为 %(name)s"
 
 #. module: mail
 #. odoo-python
@@ -515,7 +521,7 @@ msgstr "%(user)s 将此会议转换为群聊"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "%(user)s deleted the thread \"%(thread_name)s\""
-msgstr "%(user)s 删除了线程“%(thread_name)s”"
+msgstr "%(user)s 删除了讨论“%(thread_name)s”"
 
 #. module: mail
 #. odoo-python
@@ -540,7 +546,7 @@ msgstr "%(user)s 发起了通话"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "%(user)s started a thread: "
-msgstr "%(user)s 发起了一个线程： "
+msgstr "%(user)s 发起了一个讨论： "
 
 #. module: mail
 #. odoo-javascript
@@ -561,8 +567,8 @@ msgid ""
 "%(user_name)s has invited you to the %(strong_start)s%(channel_name)s%"
 "(strong_end)s channel."
 msgstr ""
-"%(user_name)s 邀请您加入 %(strong_start)s%(channel_name)s%(strong_end)s 频道"
-"。"
+"%(user_name)s 邀请您加入 %(strong_start)s%(channel_name)s%(strong_end)s 频"
+"道。"
 
 #. module: mail
 #. odoo-python
@@ -747,6 +753,12 @@ msgstr "1 条消息"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_empty_channel.js:0
+msgid "1 follower"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/create_poll_dialog.xml:0
 msgid "1 hour"
 msgstr "1 小时"
@@ -870,8 +882,8 @@ msgid ""
 "<i class=\"oi oi-filled mb-2\" data-icon=\"group\" role=\"img\" "
 "title=\"Role\" aria-label=\"Role\"/>"
 msgstr ""
-"<i class=\"oi oi-filled mb-2\" data-icon=\"group\" role=\"img\" title=\"角"
-"色\" aria-label=\"角色\"/>"
+"<i class=\"oi oi-filled mb-2\" data-icon=\"group\" role=\"img\" title=\"角色"
+"\" aria-label=\"角色\"/>"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form
@@ -893,7 +905,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
 msgid ""
 "<i class=\"oi oi-filled\" data-icon=\"calendar_today\" title=\"Due date\"/>"
-msgstr "<i class=\"oi oi-filled\" data-icon=\"calendar_today\" title=\"截止日期\"/>"
+msgstr ""
+"<i class=\"oi oi-filled\" data-icon=\"calendar_today\" title=\"截止日期\"/>"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form
@@ -930,8 +943,8 @@ msgid ""
 "<i class=\"oi\" data-icon=\"hourglass_disabled\" role=\"img\" title=\"To "
 "Assign\" aria-label=\"To Assign\" style=\"font-size: 12px;\"/>"
 msgstr ""
-"<i class=\"oi\" data-icon=\"hourglass_disabled\" role=\"img\" title=\"待分"
-"配\" aria-label=\"待分配\" style=\"font-size: 12px;\"/>"
+"<i class=\"oi\" data-icon=\"hourglass_disabled\" role=\"img\" title=\"待分配"
+"\" aria-label=\"待分配\" style=\"font-size: 12px;\"/>"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form
@@ -1232,7 +1245,7 @@ msgstr "某个个人邮件服务器正在使用该地址，您不能使用它。
 
 #. module: mail
 #. odoo-python
-#: code:addons/mail/__init__.py:0
+#: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid ""
 "A place to connect and exchange news with colleagues across the company."
 msgstr "一个与全公司同事联系并交流动态的地方。"
@@ -1807,7 +1820,7 @@ msgstr "管理员"
 
 #. module: mail
 #. odoo-python
-#: code:addons/mail/__init__.py:0
+#: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "Administrators"
 msgstr "管理员"
 
@@ -2012,6 +2025,7 @@ msgstr "别名 %(alias_names)s 已被用作跳转地址或总括地址。请选�
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/search_message_input.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu.xml:0
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 msgid "All"
 msgstr "全部"
 
@@ -2027,12 +2041,6 @@ msgstr "所有活动"
 #: model:ir.model.fields.selection,name:mail.selection__res_users_settings__channel_notifications__all
 msgid "All Messages"
 msgstr "所有消息"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/web/follower_subtype_dialog.xml:0
-msgid "All Notifications"
-msgstr "所有通知"
 
 #. module: mail
 #. odoo-javascript
@@ -2129,6 +2137,12 @@ msgstr "应用于"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Apply a privacy blur to your surroundings."
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
 msgid "Applying recording request"
 msgstr "正在应用录制请求"
@@ -2163,16 +2177,6 @@ msgstr "已归档，因为 %(user_name)s （%(user_id)s 删除了门户帐户"
 #: code:addons/mail/static/src/chatter/web/scheduled_message.js:0
 msgid "Are you sure you want to cancel the scheduled message?"
 msgstr "您确定要取消已安排的消息吗？"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/common/attachment_list.js:0
-msgid ""
-"Are you sure you want to delete \"%(name)s\"?\n"
-"This action cannot be undone."
-msgstr ""
-"您确定要删除“%(name)s”吗？\n"
-"此操作无法撤销。"
 
 #. module: mail
 #. odoo-javascript
@@ -2340,6 +2344,8 @@ msgstr "指派"
 
 #. module: mail
 #. odoo-javascript
+#. odoo-python
+#: code:addons/mail/models/mail_poll.py:0
 #: code:addons/mail/static/src/core/common/create_poll_dialog.xml:0
 msgid "At least two options are required"
 msgstr "至少需要两个选项"
@@ -2400,6 +2406,12 @@ msgstr "附件计数器加载中..."
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__attachment_links
 msgid "Attachment links"
 msgstr "附件链接"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/store_service.js:0
+msgid "Attachment not found"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -2507,6 +2519,12 @@ msgstr "自动订阅"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Auto-focus speaker"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "Auto-translate future messages?"
 msgstr "自动翻译后续消息？"
@@ -2533,6 +2551,12 @@ msgstr "自动活动"
 #: code:addons/mail/static/src/core/common/message.js:0
 msgid "Automated message"
 msgstr "自动留言"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Automatically enlarge the person currently speaking."
+msgstr ""
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_type_view_form
@@ -2606,6 +2630,12 @@ msgstr "返回上一个面板"
 #: code:addons/mail/static/src/discuss/call/common/blur_performance_warning.xml:0
 msgid "Background Blur Performance Warning"
 msgstr "背景虚化性能警告"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/blur_manager.js:0
+msgid "Background blur could not be loaded"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -2701,6 +2731,12 @@ msgstr "通过删除门户帐户 %(portal_user_name)s 由 %(user_name)s %(user_i
 #: code:addons/mail/static/src/discuss/call/common/quick_video_settings.xml:0
 msgid "Blur Background"
 msgstr "模糊背景"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Blur video background"
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_template__body_html
@@ -2881,6 +2917,12 @@ msgstr "通过电子邮件"
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
 msgid "By order of server priority"
 msgstr "按服务器优先级排序"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid "Bye-bye, attachment!"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -3133,8 +3175,8 @@ msgid ""
 "Cannot change the active state of the following channels: %(channels)s. You "
 "must be the owner or a system administrator to change it."
 msgstr ""
-"无法更改以下频道的有效状态：%(channels)s。您必须是所有者或系统管理员才能更改"
-"。"
+"无法更改以下频道的有效状态：%(channels)s。您必须是所有者或系统管理员才能更"
+"改。"
 
 #. module: mail
 #. odoo-python
@@ -3184,12 +3226,6 @@ msgstr "无法加入只读频道中的通话。"
 #: code:addons/mail/models/mail_activity.py:0
 msgid "Cannot search, too many activities"
 msgstr "无法搜索，活动过多"
-
-#. module: mail
-#. odoo-python
-#: code:addons/mail/models/mail_message.py:0
-msgid "Cannot search, too many messages"
-msgstr "无法搜索，消息过多"
 
 #. module: mail
 #. odoo-python
@@ -3443,6 +3479,18 @@ msgstr "频道名称"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Channel types"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Channel types (filters active)"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 #: model:ir.actions.act_window,name:mail.discuss_channel_action
 #: model:ir.actions.act_window,name:mail.discuss_my_conversations_action
@@ -3659,6 +3707,12 @@ msgstr "关闭面板"
 #: code:addons/mail/static/src/core/common/search_message_input.xml:0
 msgid "Close search"
 msgstr "关闭搜索"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
+msgid "Collaborate with coworkers and customers in video calls."
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -4133,7 +4187,7 @@ msgstr "创建投票"
 #: code:addons/mail/static/src/discuss/core/public_web/message_actions.js:0
 #: code:addons/mail/static/src/discuss/core/public_web/sub_channel_list.xml:0
 msgid "Create Thread"
-msgstr "创建线程"
+msgstr "新建讨论"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_type__create_uid
@@ -4541,6 +4595,11 @@ msgid "Default User"
 msgstr "默认用户"
 
 #. module: mail
+#: model:ir.model,name:mail.model_ir_default
+msgid "Default Value"
+msgstr ""
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_alias__alias_defaults
 #: model:ir.model.fields,field_description:mail.field_mail_alias_mixin__alias_defaults
 #: model:ir.model.fields,field_description:mail.field_mail_alias_mixin_optional__alias_defaults
@@ -4609,6 +4668,7 @@ msgstr "延迟："
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
 #: code:addons/mail/static/src/core/common/link_preview_confirm_delete.xml:0
 #: code:addons/mail/static/src/core/common/message_actions.js:0
 #: code:addons/mail/static/src/core/common/message_delete_dialog.xml:0
@@ -4643,12 +4703,6 @@ msgstr "删除全部"
 
 #. module: mail
 #. odoo-javascript
-#: code:addons/mail/static/src/core/common/attachment_list.js:0
-msgid "Delete Attachment"
-msgstr "删除附件"
-
-#. module: mail
-#. odoo-javascript
 #: code:addons/mail/static/src/core/common/attachment_delete_dialog.js:0
 msgid "Delete Attachment & Duplicates"
 msgstr "删除附件和重复项"
@@ -4675,7 +4729,7 @@ msgstr "删除消息"
 #: code:addons/mail/static/src/discuss/core/common/delete_thread_dialog.xml:0
 #: code:addons/mail/static/src/discuss/core/common/thread_actions.js:0
 msgid "Delete Thread"
-msgstr "删除线程"
+msgstr "删除讨论"
 
 #. module: mail
 #. odoo-javascript
@@ -4764,6 +4818,12 @@ msgstr "确定当前用户是否可以编辑预制回复"
 #: model:ir.model.fields,field_description:mail.field_mail_canned_response__is_shared
 msgid "Determines if the canned_response is currently shared with other users"
 msgstr "确定预设回复当前是否与其他用户共享"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
+msgid "Direct messages"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -4891,6 +4951,7 @@ msgstr "忽略警告"
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_config_parameter__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_cron__display_name
+#: model:ir.model.fields,field_description:mail.field_ir_default__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_http__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__display_name
 #: model:ir.model.fields,field_description:mail.field_ir_model__display_name
@@ -5024,8 +5085,8 @@ msgid ""
 "\n"
 "This action cannot be reverted."
 msgstr ""
-"您要将“%(member_name)s”设为所有者吗？这意味着该成员将完全掌控该频道及其设置"
-"。\n"
+"您要将“%(member_name)s”设为所有者吗？这意味着该成员将完全掌控该频道及其设"
+"置。\n"
 "\n"
 "此操作无法撤销。"
 
@@ -5539,6 +5600,12 @@ msgstr "启用 GIF"
 #: model:ir.model.fields,field_description:mail.field_ir_model_fields__tracking
 msgid "Enable Ordered Tracking"
 msgstr "启用跟踪"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Enable Push-to-talk"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -6185,7 +6252,7 @@ msgstr "格式只能在完整编辑器中恢复。"
 #: model:ir.model.fields.selection,name:mail.selection__mail_compose_message__composition_comment_option__forward
 #: model:ir.model.fields.selection,name:mail.selection__mail_scheduled_message__composition_comment_option__forward
 msgid "Forward"
-msgstr "前进"
+msgstr "转发"
 
 #. module: mail
 #. odoo-javascript
@@ -6285,13 +6352,13 @@ msgstr "网关"
 
 #. module: mail
 #. odoo-python
-#: code:addons/mail/__init__.py:0
+#: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "General"
 msgstr "通用"
 
 #. module: mail
 #. odoo-python
-#: code:addons/mail/__init__.py:0
+#: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "General channel for administrators."
 msgstr "供管理员使用的通用频道。"
 
@@ -6334,7 +6401,7 @@ msgstr "上线以加载置顶消息。"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/sub_channel_list.xml:0
 msgid "Go online to load threads."
-msgstr "上线以加载线程。"
+msgstr "上线以加载讨论。"
 
 #. module: mail
 #. odoo-javascript
@@ -6374,6 +6441,8 @@ msgid "Group related channels together to make them easier to find."
 msgstr "将相关频道分组在一起，让它们更易于查找。"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 #: model_terms:ir.ui.view,arch_db:mail.discuss_channel_view_tree
 msgid "Groups"
 msgstr "群组"
@@ -6698,6 +6767,7 @@ msgstr "ICE："
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__id
 #: model:ir.model.fields,field_description:mail.field_ir_config_parameter__id
 #: model:ir.model.fields,field_description:mail.field_ir_cron__id
+#: model:ir.model.fields,field_description:mail.field_ir_default__id
 #: model:ir.model.fields,field_description:mail.field_ir_http__id
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__id
 #: model:ir.model.fields,field_description:mail.field_ir_model__id
@@ -6994,7 +7064,8 @@ msgstr "如果您想为视频通话使用自己的 SFU 或 ICE 服务器。"
 msgid ""
 "If you were using a Tenor API key, please replace it with a Klipy API key in "
 "the General Settings."
-msgstr "如果您之前使用的是 Tenor API 密钥，请在一般设置中将其替换为 Klipy API 密钥。"
+msgstr ""
+"如果您之前使用的是 Tenor API 密钥，请在一般设置中将其替换为 Klipy API 密钥。"
 
 #. module: mail
 #. odoo-javascript
@@ -7776,6 +7847,11 @@ msgid "Language"
 msgstr "语言"
 
 #. module: mail
+#: model:ir.model.fields,help:mail.field_mail_message_translation__target_lang
+msgid "Language code used as the target for the translation request."
+msgstr ""
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel__last_interest_dt
 #: model:ir.model.fields,field_description:mail.field_discuss_channel_member__last_interest_dt
 msgid "Last Activity"
@@ -8120,6 +8196,12 @@ msgid "Log Now"
 msgstr "现在记录"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Log RTC events"
+msgstr ""
+
+#. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
 msgid "Log a note"
@@ -8453,6 +8535,12 @@ msgstr "标记为完成"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Mark as read"
+msgstr ""
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "Marked as unread"
 msgstr "已标记为未读"
@@ -8646,6 +8734,7 @@ msgstr "发送消息给 #%(thread name)s…"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "Message Actions"
 msgstr "消息操作"
@@ -9158,7 +9247,7 @@ msgstr "新信息分割符"
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "New Thread"
-msgstr "新的讨论"
+msgstr "新建讨论"
 
 #. module: mail
 #. odoo-javascript
@@ -9315,6 +9404,12 @@ msgid "No documents found for the selected records."
 msgstr "所选记录未找到任何文件。"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
+msgid "No install needed."
+msgstr ""
+
+#. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "No language detected in context"
@@ -9421,7 +9516,7 @@ msgstr "无响应"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/sub_channel_list.xml:0
 msgid "No threads found."
-msgstr "未找到线程。"
+msgstr "未找到讨论。"
 
 #. module: mail
 #. odoo-javascript
@@ -9446,6 +9541,12 @@ msgstr "未安排视频会议！"
 #: code:addons/mail/static/src/views/web/list/archive_disabled_list_controller.js:0
 msgid "No, go back"
 msgstr "不，返回"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid "No, keep it"
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity__technical_usage__none
@@ -9867,7 +9968,7 @@ msgstr "一个或多个附件不存在，或者您没有访问它们的权限。
 #: model:ir.model.fields.selection,name:mail.selection__mail_presence__status__online
 #: model:ir.model.fields.selection,name:mail.selection__res_users__im_status__online
 msgid "Online"
-msgstr "线上"
+msgstr "在线"
 
 #. module: mail
 #. odoo-python
@@ -9890,8 +9991,9 @@ msgstr "只允许管理员导出邮件消息"
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_message.py:0
-msgid "Only administrators can modify 'model' and 'res_id' fields."
-msgstr "只有管理员可以修改'model'和'res_id'字段"
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_discuss_channel__is_readonly
@@ -9903,7 +10005,7 @@ msgstr "只读频道中仅允许管理员发布消息。"
 #: code:addons/mail/controllers/discuss/channel.py:0
 msgid ""
 "Only channel owners and admins can create threads in a read-only channel."
-msgstr "只读频道中只有频道所有者和管理员可以创建线程。"
+msgstr "只读频道中只有频道所有者和管理员可以创建讨论。"
 
 #. module: mail
 #. odoo-python
@@ -10076,6 +10178,12 @@ msgstr "打开源单据"
 #: code:addons/mail/static/src/core/web/message_patch.js:0
 msgid "Open card"
 msgstr "开卡"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/public_web/messaging_menu/message_in_card.xml:0
+msgid "Open document"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -10523,7 +10631,7 @@ msgstr "性能警告："
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/delete_thread_dialog.xml:0
 msgid "Permanently delete this thread?"
-msgstr "永久删除此线程？"
+msgstr "永久删除此讨论？"
 
 #. module: mail
 #. odoo-javascript
@@ -10876,7 +10984,7 @@ msgstr "门户访问已撤销"
 #. odoo-python
 #: code:addons/mail/models/mail_thread.py:0
 msgid "Portal users can only filter threads by themselves as followers."
-msgstr "门户用户只能筛选自己作为关注者的对话串。"
+msgstr "门户用户只能筛选自己作为关注者的讨论。"
 
 #. module: mail
 #. odoo-javascript
@@ -10893,7 +11001,7 @@ msgstr "提交在文件上"
 #. odoo-javascript
 #: code:addons/mail/static/src/js/tours/discuss_channel_tour.js:0
 msgid "Post your message on the thread"
-msgstr "在帖子上发布您的消息"
+msgstr "在讨论中发布您的消息"
 
 #. module: mail
 #. odoo-python
@@ -11188,6 +11296,14 @@ msgstr "只读"
 #: model:ir.model.fields.selection,name:mail.selection__mail_notification__notification_status__ready
 msgid "Ready to Send"
 msgstr "准备好发送"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.js:0
+msgid ""
+"Ready to say goodbye to \"%(name)s\"?\n"
+"It will be gone forever!"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -11534,7 +11650,7 @@ msgstr "不允许移除所有者的所有权。请联系您的数据库管理员
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/thread_actions.js:0
 msgid "Rename Thread"
-msgstr "重命名会话"
+msgstr "重命名讨论"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__render_model
@@ -11941,6 +12057,12 @@ msgstr "保存模板"
 #: code:addons/mail/static/src/core/web/mail_composer_template_selector.xml:0
 msgid "Save as Template"
 msgstr "保存为模版"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Save detailed RTC connection logs for troubleshooting."
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -12676,9 +12798,10 @@ msgid "Shortcut"
 msgstr "快捷"
 
 #. module: mail
-#: model:ir.model.fields,help:mail.field_mail_message_translation__target_lang
-msgid "Shortened language code used as the target for the translation request."
-msgstr "作为翻译请求目标语言代码的简称。"
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Show %(count)s more"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -12755,6 +12878,14 @@ msgstr "显示已修剪内容"
 #: code:addons/mail/static/src/discuss/core/common/channel_member_list.js:0
 msgid "Showing first %(limit)s members. Narrow your search to see more."
 msgstr "仅显示前 %(limit)s 位成员。缩小搜索范围以查看更多。"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/search_message_result.js:0
+msgid ""
+"Showing the first %(count)s messages found. Narrow your search or scroll to "
+"see more."
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -13447,6 +13578,12 @@ msgstr ""
 "模型\"%(activity_type_model)s\"。"
 
 #. module: mail
+#. odoo-python
+#: code:addons/mail/models/discuss/discuss_channel_member.py:0
+msgid "The call invitation must belong to the member's channel."
+msgstr ""
+
+#. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_category_name_unique
 msgid "The category name must be unique"
 msgstr "类别名称必须唯一"
@@ -13804,7 +13941,7 @@ msgstr "这次对话没有任何附件。"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/sub_channel_list.xml:0
 msgid "This conversation has no threads yet."
-msgstr "此对话还没有线程。"
+msgstr "此对话还没有讨论。"
 
 #. module: mail
 #. odoo-javascript
@@ -13840,7 +13977,7 @@ msgstr ""
 
 #. module: mail
 #. odoo-python
-#: code:addons/mail/__init__.py:0
+#: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "This is a space for the whole team to connect and share updates."
 msgstr "这是供整个团队联系并分享动态的空间。"
 
@@ -13858,7 +13995,7 @@ msgstr "这是 #%(channelName)s 频道的开始"
 
 #. module: mail
 #. odoo-javascript
-#: code:addons/mail/static/src/core/common/chat_bubble.js:0
+#: code:addons/mail/static/src/core/common/thread_preview.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "This is the start of your conversation"
 msgstr "这是您对话的开始"
@@ -13952,7 +14089,7 @@ msgstr "此任务已在此阶段停留 %(numberOfDays)s 天。"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/store_service.js:0
 msgid "This thread is no longer available."
-msgstr "此线程已不再可用。"
+msgstr "此讨论已不再可用。"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_search
@@ -13984,19 +14121,19 @@ msgstr "发布或通知时不支持这些值：%(param_names)s"
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_model_patch.js:0
 #: model_terms:ir.ui.view,arch_db:mail.view_mail_search
 msgid "Thread"
-msgstr "线程"
+msgstr "讨论"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/delete_thread_dialog.js:0
 msgid "Thread \"%(thread_name)s\" has been deleted"
-msgstr "线程“%(thread_name)s”已被删除"
+msgstr "讨论“%(thread_name)s”已被删除"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "Thread Actions"
-msgstr "线程操作"
+msgstr "讨论操作"
 
 #. module: mail
 #. odoo-javascript
@@ -14004,7 +14141,7 @@ msgstr "线程操作"
 #: code:addons/mail/static/src/core/common/thread.xml:0
 #: code:addons/mail/static/src/discuss/call/common/call_menu.xml:0
 msgid "Thread Image"
-msgstr "线程图像"
+msgstr "讨论图像"
 
 #. module: mail
 #: model:ir.model,name:mail.model_mail_thread_subject_suggested
@@ -14021,7 +14158,7 @@ msgstr "已启用对话串"
 #: code:addons/mail/static/src/discuss/core/public_web/sub_channel_list.xml:0
 #: code:addons/mail/static/src/discuss/core/public_web/thread_actions.js:0
 msgid "Threads"
-msgstr "讨论串"
+msgstr "讨论"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__thumbnail
@@ -14240,6 +14377,14 @@ msgid "Tomorrow:"
 msgstr "明天:"
 
 #. module: mail
+#. odoo-python
+#: code:addons/mail/models/mail_message.py:0
+msgid ""
+"Too many messages to be processed.\n"
+"Please apply additional filters to reduce the number of potential messages."
+msgstr ""
+
+#. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.discuss_channel_view_search
 msgid "Topic"
 msgstr "主题"
@@ -14297,6 +14442,12 @@ msgstr "翻译正文"
 #: code:addons/mail/static/src/core/common/message.xml:0
 msgid "Translation Failure"
 msgstr "翻译失败"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/google_translate.py:0
+msgid "Translation service unavailable"
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_from
@@ -14538,7 +14689,7 @@ msgstr "取消关注"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_plan_view_form
 msgid "Unit"
-msgstr "单元"
+msgstr "单位"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_activity_plan_template__delay_unit
@@ -14896,7 +15047,8 @@ msgstr "使用您自己的服务器进行通话，以应对高流量并确保 Tw
 msgid ""
 "Use your own servers for calls to manage heavy traffic and ensure "
 "reliability if Twilio is unavailable."
-msgstr "使用您自己的服务器进行通话，以应对高流量并确保 Twilio 不可用时的可靠性。"
+msgstr ""
+"使用您自己的服务器进行通话，以应对高流量并确保 Twilio 不可用时的可靠性。"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_alias_domain_view_form
@@ -15201,12 +15353,12 @@ msgstr "视图"
 #. odoo-python
 #: code:addons/mail/models/mail_thread.py:0
 msgid "View %s"
-msgstr "视图 %s"
+msgstr "查看 %s"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.ir_ui_view_view_search_mail
 msgid "View Architecture"
-msgstr "查看架构"
+msgstr "视图架构"
 
 #. module: mail
 #. odoo-javascript
@@ -15442,7 +15594,7 @@ msgstr "欢迎来到 #%(channelName)s！"
 
 #. module: mail
 #. odoo-python
-#: code:addons/mail/__init__.py:0
+#: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "Welcome to the #General channel 🎉"
 msgstr "欢迎来到 #General 频道 🎉"
 
@@ -15702,9 +15854,21 @@ msgstr "您无权创建个人邮件服务器。"
 
 #. module: mail
 #. odoo-python
+#: code:addons/mail/controllers/attachment.py:0
+msgid "You are not allowed to delete this attachment."
+msgstr ""
+
+#. module: mail
+#. odoo-python
 #: code:addons/mail/models/mail_scheduled_message.py:0
 msgid "You are not allowed to send this scheduled message"
 msgstr "不允许发送这则预定的消息"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/ir_default.py:0
+msgid "You are not allowed to set default values on this model."
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -15839,6 +16003,12 @@ msgstr "您无法修改 %(subtype_names)s，因为多个应用都需要它们的
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "You cannot pin messages in a read-only channel."
 msgstr "您无法在只读频道中置顶消息。"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/mail_thread.py:0
+msgid "You cannot post on this record."
+msgstr ""
 
 #. module: mail
 #. odoo-python
@@ -16175,12 +16345,6 @@ msgid "created this channel."
 msgstr "创建了这个频道。"
 
 #. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/js/rotting_mixin/rotting_statusbar.xml:0
-msgid "d"
-msgstr ""
-
-#. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.account_security_alert
 msgid "day, month dd, yyyy - hh:mm:ss (GMT)"
 msgstr "日，月，日，年 - 时：分：秒（格林尼治标准时间）"
@@ -16398,12 +16562,6 @@ msgstr "电子邮件收件人"
 
 #. module: mail
 #. odoo-javascript
-#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_empty_channel.xml:0
-msgid "followers"
-msgstr "关注者"
-
-#. module: mail
-#. odoo-javascript
 #: code:addons/mail/static/src/core/web/activity.xml:0
 msgid "for"
 msgstr "于"
@@ -16433,12 +16591,6 @@ msgstr "刚刚在文档上向您分配了以下活动"
 #: model_terms:ir.ui.view,arch_db:mail.message_activity_assigned
 msgid "has just assigned you the following activity on document"
 msgstr "刚刚在文档上向您分配了以下活动"
-
-#. module: mail
-#. odoo-python
-#: code:addons/mail/wizard/mail_activity_schedule.py:0
-msgid "id"
-msgstr "id"
 
 #. module: mail
 #. odoo-javascript
@@ -16794,3 +16946,32 @@ msgstr ""
 #: code:addons/mail/models/mail_canned_response.py:0
 msgid "🔒 Private"
 msgstr "🔒 私密"
+
+#~ msgid "All Notifications"
+#~ msgstr "所有通知"
+
+#~ msgid ""
+#~ "Are you sure you want to delete \"%(name)s\"?\n"
+#~ "This action cannot be undone."
+#~ msgstr ""
+#~ "您确定要删除“%(name)s”吗？\n"
+#~ "此操作无法撤销。"
+
+#~ msgid "Delete Attachment"
+#~ msgstr "删除附件"
+
+#~ msgid "id"
+#~ msgstr "id"
+
+#~ msgid "Only administrators can modify 'model' and 'res_id' fields."
+#~ msgstr "只有管理员可以修改'model'和'res_id'字段"
+
+#~ msgid "followers"
+#~ msgstr "关注者"
+
+#~ msgid "Cannot search, too many messages"
+#~ msgstr "无法搜索，消息过多"
+
+#~ msgid ""
+#~ "Shortened language code used as the target for the translation request."
+#~ msgstr "作为翻译请求目标语言代码的简称。"

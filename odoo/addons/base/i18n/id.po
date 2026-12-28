@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-10-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-26 10:35+0000\n"
 "Last-Translator: \"Nurul Aini Akrima Sabila (nuaas)\" <nuaas@odoo.com>\n"
 "Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-20/base/"
 "id/>\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_users_apikeys_description__scope
@@ -262,8 +262,8 @@ msgstr "'%s' sepertinya bukan merupakan angka untuk field '%%(field)s'"
 #: code:addons/base/models/ir_fields.py:0
 msgid "'%s' does not seem to be a valid JSON for field '%%(field)s'"
 msgstr ""
-"'%s' sepertinya bukan merupakan field JSON yang valid untuk field '%%"
-"(field)s'"
+"'%s' sepertinya bukan merupakan field JSON yang valid untuk field '%%(field)"
+"s'"
 
 #. module: base
 #. odoo-python
@@ -363,8 +363,7 @@ msgstr "- domain ="
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "- element “%(node)s” is shown in the view for groups: %(groups)s"
-msgstr ""
-"- element “%(node)s” ditunjukkan di tampilan untuk kelompok: %(groups)s"
+msgstr "- element “%(node)s” ditunjukkan di tampilan untuk kelompok: %(groups)s"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -538,7 +537,7 @@ msgstr "5 Menit"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "700 Number"
-msgstr ""
+msgstr "Nomor 700"
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_1
@@ -674,8 +673,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: useful Python libraries"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: useful Python libraries"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -993,10 +992,10 @@ msgid ""
 "(0:Monday): %(weekday)s</span>"
 msgstr ""
 "<span colspan=\"2\">Hari di Tahun: %(doy)s</span>\n"
-"                                <span colspan=\"2\">Minggu di Tahun: %"
-"(woy)s</span>\n"
-"                                <span colspan=\"2\">Hari di Minggu "
-"(0:Senin): %(weekday)s</span>"
+"                                <span colspan=\"2\">Minggu di Tahun: %(woy)"
+"s</span>\n"
+"                                <span colspan=\"2\">Hari di Minggu (0:Senin)"
+": %(weekday)s</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.sequence_view
@@ -1386,7 +1385,7 @@ msgstr "Urutan hanya boleh digunakan dengan field karakter."
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_partner_merge_automatic_wizard__exclude_contact
 msgid "A user associated to the contact"
-msgstr "Pengguna terkait ke kontak"
+msgstr "User terkait ke kontak"
 
 #. module: base
 #: model:ir.module.category,description:base.module_category_human_resources_appraisals
@@ -6002,8 +6001,8 @@ msgid ""
 "Company used for the original currency (only used for t-out). By default use "
 "the user company"
 msgstr ""
-"Perusahaan yang digunakan untuk mata uang asli (hanya digunakan untuk t-"
-"out). Secara default menggunakan perusahaan user"
+"Perusahaan yang digunakan untuk mata uang asli (hanya digunakan untuk t-out)"
+". Secara default menggunakan perusahaan user"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_reset_view_arch_wizard__compare_view_id
@@ -8052,13 +8051,13 @@ msgstr "Pengidentifikasi usaha unik 9 digit Dun & Bradstreet."
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "Duplicate %(record)s"
-msgstr ""
+msgstr "Gandakan %(record)s"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "Duplicate ..."
-msgstr ""
+msgstr "Duplikat ..."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_server__state__object_copy
@@ -8074,7 +8073,7 @@ msgstr "Duplikasikan dari"
 #: model_terms:ir.ui.view,arch_db:base.ir_access_form_view
 #: model_terms:ir.ui.view,arch_db:base.view_model_form
 msgid "Duplicate this access to customize it"
-msgstr ""
+msgstr "Salin akses ini untuk menyesuaikannya"
 
 #. module: base
 #. odoo-python
@@ -8095,13 +8094,13 @@ msgstr "Durasi"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Dutch Chamber of Commerce registration number."
-msgstr ""
+msgstr "Nomor pendaftaran Kamar Dagang Belanda."
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Dutch government Organisation Identification Number."
-msgstr ""
+msgstr "Nomor Identifikasi Organisasi pemerintah Belanda."
 
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_E
@@ -8113,13 +8112,13 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,help:base.field_website__domain
 msgid "E.g. https://www.mydomain.com"
-msgstr ""
+msgstr "Contohnya https://www.mydomain.com"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "EAN/GLN"
-msgstr ""
+msgstr "EAN/GLN"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_edi
@@ -8416,7 +8415,7 @@ msgstr "Estonia"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Estonian business registry code."
-msgstr ""
+msgstr "Kode pendaftaran bisnis Estonia."
 
 #. module: base
 #: model:res.country,name:base.sz
@@ -9011,7 +9010,7 @@ msgstr "Perluas Group"
 #. odoo-python
 #: code:addons/base/models/ir_binary.py:0
 msgid "Expected singleton: %(record)s"
-msgstr ""
+msgstr "Perkiraan singleton: %(record)s"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_human_resources_expenses
@@ -9027,7 +9026,7 @@ msgstr "Tanggal Kedaluwarsa"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_users_apikeys_view_kanban
 msgid "Expires on:"
-msgstr ""
+msgstr "Kedaluwarsa pada:"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_act_url__explanation
@@ -9175,8 +9174,7 @@ msgid ""
 "External user with limited access, created only for the purpose of sharing "
 "data."
 msgstr ""
-"Pengguna eksternal dengan akses terbatas, dibuat hanya untuk tujuan berbagi "
-"data."
+"User eksternal dengan akses terbatas, dibuat hanya untuk tujuan berbagi data."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_module_filter
@@ -9681,7 +9679,7 @@ msgstr "Folio (210 x 330 mm)"
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "Following child actions have warnings: %(children)s"
-msgstr ""
+msgstr "Tindakan turunan berikut memiliki peringatan: %(children)s"
 
 #. module: base
 #. odoo-python
@@ -9881,13 +9879,13 @@ msgstr "Perancis"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "France FRCTC Electronic Address"
-msgstr ""
+msgstr "Alamat Elektronik FRCTC Prancis"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "France Register of legal persons"
-msgstr ""
+msgstr "Daftar badan hukum Prancis"
 
 #. module: base
 #. odoo-python
@@ -9905,7 +9903,7 @@ msgstr "Nomor identifikasi usaha 14 digit Prancis (SIREN + NIC)."
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "French 9-digit business identification number."
-msgstr ""
+msgstr "Nomor identifikasi bisnis 9 digit Prancis."
 
 #. module: base
 #: model:res.country,name:base.gf
@@ -9926,7 +9924,7 @@ msgstr "French Southern Territories"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "French national identification number (NIR)."
-msgstr ""
+msgstr "Nomor identifikasi nasional Prancis (NIR)."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_lang__week_start__5
@@ -9954,7 +9952,7 @@ msgstr "Frontdesk"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_access_search_view
 msgid "Full"
-msgstr ""
+msgstr "Penuh"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner_industry__full_name
@@ -9990,25 +9988,25 @@ msgstr ""
 #: code:addons/base/models/res_partner.py:0
 #: code:addons/partner_identifiers.py:0
 msgid "GB123456782 or XI123456782"
-msgstr ""
+msgstr "GB123456782 atau XI123456782"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "GCC ID"
-msgstr ""
+msgstr "ID GCC"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "GCC ID Number"
-msgstr ""
+msgstr "Nomor ID GCC"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "GEBA"
-msgstr ""
+msgstr "GEBA"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_partner__tz__gmt
@@ -10019,7 +10017,7 @@ msgstr "GMT"
 #. odoo-python
 #: code:addons/base/models/res_partner.py:0
 msgid "GODE561231GR8"
-msgstr ""
+msgstr "GODE561231GR8"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_module_module__license__gpl-2
@@ -10101,13 +10099,13 @@ msgstr "Georgia"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "German Commercial Register (Handelsregister) number."
-msgstr ""
+msgstr "Nomor Induk Perusahaan (Handelsregister) Jerman."
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "German Electronic Business Address."
-msgstr ""
+msgstr "Alamat Bisnis Elektronik Jerman."
 
 #. module: base
 #: model:res.country,name:base.de
@@ -10367,7 +10365,7 @@ msgstr "HMRC"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "HRB Nr"
-msgstr ""
+msgstr "HRB Nr"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_report__report_type__qweb-html
@@ -10389,7 +10387,7 @@ msgstr "HTTP routing"
 #. odoo-python
 #: code:addons/base/models/res_partner.py:0
 msgid "HU12345676 or 12345678-1-11 or 8071592153"
-msgstr ""
+msgstr "HU12345676 atau 12345678-1-11 atau 8071592153"
 
 #. module: base
 #: model:res.country,name:base.ht
@@ -10412,7 +10410,7 @@ msgstr "Halers"
 #: model_terms:res.partner,website_description:base.res_partner_12
 #: model_terms:res.partner,website_description:base.res_partner_5
 msgid "Happy to be Sponsor"
-msgstr ""
+msgstr "Senang menjadi Sponsor"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_reset_view_arch_wizard__has_diff
@@ -10424,7 +10422,7 @@ msgstr "Has Diff"
 #: model:ir.model.fields,field_description:base.field_res_partner__has_vat
 #: model:ir.model.fields,field_description:base.field_res_users__has_vat
 msgid "Has Tax ID"
-msgstr ""
+msgstr "Memiliki NPWP"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_report_paperformat__header_spacing
@@ -10458,7 +10456,7 @@ msgstr "Tinggi"
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
 #: model_terms:ir.ui.view,arch_db:base.view_window_action_form
 msgid "Help"
-msgstr "Help"
+msgstr "Bantuan"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_helpdesk
@@ -10522,7 +10520,7 @@ msgstr "Riwayat"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner_bank__holder_name
 msgid "Holder Name"
-msgstr ""
+msgstr "Nama Pemilik"
 
 #. module: base
 #: model:res.country,name:base.va
@@ -10596,13 +10594,13 @@ msgstr "Sumber Daya Manusia"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Hungarian Tax ID"
-msgstr ""
+msgstr "ID Pajak Hungaria"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Hungarian company ID number."
-msgstr ""
+msgstr "Nomor ID perusahaan Hungaria."
 
 #. module: base
 #: model:res.country,name:base.hu
@@ -10635,7 +10633,7 @@ msgstr "Mohon maaf, tapi field JSON (seperti '%s') saat ini tidak didukung."
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "ICE"
-msgstr ""
+msgstr "ICE"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field__unknown__id
@@ -10808,7 +10806,7 @@ msgstr "ID yang digunakan untuk identifikasi karyawan."
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "IIN"
-msgstr ""
+msgstr "IIN"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_device__ip_address
@@ -10846,7 +10844,7 @@ msgstr "IT/Komunikasi"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "IVA"
-msgstr ""
+msgstr "IVA"
 
 #. module: base
 #: model:res.country,name:base.is
@@ -11129,7 +11127,7 @@ msgstr "Jumlah Modul Terdampak"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_module_uninstall__impacted_application_ids
 msgid "Impacted applications"
-msgstr "Aplikasi-aplikasi terdampak"
+msgstr "Aplikasi terdampak"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_module_uninstall__impacted_module_ids
@@ -11144,17 +11142,17 @@ msgstr "Implementasi"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_groups__implied_by_count
 msgid "Implied By Count"
-msgstr ""
+msgstr "Jumlah Grup Pengimplikasi"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_groups__implied_count
 msgid "Implied Count"
-msgstr ""
+msgstr "Jumlah Tersirat"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_groups_search
 msgid "Implied Group"
-msgstr ""
+msgstr "Grup Tersirat"
 
 #. module: base
 #. odoo-python
@@ -11172,7 +11170,7 @@ msgstr "Kelompok-kelompok tersirat"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_groups_search
 msgid "Implying Group"
-msgstr ""
+msgstr "Grup Tersirat"
 
 #. module: base
 #. odoo-python
@@ -11280,7 +11278,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_fields__index
 msgid "Index"
-msgstr ""
+msgstr "Indeks"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_attachment__index_content
@@ -11478,7 +11476,7 @@ msgstr "Integrasi"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_users_search
 msgid "Internal Users"
-msgstr "Pengguna Internal"
+msgstr "User Internal"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_bank_form
@@ -11602,7 +11600,7 @@ msgstr "Periode default %(default_period)s tidak valid untuk filter data"
 #. odoo-python
 #: code:addons/base/models/ir_access.py:0
 msgid "Invalid domain %(domain)s: %(error)s"
-msgstr ""
+msgstr "Domain tidak valid %(domain)s: %(error)s"
 
 #. module: base
 #. odoo-python
@@ -11616,6 +11614,8 @@ msgstr "Field %(model)s tidak valid.%(field)s"
 msgid ""
 "Invalid identifier: %(identifier_value)s%(identifier_label)s.%(example)s"
 msgstr ""
+"Pengidentifikasi tidak valid: %(identifier_value)s%(identifier_label)s.%"
+"(example)s"
 
 #. module: base
 #. odoo-python
@@ -11712,7 +11712,7 @@ msgstr "Templat user tidak valid. Sepertinya sudah dihapus."
 #. odoo-python
 #: code:addons/base/models/res_users.py:0
 msgid "Invalid user group."
-msgstr ""
+msgstr "Grup user tidak valid."
 
 #. module: base
 #. odoo-python
@@ -11773,7 +11773,7 @@ msgstr "Stok Persediaan"
 #: model_terms:res.partner,website_description:base.res_partner_2
 #: model_terms:res.partner,website_description:base.res_partner_4
 msgid "Inventory and Warehouse management"
-msgstr ""
+msgstr "Manajemen Inventaris dan Gudang"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_currency_rate__inverse_company_rate
@@ -11810,13 +11810,13 @@ msgstr "IoT"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Iqama ID Number"
-msgstr ""
+msgstr "Nomor ID Iqama"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Iqama Number"
-msgstr ""
+msgstr "Nomor Iqama"
 
 #. module: base
 #: model:ir.actions.act_window,name:base.action_menu_ir_profile
@@ -11847,7 +11847,7 @@ msgstr "Ireland"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Ireland Personal Public Service Number."
-msgstr ""
+msgstr "Nomor Layanan Publik Pribadi Irlandia."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_partner_merge_automatic_wizard__group_by_is_company
@@ -11878,7 +11878,7 @@ msgstr "Apakah Publik"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_access__is_standard
 msgid "Is Standard"
-msgstr ""
+msgstr "Adalah Standar"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__is_company
@@ -11970,7 +11970,7 @@ msgstr "Italy"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "IČO"
-msgstr ""
+msgstr "IČO"
 
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_J
@@ -12040,7 +12040,7 @@ msgstr "K - KEGIATAN KEUANGAN DAN ASURANSI"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "KVK"
-msgstr ""
+msgstr "KVK"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_act_window_view__view_mode__kanban
@@ -12118,7 +12118,7 @@ msgstr "Kina"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_access__kind
 msgid "Kind"
-msgstr ""
+msgstr "Jenis"
 
 #. module: base
 #: model:res.currency,currency_unit_label:base.LAK
@@ -12222,7 +12222,7 @@ msgstr "L - KEGIATAN REAL ESTATE"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "LEI"
-msgstr ""
+msgstr "LEI"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_module_module__license__lgpl-3
@@ -12539,7 +12539,7 @@ msgstr "Latvia"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Latvian unified registration number."
-msgstr ""
+msgstr "Nomor pendaftaran terpadu Latvia."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.config_wizard_step_view_form
@@ -12592,7 +12592,7 @@ msgstr "Legal 3 8,5 x 14 inci, 215,9 x 355,6 mm"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Legal Entity Identifier"
-msgstr ""
+msgstr "Pengidentifikasi Entitas Legal (LEI)"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.sequence_view
@@ -12603,7 +12603,7 @@ msgstr "Legenda (untuk awalan, akhiran)"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Leitweg-ID"
-msgstr ""
+msgstr "Leitweg-ID"
 
 #. module: base
 #: model:res.currency,currency_unit_label:base.ALL
@@ -12676,7 +12676,7 @@ msgstr "Cahaya"
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_users__role__group_user
 msgid "Light User"
-msgstr ""
+msgstr "Light User"
 
 #. module: base
 #: model:res.currency,currency_unit_label:base.SZL
@@ -12719,12 +12719,12 @@ msgstr "Link Field"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_report__linked_view_ids
 msgid "Linked View"
-msgstr ""
+msgstr "Tampilan Tertaut"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_report__linked_view_count
 msgid "Linked View Count"
-msgstr ""
+msgstr "Jumlah Tampilan Terhubung"
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.HRK
@@ -12780,7 +12780,7 @@ msgstr "Lithuania"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Lithuanian legal entity code (JAK)."
-msgstr ""
+msgstr "Kode entitas hukum Lituania (JAK)."
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_website_live_chat
@@ -12795,7 +12795,7 @@ msgstr "Muat Terjemahan"
 #. module: base
 #: model:ir.actions.act_window,name:base.demo_force_install_action
 msgid "Load demo data"
-msgstr "Load data demo"
+msgstr "Muat data demo"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_lang__code
@@ -12895,7 +12895,7 @@ msgstr "Luxembourg"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Luxembourg business registry number."
-msgstr ""
+msgstr "Nomor pendaftaran usaha Luksemburg."
 
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_M
@@ -12906,37 +12906,37 @@ msgstr "M - KEGIATAN PROFESIONAL, ILMIAH DAN TEKNIS"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "MHRSD License"
-msgstr ""
+msgstr "Lisensi MHRSD"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "MHRSD License Number"
-msgstr ""
+msgstr "Nomor Lisensi MHRSD"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "MISA License"
-msgstr ""
+msgstr "Lisensi MISA"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "MISA License Number"
-msgstr ""
+msgstr "Nomor Lisensi MISA"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "MOMRAH License"
-msgstr ""
+msgstr "Lisensi MOMRAH"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "MOMRAH License Number"
-msgstr ""
+msgstr "Nomor Lisensi MOMRAH"
 
 #. module: base
 #: model:res.country,name:base.mo
@@ -13015,7 +13015,7 @@ msgstr "Malaysia"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Malaysian company registration number."
-msgstr ""
+msgstr "Nomor pendaftaran perusahaan Malaysia."
 
 #. module: base
 #: model:res.country,name:base.mv
@@ -13035,7 +13035,7 @@ msgstr "Malta"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_groups_form
 msgid "Manage Scopes"
-msgstr ""
+msgstr "Kelola Cakupan"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.grant_menu_access
@@ -13128,7 +13128,7 @@ msgstr "Data Master"
 #: model_terms:res.partner,website_description:base.res_partner_2
 #: model_terms:res.partner,website_description:base.res_partner_4
 msgid "Materials Management"
-msgstr ""
+msgstr "Manajemen Material"
 
 #. module: base
 #: model:res.country,name:base.mr
@@ -13139,7 +13139,7 @@ msgstr "Mauritania"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Mauritian Business Registration Number."
-msgstr ""
+msgstr "Nomor Pendaftaran Bisnis Mauritius."
 
 #. module: base
 #: model:res.country,name:base.mu
@@ -13232,7 +13232,7 @@ msgstr "Gabung dengan Periksa Manual"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Mersis Number"
-msgstr ""
+msgstr "Nomor Mersis"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_logging__message
@@ -13692,7 +13692,7 @@ msgstr "N - KEGIATAN PELAYANAN ADMINISTRATIF DAN BANTUAN"
 #. module: base
 #: model:res.country,vat_label:base.ci
 msgid "NCC"
-msgstr ""
+msgstr "NCC"
 
 #. module: base
 #: model:res.country,vat_label:base.co model:res.country,vat_label:base.gt
@@ -13702,7 +13702,7 @@ msgstr "NIT"
 #. module: base
 #: model:res.country,vat_label:base.id
 msgid "NPWP/NIK"
-msgstr ""
+msgstr "NPWP/NIK"
 
 #. module: base
 #: model:res.country,vat_label:base.pk
@@ -13718,7 +13718,7 @@ msgstr "NUIT"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "NZBN"
-msgstr ""
+msgstr "NZBN"
 
 #. module: base
 #: model:res.currency,currency_unit_label:base.NGN
@@ -13780,7 +13780,7 @@ msgstr "Nama (perusahaan atau individu)"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "Name in the 'Print' menu..."
-msgstr ""
+msgstr "Nama di menu 'Cetak'..."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_fields__currency_field
@@ -13828,7 +13828,7 @@ msgstr "Sempit"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "National ID"
-msgstr ""
+msgstr "ID Nasional"
 
 #. module: base
 #: model:res.country,name:base.nr
@@ -13839,7 +13839,7 @@ msgstr "Nauru"
 #. odoo-python
 #: code:addons/models.py:0
 msgid "Need groupby or aggregates."
-msgstr ""
+msgstr "Memerlukan groupby atau agregat."
 
 #. module: base
 #: model:res.country,name:base.np
@@ -13889,7 +13889,7 @@ msgstr "New Zealand"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "New Zealand Business Number."
-msgstr ""
+msgstr "Nomor Bisnis New Zealand."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_cron__nextcall
@@ -13989,7 +13989,7 @@ msgstr "Niue"
 #: model:res.groups.privilege,placeholder:base.res_groups_privilege_contact
 #: model:res.groups.privilege,placeholder:base.res_groups_privilege_export
 msgid "No"
-msgstr ""
+msgstr "Tidak"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_server__update_boolean_value__false
@@ -14026,12 +14026,12 @@ msgstr "Tidak ada kelompok yang saat ini mengizinkan operasi ini."
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_groups_privilege__placeholder
 msgid "No group label"
-msgstr ""
+msgstr "Tidak ada label grup"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_res_groups
 msgid "No groups found. Let's create one!"
-msgstr ""
+msgstr "Belum ada grup. Ayo buat!"
 
 #. module: base
 #. odoo-python
@@ -14093,7 +14093,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_groups_form
 msgid "No scope"
-msgstr ""
+msgstr "Tidak ada cakupan"
 
 #. module: base
 #. odoo-python
@@ -14110,7 +14110,7 @@ msgstr "Tidak dapat diperbarui"
 #. odoo-python
 #: code:addons/base/models/ir_sequence.py:0
 msgid "Non-ASCII characters in %s"
-msgstr ""
+msgstr "Karakter non-ASCII di %s"
 
 #. module: base
 #. odoo-python
@@ -14193,8 +14193,8 @@ msgstr "Tidak Terpasang"
 #: code:addons/base/models/ir_model.py:0
 msgid "Not enough access rights on the external ID \"%(module)s.%(xml_id)s\""
 msgstr ""
-"Tidak ada hak akses yang mencukupi pada ID eksternal \"%(module)s.%"
-"(xml_id)s\""
+"Tidak ada hak akses yang mencukupi pada ID eksternal \"%(module)s.%(xml_id)"
+"s\""
 
 #. module: base
 #. odoo-python
@@ -14216,7 +14216,7 @@ msgstr "Catatan"
 #. odoo-python
 #: code:addons/base/models/res_partner.py:0
 msgid "Note: the expected format is %(expected_format)s"
-msgstr ""
+msgstr "Ingat: format yang diharapkan adalah %(expected_format)s"
 
 #. module: base
 #. odoo-python
@@ -14285,7 +14285,7 @@ msgstr "O - ADMINISTRASI PUBLIK DAN PERTAHANAN; JAMINAN SOSIAL WAJIB"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "OB"
-msgstr ""
+msgstr "OB"
 
 #. module: base
 #. odoo-python
@@ -14297,12 +14297,12 @@ msgstr "Nomor OB tidak dapat dihitung dari PPN untuk usaha perorangan."
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "OIN"
-msgstr ""
+msgstr "OIN"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
 msgid "ORM API Documentation"
-msgstr ""
+msgstr "Dokumentasi ORM API"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_window_action_form
@@ -14317,7 +14317,7 @@ msgstr "Obyek:"
 #. module: base
 #: model:ir.module.category,name:base.module_category_supply_chain_obox
 msgid "Obox"
-msgstr ""
+msgstr "Obox"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_module_module__license__oeel-1
@@ -14401,7 +14401,7 @@ msgstr ""
 #. module: base
 #: model:res.partner.category,name:base.res_partner_category_12
 msgid "Office Supplies"
-msgstr ""
+msgstr "Peralatan Kantor"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.demo_failures_dialog
@@ -14566,7 +14566,7 @@ msgstr "Oops, tidak boleh!"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_profile__speedscope_url
 msgid "Open"
-msgstr "Terbuka"
+msgstr "Buka"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_update
@@ -14611,13 +14611,13 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_access__operation
 msgid "Operation"
-msgstr ""
+msgstr "Operasional"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_access_form_view
 #: model_terms:ir.ui.view,arch_db:base.ir_access_search_view
 msgid "Operations"
-msgstr ""
+msgstr "Operasional"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__base_partner_merge_automatic_wizard__state__option
@@ -14719,13 +14719,13 @@ msgstr "Hak-Hak Tambahan Lainnya"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Other ID"
-msgstr ""
+msgstr "ID Lainnya"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Other ID Number"
-msgstr ""
+msgstr "Nomor ID Lainnya"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_module_module__license__other_osi_approved_licence
@@ -14880,7 +14880,7 @@ msgstr "POEdit"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "PPSN"
-msgstr ""
+msgstr "PPSN"
 
 #. module: base
 #: model:res.currency,currency_unit_label:base.TOP
@@ -15160,7 +15160,7 @@ msgstr "Konfigurasi Umum Format Kertas"
 #: model:ir.model.fields,field_description:base.field_ir_actions_report__paperformat_id
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_search_view
 msgid "Paper Size"
-msgstr ""
+msgstr "Ukuran Kertas"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__paperformat_id
@@ -15302,19 +15302,19 @@ msgstr "Partner: %(category)s"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Passport"
-msgstr ""
+msgstr "Paspor"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Passport ID"
-msgstr ""
+msgstr "ID Paspor"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Passport number."
-msgstr ""
+msgstr "Nomor paspor."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_mail_server__smtp_pass
@@ -15390,7 +15390,7 @@ msgstr "Pattern formatting"
 #: model:res.company,pay_now_label:base.demo_company_id
 #: model:res.company,pay_now_label:base.main_company
 msgid "Pay now"
-msgstr ""
+msgstr "Bayar sekarang"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_payment
@@ -15400,7 +15400,7 @@ msgstr "Pembayaran"
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_payment_custom
 msgid "Payment Custom"
-msgstr ""
+msgstr "Pembayaran Kustom"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_payment_providers
@@ -15429,13 +15429,13 @@ msgstr "Penny"
 #: model:ir.model.fields.selection,name:base.selection__ir_access__kind__permission
 #: model_terms:ir.ui.view,arch_db:base.ir_access_form_view
 msgid "Permission"
-msgstr ""
+msgstr "Izin"
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_2
 #: model_terms:res.partner,website_description:base.res_partner_4
 msgid "Personnel Administration"
-msgstr ""
+msgstr "Administrasi Personalia"
 
 #. module: base
 #: model:res.country,name:base.pe
@@ -15446,7 +15446,7 @@ msgstr "Peru"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Peruvian unique taxpayer registry number (RUC)."
-msgstr ""
+msgstr "Nomor pendaftaran wajib pajak unik Peru (RUC)."
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.GHS
@@ -15564,8 +15564,8 @@ msgid ""
 "Please use the change password wizard (in User Preferences or User menu) to "
 "change your own password."
 msgstr ""
-"Harap gunakan wisaya ubah sandi (pada Preferensi Pengguna atau menu "
-"Pengguna) untuk mengubah sandi Anda sendiri."
+"Harap gunakan wisaya ubah sandi (pada Preferensi User atau menu User) untuk "
+"mengubah sandi Anda sendiri."
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_point_of_sale
@@ -15576,7 +15576,7 @@ msgstr "POS"
 #. module: base
 #: model:ir.module.category,name:base.module_category_point_of_sale
 msgid "Point of sale"
-msgstr ""
+msgstr "Point of sale"
 
 #. module: base
 #: model:res.country,name:base.pl
@@ -15761,7 +15761,7 @@ msgstr "Pengelolaan Siklus Produk (PLM)"
 #. module: base
 #: model:ir.module.category,name:base.module_category_productivity
 msgid "Productivity"
-msgstr "Produktifitas"
+msgstr "Produktivitas"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_profile_view_list
@@ -15874,13 +15874,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:base.field_ir_actions_server__property_selection
 #: model:ir.model.fields,field_description:base.field_ir_cron__property_selection
 msgid "Property Selection"
-msgstr ""
+msgstr "Pemilih Properti"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_server__update_property
 #: model:ir.model.fields,field_description:base.field_ir_cron__update_property
 msgid "Property to Update"
-msgstr ""
+msgstr "Properti untuk Diperbarui"
 
 #. module: base
 #: model:res.partner.category,name:base.res_partner_category_2
@@ -15900,7 +15900,7 @@ msgstr "Administrasi Publik"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_website__user_id
 msgid "Public User"
-msgstr ""
+msgstr "User Publik"
 
 #. module: base
 #: model:res.groups,comment:base.group_public
@@ -15938,7 +15938,7 @@ msgstr "Puls"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_website__domain_punycode
 msgid "Punycode Domain"
-msgstr ""
+msgstr "Domain Punycode"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_purchase
@@ -16126,7 +16126,7 @@ msgstr "R - SENI, HIBURAN DAN REKREASI"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "RC123456"
-msgstr ""
+msgstr "RC123456"
 
 #. module: base
 #: model:res.country,vat_label:base.mx
@@ -16142,12 +16142,12 @@ msgstr "RNC"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "RO1234567897 or 8001011234567 or 9000123456789"
-msgstr ""
+msgstr "RO1234567897 atau 8001011234567 atau 9000123456789"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_users_apikeys_description__scope__rpc
 msgid "RPC"
-msgstr ""
+msgstr "RPC"
 
 #. module: base
 #: model:res.country,vat_label:base.hn
@@ -16198,17 +16198,17 @@ msgstr "Baca"
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_access__operation__rd
 msgid "Read, Delete"
-msgstr ""
+msgstr "Baca, Hapus"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_access__operation__ru
 msgid "Read, Update"
-msgstr ""
+msgstr "Baca, Perbarui"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_access__operation__rud
 msgid "Read, Update, Delete"
-msgstr ""
+msgstr "Baca, Perbarui, Hapus"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_fields__readonly
@@ -16287,7 +16287,7 @@ msgstr "Error rekursif di ketergantungan modul!"
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "Recursion found in child server actions"
-msgstr ""
+msgstr "Rekursi ditemukan dalam tindakan server anak"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_data__reference
@@ -16312,7 +16312,7 @@ msgstr "Referral"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Registrikood"
-msgstr ""
+msgstr "Registrikood"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__parent_id
@@ -16324,7 +16324,7 @@ msgstr "Perusahaan Terkait"
 #: model:ir.model.fields,field_description:base.field_res_partner__child_ids
 #: model:ir.model.fields,field_description:base.field_res_users__child_ids
 msgid "Related Contacts"
-msgstr ""
+msgstr "Kontak Terkait"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_fields__related_field_id
@@ -16373,7 +16373,7 @@ msgstr "Model Relasi"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_fields__relation_model_field
 msgid "Relation Model Field"
-msgstr ""
+msgstr "Field Model Hubungan"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_relation__name
@@ -16398,7 +16398,7 @@ msgstr "Sisa"
 #. module: base
 #: model:ir.module.category,name:base.module_category_human_resources_remote_work
 msgid "Remote Work"
-msgstr ""
+msgstr "Kerja Remote"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_asset__directive__remove
@@ -16418,7 +16418,7 @@ msgstr "Hapus Action Kontekstual"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "Remove from the 'Print' menu"
-msgstr ""
+msgstr "Hapus dari menu 'Cetak'"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
@@ -16469,7 +16469,7 @@ msgstr "Report Action"
 #: model:ir.actions.act_window,name:base.ir_action_report
 #: model:ir.ui.menu,name:base.menu_ir_action_report
 msgid "Report Actions"
-msgstr ""
+msgstr "Tindakan Laporan"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__report_footer
@@ -16536,12 +16536,12 @@ msgstr "Wajib"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_attachment__res_access_read
 msgid "Res Access Read"
-msgstr ""
+msgstr "Akses Res Baca"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_attachment__res_access_write
 msgid "Res Access Write"
-msgstr ""
+msgstr "Akses Res Tulis"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_users__res_users_settings_ids
@@ -16582,7 +16582,7 @@ msgstr "Reset ke versi file (hard reset)."
 #. odoo-python
 #: code:addons/models.py:0
 msgid "Resolve other errors first"
-msgstr ""
+msgstr "Selesaikan kesalahan lainnya terlebih dahulu"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_exports__resource
@@ -16612,7 +16612,7 @@ msgstr "Nama Sumber Daya"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.server_action_history_wizard_view
 msgid "Restore Revision"
-msgstr ""
+msgstr "Pulihkan Revisi"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__reset_view_arch_wizard__reset_mode__soft
@@ -16628,12 +16628,12 @@ msgstr "Batasi"
 #: model:ir.model.fields.selection,name:base.selection__ir_access__kind__restriction
 #: model_terms:ir.ui.view,arch_db:base.ir_access_form_view
 msgid "Restriction"
-msgstr ""
+msgstr "Pembatasan"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_access_form_view
 msgid "Restriction globally applied"
-msgstr ""
+msgstr "Pembatasan diterapkan secara global"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_access_form_view
@@ -16723,12 +16723,12 @@ msgstr "Peran / Administrator"
 #. module: base
 #: model:res.groups,name:base.group_everyone
 msgid "Role / Everyone"
-msgstr ""
+msgstr "Peran / Semua Orang"
 
 #. module: base
 #: model:res.groups,name:base.group_user
 msgid "Role / Light User"
-msgstr ""
+msgstr "Peran / Light User"
 
 #. module: base
 #: model:res.groups,name:base.group_portal
@@ -16743,7 +16743,7 @@ msgstr "Peran / Publik"
 #. module: base
 #: model:res.groups,name:base.group_user_regular
 msgid "Role / User"
-msgstr ""
+msgstr "Peran / User"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_users_form
@@ -16877,7 +16877,7 @@ msgstr "S - KEGIATAN LAYANAN LAINNYA"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "SE"
-msgstr ""
+msgstr "SE"
 
 #. module: base
 #: model:res.country.group,name:base.sepa_zone
@@ -16888,13 +16888,13 @@ msgstr "Negara SEPA"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "SIREN"
-msgstr ""
+msgstr "SIREN"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "SIRET"
-msgstr ""
+msgstr "SIRET"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_mail_server__smtp_port
@@ -16967,7 +16967,7 @@ msgstr "SSL/TLS, hanya enkripsi"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "SST"
-msgstr ""
+msgstr "SST"
 
 #. module: base
 #: model_terms:res.company,invoice_terms_html:base.demo_company_id
@@ -17031,7 +17031,7 @@ msgstr "Sales & Purchase"
 #: model_terms:res.partner,website_description:base.res_partner_2
 #: model_terms:res.partner,website_description:base.res_partner_4
 msgid "Sales and Distribution"
-msgstr ""
+msgstr "Penjualan dan Distribusi"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__user_id
@@ -17121,77 +17121,77 @@ msgstr "Saudi Arabia"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia 700 Number"
-msgstr ""
+msgstr "Nomor 700 Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia Commercial Registration Number"
-msgstr ""
+msgstr "Nomor Pendaftaran Perusahaan Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia GCC ID Number"
-msgstr ""
+msgstr "Nomor ID GCC Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia Iqama ID Number"
-msgstr ""
+msgstr "Nomor ID Iqama Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia MHRSD License Number"
-msgstr ""
+msgstr "Nomor Lisensi MHRSD Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia MISA License Number"
-msgstr ""
+msgstr "Nomor Lisensi MISA Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia MOMRAH License Number"
-msgstr ""
+msgstr "Nomor Lisensi MOMRAH Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia National ID Number"
-msgstr ""
+msgstr "Nomor ID Nasional Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia Other ID Number"
-msgstr ""
+msgstr "Nomor ID Arab Saudi Lainnya"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia Passport ID Number"
-msgstr ""
+msgstr "Nomor ID Paspor Arab Saudi"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Saudi Arabia Tax Identification Number"
-msgstr ""
+msgstr "Nomor Identifikasi Pajak Arab Saudi"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_report__save_as_attachment
 msgid "Save As Attachment"
-msgstr ""
+msgstr "Simpan Sebagai Lampiran"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "Save as attachment"
-msgstr ""
+msgstr "Simpan sebagai lampiran"
 
 #. module: base
 #: model:ir.model,name:base.model_ir_cron
@@ -17239,13 +17239,13 @@ msgstr "Lingkup"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_users_apikeys_view_kanban
 msgid "Scope:"
-msgstr ""
+msgstr "Cakupan:"
 
 #. module: base
 #: model:ir.actions.act_window,name:base.action_res_groups_privilege
 #: model:ir.ui.menu,name:base.menu_action_res_groups_privilege
 msgid "Scopes"
-msgstr ""
+msgstr "Cakupan"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_ui_view__type__search
@@ -17321,7 +17321,7 @@ msgstr "Lihat semua kemungkinan value"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
 msgid "Select Field:"
-msgstr ""
+msgstr "Pilih Field:"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_report_paperformat__format
@@ -17336,7 +17336,7 @@ msgstr "Pilih field untuk menghubungkan record ke"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.form_res_users_key_description
 msgid "Select a scope"
-msgstr ""
+msgstr "Pilih cakupan"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -17735,7 +17735,7 @@ msgstr "Share Partner"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_users__share
 msgid "Share User"
-msgstr "Berbagi Pengguna"
+msgstr "Berbagi User"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_filters_view_form
@@ -17778,7 +17778,7 @@ msgstr "Tunjukkan Kunci API"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner_bank__show_clearing_number
 msgid "Show Clearing Number"
-msgstr ""
+msgstr "Tampilkan Nomor Kliring"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_server__show_code_history
@@ -17840,7 +17840,7 @@ msgstr "Singapore"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Singapore Unique Entity Number."
-msgstr ""
+msgstr "Nomor Entitas Unik Singapura."
 
 #. module: base
 #: model:res.country,name:base.sx
@@ -17884,7 +17884,7 @@ msgstr "Gari"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Slovak company identification number (IČO)."
-msgstr ""
+msgstr "Nomor identifikasi perusahaan Slowakia (IČO)."
 
 #. module: base
 #: model:res.country,name:base.sk
@@ -18040,8 +18040,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.res_partner_industry_action
 msgid "Specify industries to classify your contacts and draw up reports."
-msgstr ""
-"Tentukan industri untuk membuat rahasia kontrak Anda dan susun laporan."
+msgstr "Tentukan industri untuk membuat rahasia kontrak Anda dan susun laporan."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_actions_server__crud_model_id
@@ -18230,7 +18229,7 @@ msgstr "Studio"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_partner_filter
 msgid "Subject to VAT"
-msgstr ""
+msgstr "Dikenai PPN"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.edit_menu_access
@@ -18306,13 +18305,13 @@ msgstr "Sweden"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Swedish organization number (Organisationsnummer)."
-msgstr ""
+msgstr "Nomor organisasi Swedia (Organisationsnummer)."
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Swiss company identification number (UIDB)."
-msgstr ""
+msgstr "Nomor identifikasi perusahaan Swiss (UIDB)."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.language_install_view_form_lang_switch
@@ -18407,7 +18406,7 @@ msgstr "TIN"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "TKU"
-msgstr ""
+msgstr "TKU"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_mail_server__smtp_encryption__starttls_strict
@@ -18479,7 +18478,7 @@ msgstr "Tala"
 #: model_terms:res.partner,website_description:base.res_partner_2
 #: model_terms:res.partner,website_description:base.res_partner_4
 msgid "Talent Management"
-msgstr ""
+msgstr "Manajemen Talenta"
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.MWK
@@ -18528,7 +18527,7 @@ msgstr "Label ID Pajak"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Tax Identification Number"
-msgstr ""
+msgstr "Nomor Pokok Wajib Pajak"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_hidden
@@ -18596,7 +18595,7 @@ msgstr "Panduan teknis"
 #. odoo-python
 #: code:addons/base/models/res_partner.py:0
 msgid "Template for Contacts"
-msgstr ""
+msgstr "Template untuk Kontak"
 
 #. module: base
 #. odoo-python
@@ -18817,8 +18816,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,help:base.field_res_partner_category__active
 msgid "The active field allows you to hide the category without removing it."
-msgstr ""
-"Kolom aktif digunakan untuk menyembunyikan kategori tanpa menghapusnya."
+msgstr "Kolom aktif digunakan untuk menyembunyikan kategori tanpa menghapusnya."
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_res_groups_check_api_key_duration
@@ -19019,8 +19017,8 @@ msgstr ""
 "<code>nama, ukuran</code>. Anda juga dapat merujuk pada\n"
 "                                                field yang dapat diakses "
 "melalui field relational lainnya, sebagai contoh\n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -19041,8 +19039,8 @@ msgstr ""
 "<code>nama, ukuran</code>. Anda juga dapat merujuk pada\n"
 "                                                field yang dapat diakses "
 "melalui field relational lainnya, sebagai contoh\n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #. odoo-python
@@ -19295,8 +19293,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_model.py:0
 msgid "The ondelete policy \"%(policy)s\" is not valid for field \"%(field)s\""
-msgstr ""
-"Kebijakan ondelete \"%(policy)s\" tidak valid untuk field \"%(field)s\""
+msgstr "Kebijakan ondelete \"%(policy)s\" tidak valid untuk field \"%(field)s\""
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -19597,7 +19594,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/bank_account_number.py:0
 msgid "There is no IBAN code."
-msgstr ""
+msgstr "Tidak ada kode IBAN."
 
 #. module: base
 #: model:ir.actions.act_url,name:base.action_third_party
@@ -19816,7 +19813,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_uninstall
 msgid "This will remove:"
-msgstr ""
+msgstr "Ini akan menghapus:"
 
 #. module: base
 #. odoo-python
@@ -19857,7 +19854,7 @@ msgstr "Timed Out Counter"
 #. module: base
 #: model:ir.module.category,name:base.module_category_services_timesheets
 msgid "Timesheets"
-msgstr "Tabel Waktu"
+msgstr "Timesheet"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__tz
@@ -19936,9 +19933,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "Untuk menotifikasi progress CRON call dan memicu ulang call bila ada task "
-"yang tersisa, gunakan "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
-"remaining=task_remaining_count)</code>"
+"yang tersisa, gunakan <code>env['ir.cron']._notify_progress"
+"(done=task_done_count, remaining=task_remaining_count)</code>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -19997,8 +19993,7 @@ msgstr "Gambar terlalu besar (diatas %sMpx), kurangi ukuran gambar."
 #. odoo-python
 #: code:addons/base/models/res_users.py:0
 msgid "Too many login failures, please wait a bit before trying again."
-msgstr ""
-"Terlalu banyak login gagal, mohon tunggu sebentar sebelum mencoba lagi."
+msgstr "Terlalu banyak login gagal, mohon tunggu sebentar sebelum mencoba lagi."
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_hidden_tools
@@ -20030,7 +20025,7 @@ msgstr "Traces Async"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "Trade Registry Number"
-msgstr ""
+msgstr "Nomor Registrasi Perdagangan"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_search
@@ -20091,7 +20086,7 @@ msgstr "Terjemahkan secara menyeluruh"
 #. odoo-python
 #: code:addons/base/models/ir_model.py:0
 msgid "Translated fields only support trigram indexes."
-msgstr ""
+msgstr "Field terjemahan hanya mendukung indeks trigram."
 
 #. module: base
 #: model:ir.ui.menu,name:base.menu_translation
@@ -20166,7 +20161,7 @@ msgstr "Action Terpicu"
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_model_fields__index__trigram
 msgid "Trigram"
-msgstr ""
+msgstr "Trigram"
 
 #. module: base
 #. odoo-python
@@ -20190,7 +20185,7 @@ msgstr "Trinidad and Tobago"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_bank_form
 msgid "Trust bank account"
-msgstr ""
+msgstr "Percayai akun bank"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_lang__week_start__2
@@ -20281,8 +20276,7 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_model_constraint__type
 msgid ""
 "Type of the constraint: `f` for a foreign key, `u` for other constraints."
-msgstr ""
-"Tipe constraint: : `f` untuk kunci asing, `u` untuk constraint lainnya."
+msgstr "Tipe constraint: : `f` untuk kunci asing, `u` untuk constraint lainnya."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -20303,13 +20297,13 @@ msgstr "U - KEGIATAN ORGANISASI DAN BADAN EKSTRATERRITORIAL"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "UEN"
-msgstr ""
+msgstr "UEN"
 
 #. module: base
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "UIDB"
-msgstr ""
+msgstr "UIDB"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_uk
@@ -20497,7 +20491,7 @@ msgstr "Tidak Dapat Dipasang"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_uninstall
 msgid "Uninstallation"
-msgstr ""
+msgstr "Pelepasan instalasi"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__uninstalled_l10n_module_ids
@@ -20557,7 +20551,7 @@ msgstr "Kesalahan database tidak diketahui: '%s'"
 #. odoo-python
 #: code:addons/models.py:0
 msgid "Unknown database identifier '%s'"
-msgstr ""
+msgstr "Pengidentifikasi database tidak diketahui '%s'"
 
 #. module: base
 #. odoo-python
@@ -20676,7 +20670,7 @@ msgstr "Perbarui"
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "Update %(model_name)s"
-msgstr ""
+msgstr "Perbarui %(model_name)s"
 
 #. module: base
 #: model:ir.ui.menu,name:base.menu_view_base_module_update
@@ -20712,7 +20706,7 @@ msgstr "Update Model Terkait"
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_access__operation__ud
 msgid "Update, Delete"
-msgstr ""
+msgstr "Perbarui, Hapus"
 
 #. module: base
 #. odoo-python
@@ -20740,7 +20734,7 @@ msgstr "Upgrade Modul"
 #: model_terms:ir.ui.view,arch_db:base.module_form
 #: model_terms:ir.ui.view,arch_db:base.module_view_kanban
 msgid "Upgrading"
-msgstr ""
+msgstr "Peningkatan"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_attachment__url
@@ -20891,7 +20885,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base.ir_filters_view_search
 #: model_terms:ir.ui.view,arch_db:base.view_users_search
 msgid "User"
-msgstr "Pengguna"
+msgstr "User"
 
 #. module: base
 #. odoo-python
@@ -20929,18 +20923,18 @@ msgstr "Id User"
 #. module: base
 #: model:ir.ui.menu,name:base.next_id_2
 msgid "User Interface"
-msgstr "Antamuka Pengguna"
+msgstr "Antamuka User"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_change_password_user__user_login
 msgid "User Login"
-msgstr "Log Masuk Pengguna"
+msgstr "Log Masuk User"
 
 #. module: base
 #: model:ir.actions.act_window,name:base.action_user_session
 #: model:ir.ui.menu,name:base.menu_action_user_session
 msgid "User Sessions"
-msgstr ""
+msgstr "Sesi User"
 
 #. module: base
 #: model:ir.model,name:base.model_res_users_settings
@@ -20999,7 +20993,7 @@ msgstr "Filter yang ditentukan pengguna"
 #: model:ir.model.fields.selection,name:base.selection__ir_mail_server__smtp_authentication__login
 #: model_terms:ir.ui.view,arch_db:base.ir_mail_server_form
 msgid "Username"
-msgstr "Nama Pengguna"
+msgstr "Nama User"
 
 #. module: base
 #. odoo-python
@@ -21018,7 +21012,7 @@ msgstr "Nama Pengguna"
 #: model_terms:ir.ui.view,arch_db:base.view_users_simple_form
 #: model_terms:ir.ui.view,arch_db:base.view_users_tree
 msgid "Users"
-msgstr "Pengguna"
+msgstr "User"
 
 #. module: base
 #: model:ir.ui.menu,name:base.menu_users
@@ -21116,7 +21110,7 @@ msgstr "PPN"
 #. odoo-python
 #: code:addons/partner_identifiers.py:0
 msgid "VAT Registry (VAT ID)"
-msgstr ""
+msgstr "Registrasi PPN (ID PPN)"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_server__value
@@ -21167,7 +21161,7 @@ msgstr "Vatu"
 #. module: base
 #: model:res.partner.category,name:base.res_partner_category_0
 msgid "Vendor"
-msgstr ""
+msgstr "Vendor"
 
 #. module: base
 #: model:ir.actions.act_window,name:base.action_partner_supplier_form
@@ -21349,12 +21343,12 @@ msgstr "Terlihat untuk semua"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "Visible to all groups"
-msgstr ""
+msgstr "Terlihat oleh semua grup"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "Visible to all records"
-msgstr ""
+msgstr "Terlihat oleh semua record"
 
 #. module: base
 #: model:res.country,name:base.wf
@@ -21466,12 +21460,12 @@ msgstr "Website"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_website__domain
 msgid "Website Domain"
-msgstr ""
+msgstr "Domain Website"
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_website_domain_unique
 msgid "Website Domain should be unique."
-msgstr ""
+msgstr "Domain website harus unik."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__website
@@ -21483,7 +21477,7 @@ msgstr "Link Website"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_website__name
 msgid "Website Name"
-msgstr ""
+msgstr "Nama Website"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_website_sale
@@ -21731,7 +21725,7 @@ msgstr "Tulis kunci Anda"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
 msgid "X"
-msgstr ""
+msgstr "X"
 
 #. module: base
 #. odoo-python
@@ -22220,7 +22214,7 @@ msgid ""
 "created user under the Settings / Users menu."
 msgstr ""
 "Anda akan dapat memberikan akses tambahan dengan mengubah akun pengguna baru "
-"tersebut di menu Pengaturan / Pengguna."
+"tersebut di menu Pengaturan / User."
 
 #. module: base
 #: model_terms:res.company,sign_terms:base.demo_company_id
@@ -22315,19 +22309,19 @@ msgstr "aktif"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
 msgid "address"
-msgstr ""
+msgstr "alamat"
 
 #. module: base
 #. odoo-python
 #: code:addons/models.py:0
 msgid "allowed for groups %s"
-msgstr ""
+msgstr "diizinkan untuk grup %s"
 
 #. module: base
 #. odoo-python
 #: code:addons/models.py:0
 msgid "always forbidden"
-msgstr ""
+msgstr "selalu dilarang"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_services_assets
@@ -22375,7 +22369,7 @@ msgstr "buat"
 #. odoo-python
 #: code:addons/models.py:0
 msgid "custom field access rules"
-msgstr ""
+msgstr "peraturan akses field kustom"
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.STN
@@ -22408,7 +22402,7 @@ msgstr "hari"
 #. odoo-python
 #: code:addons/base/models/ir_access.py:0
 msgid "delete"
-msgstr ""
+msgstr "hapus"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
@@ -22465,7 +22459,7 @@ msgstr "mis. BE0477472701"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_bank_form
 msgid "e.g. Bank of America"
-msgstr ""
+msgstr "cth: Bank of America"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -22522,7 +22516,7 @@ msgstr "misalnya: Direktur Penjualan"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_form
 msgid "e.g. Sales Order"
-msgstr ""
+msgstr "cth: Order Penjualan"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_mail_server_form
@@ -22549,7 +22543,7 @@ msgstr "contoh https://www.odoo.com"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "e.g. module_name.report_name"
-msgstr ""
+msgstr "cth: module_name.report_name"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_website_elearning
@@ -22761,7 +22755,7 @@ msgstr "parent_id"
 #. odoo-python
 #: code:addons/base/models/res_partner.py:0
 msgid "partner%s"
-msgstr ""
+msgstr "partner%s"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -22795,7 +22789,7 @@ msgstr "properties_definition"
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_server__value_field_to_show__property_selection
 msgid "property_selection"
-msgstr ""
+msgstr "property_selection"
 
 #. module: base
 #. odoo-python
@@ -22887,7 +22881,7 @@ msgstr "x"
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_server__value_field_to_show__x2many
 msgid "x2many"
-msgstr ""
+msgstr "x2many"
 
 #. module: base
 #. odoo-python

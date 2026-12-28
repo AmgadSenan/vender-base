@@ -36,17 +36,17 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-06 17:49+0000\n"
-"PO-Revision-Date: 2026-06-20 05:10+0000\n"
+"PO-Revision-Date: 2026-12-07 04:44+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Portuguese <https://translate.odoo.com/projects/odoo-master/"
-"base/pt/>\n"
+"Language-Team: Portuguese <https://translate.odoo.com/projects/odoo-20/base/"
+"pt/>\n"
 "Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_users_apikeys_description__scope
@@ -642,8 +642,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: bibliotecas Python úteis"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: bibliotecas Python úteis"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -929,8 +929,8 @@ msgid ""
 "                                <span colspan=\"2\">Second: %(sec)s</span>"
 msgstr ""
 "<span colspan=\"2\">Horas 00-&gt;24: %(h24)s</span>\n"
-"                                <span colspan=\"2\">Horas 00-&gt;12: %"
-"(h12)s</span>\n"
+"                                <span colspan=\"2\">Horas 00-&gt;12: %(h12)"
+"s</span>\n"
 "                                <span colspan=\"2\">Minuto: %(min)s</span>\n"
 "                                <span colspan=\"2\">Segundo: %(sec)s</span>"
 
@@ -4473,7 +4473,7 @@ msgstr "Barbados"
 #: model:ir.model.fields,field_description:base.field_res_partner__barcode
 #: model:ir.module.category,name:base.module_category_human_resources_barcode
 msgid "Barcode"
-msgstr "Código de Barras"
+msgstr "Código de barras"
 
 #. module: base
 #. odoo-python
@@ -5747,7 +5747,7 @@ msgstr "Logo da Empresa"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__name
 msgid "Company Name"
-msgstr "Nome da Empresa"
+msgstr "Nome da empresa"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__commercial_company_name
@@ -5887,7 +5887,7 @@ msgstr "Configurações"
 #. module: base
 #: model:ir.model,name:base.model_res_config_settings
 msgid "Config Settings"
-msgstr "Configurações"
+msgstr "Definições"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.config_wizard_step_view_form
@@ -6220,7 +6220,7 @@ msgstr "Código do País"
 #: model_terms:ir.ui.view,arch_db:base.view_country_group_form
 #: model_terms:ir.ui.view,arch_db:base.view_country_group_tree
 msgid "Country Group"
-msgstr "Grupo de Países"
+msgstr "Grupo de países"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_country__country_group_codes
@@ -7374,7 +7374,7 @@ msgstr ""
 #: model:ir.model,name:base.model_res_device
 #: model:ir.model.fields,field_description:base.field_res_session__device_ids
 msgid "Device"
-msgstr ""
+msgstr "Dispositivo"
 
 #. module: base
 #: model:ir.model,name:base.model_res_device_log
@@ -7581,7 +7581,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:base.field_website__display_name
 #: model:ir.model.fields,field_description:base.field_wizard_ir_model_menu_create__display_name
 msgid "Display Name"
-msgstr "Nome"
+msgstr "Nome a apresentar"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_report_paperformat__header_line
@@ -7968,7 +7968,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base.view_users_form
 #: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
 msgid "Email"
-msgstr "Email"
+msgstr "E-mail"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_users__email_domain_placeholder
@@ -8012,13 +8012,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:base.field_res_partner__employee
 #: model:ir.model.fields,field_description:base.field_res_users__employee
 msgid "Employee"
-msgstr "Funcionário"
+msgstr "Colaborador"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_human_resources_employees
 #: model:res.partner.category,name:base.res_partner_category_3
 msgid "Employees"
-msgstr "Funcionários"
+msgstr "Colaboradores"
 
 #. module: base
 #. odoo-python
@@ -9110,8 +9110,8 @@ msgstr "O campo '%(name)s' não existe"
 msgid ""
 "Field names can only contain characters, digits and underscores (up to 63)."
 msgstr ""
-"Nomes de campos só podem conter caracteres, algarismos e underscores (até "
-"63)."
+"Nomes de campos só podem conter caracteres, algarismos e underscores (até 63)"
+"."
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_ir_model_fields_name_unique
@@ -9672,7 +9672,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner_industry__full_name
 msgid "Full Name"
-msgstr "Nome Completo"
+msgstr "Nome completo"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_ui_menu__complete_name
@@ -10080,7 +10080,7 @@ msgstr ""
 #. module: base
 #: model:ir.model,name:base.model_ir_http
 msgid "HTTP Routing"
-msgstr "Rotas HTTP"
+msgstr "Encaminhamento HTTP"
 
 #. module: base
 #. odoo-python
@@ -10586,8 +10586,8 @@ msgid ""
 "few records (e.g. Stages, Job Positions, Event Types, etc.)."
 msgstr ""
 "Se marcado, todos os registros do modelo de destino serão incluídos em um "
-"resultado agrupado (por exemplo, filtros 'Agrupar por', colunas Kanban "
-"etc.).\n"
+"resultado agrupado (por exemplo, filtros 'Agrupar por', colunas Kanban etc.)"
+".\n"
 "Observe que isso pode reduzir significativamente o desempenho se o modelo de "
 "destino do campo contém muitos registros; geralmente usado em modelos com "
 "poucos registros (por exemplo, estágios, cargos, tipos de eventos etc.)."
@@ -11622,7 +11622,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:base.field_res_partner__function
 #: model:ir.model.fields,field_description:base.field_res_users__function
 msgid "Job Position"
-msgstr "Posição do Cargo"
+msgstr "Cargo"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -12023,7 +12023,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:base.field_website__write_uid
 #: model:ir.model.fields,field_description:base.field_wizard_ir_model_menu_create__write_uid
 msgid "Last Updated by"
-msgstr "Última Atualização por"
+msgstr "Última atualização por"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_enable_profiling_wizard__write_date
@@ -12110,7 +12110,7 @@ msgstr "Última Atualização por"
 #: model:ir.model.fields,field_description:base.field_website__write_date
 #: model:ir.model.fields,field_description:base.field_wizard_ir_model_menu_create__write_date
 msgid "Last Updated on"
-msgstr "Última Atualização em"
+msgstr "Última atualização em"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_currency_kanban
@@ -14035,7 +14035,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.category,name:base.module_category_marketing_online_appointment
 msgid "Online Appointment"
-msgstr "Marcação On-line"
+msgstr "Marcação online"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_access__active
@@ -14875,7 +14875,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:base.field_res_users_identitycheck__password
 #: model:ir.model.fields.selection,name:base.selection__res_users_identitycheck__auth_method__password
 msgid "Password"
-msgstr "Senha"
+msgstr "Palavra-passe"
 
 #. module: base
 #: model:ir.model,name:base.model_res_users_identitycheck
@@ -16837,8 +16837,7 @@ msgstr "O marcador de busca pode conter apenas um painel de busca"
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "Searchpanel item with select multi cannot have a domain."
-msgstr ""
-"O item do painel de busca com seleção múltipla não pode ter um domínio."
+msgstr "O item do painel de busca com seleção múltipla não pode ter um domínio."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__secondary_color
@@ -19072,8 +19071,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,help:base.field_res_lang__iso_code
 msgid "This ISO code is the name of po files to use for translations"
-msgstr ""
-"Este código ISO é o nome do ficheiros po a usar para todas as traduções"
+msgstr "Este código ISO é o nome do ficheiros po a usar para todas as traduções"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_act_url__target__self
@@ -19129,8 +19127,8 @@ msgid ""
 "to (soft) reset a broken view."
 msgstr ""
 "Este campo vai guardar o  `arch_db` atual antes de escrever nele.\n"
-"                                                                         Útil "
-"para fazer um (soft) reset de uma vista estragada."
+"                                                                         "
+"Útil para fazer um (soft) reset de uma vista estragada."
 
 #. module: base
 #. odoo-python
@@ -20034,8 +20032,8 @@ msgstr "Valor desconhecido '%s' para o campo booleano '%%(field)s'"
 msgid ""
 "Unrecognized extension: must be one of .csv, .po, or .tgz (received .%s)."
 msgstr ""
-"Extensão não reconhecida. Deve ser uma destas: .csv, .po, ou .tgz (recebeu ."
-"%s)."
+"Extensão não reconhecida. Deve ser uma destas: .csv, .po, ou .tgz (recebeu "
+".%s)."
 
 #. module: base
 #. odoo-python
@@ -20235,8 +20233,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_fields__relation_table
 msgid "Used for custom many2many fields to define a custom relation table name"
-msgstr ""
-"Used for custom many2many fields to define a custom relation table name"
+msgstr "Used for custom many2many fields to define a custom relation table name"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_actions_act_window__usage
@@ -21530,8 +21527,8 @@ msgid ""
 "(dependency)s.\n"
 "But this module is not available in your system."
 msgstr ""
-"Tentou atualizar um módulo %(module)s que depende do módulo: %"
-"(dependency)s.\n"
+"Tentou atualizar um módulo %(module)s que depende do módulo: %(dependency)"
+"s.\n"
 "Mas este módulo não está disponível no seu sistema."
 
 #. module: base

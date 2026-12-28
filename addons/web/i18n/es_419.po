@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 17:42+0000\n"
-"PO-Revision-Date: 2026-10-21 22:09+0000\n"
+"POT-Creation-Date: 2026-12-25 17:38+0000\n"
+"PO-Revision-Date: 2026-12-24 16:33+0000\n"
 "Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
 "odoo-20/web/es_419/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web
 #: model:ir.module.module,description:base.module_web
@@ -1496,6 +1496,12 @@ msgstr "¿De verdad quieres eliminar este campo de propiedad?"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.js:0
 msgid "Are you sure you want to update %(count)s records?"
 msgstr "¿De verdad quieres actualizar estos %(count)s registros?"
@@ -1716,6 +1722,12 @@ msgstr ""
 #: code:addons/web/static/src/views/fields/image/image_field.js:0
 msgid "Binary file"
 msgstr "Archivo binario"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/selection/filterable_selection_field.js:0
+msgid "Blacklisted Values"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -2284,6 +2296,7 @@ msgstr "Configura el diseño de tu documento"
 #: code:addons/web/static/src/core/domain_selector_dialog/domain_selector_dialog.js:0
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 #: code:addons/web/static/src/core/session/check_identity.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.xml:0
 msgid "Confirm"
 msgstr "Confirmar"
@@ -3020,6 +3033,7 @@ msgstr "Desactivado debido a una configuración que no es válida"
 #: code:addons/web/static/src/views/view_button/view_button.js:0
 #: code:addons/web/static/src/views/view_components/multi_create_popover.xml:0
 #: code:addons/web/static/src/views/view_dialogs/export_data_dialog.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/offline_systray/offline_systray.js:0
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
@@ -3202,6 +3216,12 @@ msgstr "Nodo del dominio"
 #: code:addons/web/static/src/views/fields/field_tooltip.xml:0
 msgid "Domain:"
 msgstr "Dominio:"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -4398,6 +4418,12 @@ msgid "Invalid Operation"
 msgstr "Operación no válida"
 
 #. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/graph/graph_controller.xml:0
+msgid "Invalid data"
+msgstr ""
+
+#. module: web
 #. odoo-python
 #: code:addons/web/controllers/json.py:0
 msgid "Invalid default search filter name for %s"
@@ -4792,7 +4818,7 @@ msgstr "¿No tienes mucha inspiración en este momento?"
 #. odoo-javascript
 #: code:addons/web/static/src/views/view_dialogs/export_data_dialog.xml:0
 msgid "Languages"
-msgstr ""
+msgstr "Idiomas"
 
 #. module: web
 #. odoo-javascript
@@ -5643,6 +5669,7 @@ msgstr "No"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/model/relational_model/record.js:0
+#: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 #: code:addons/web/static/src/views/fields/properties/property_value.js:0
 #: code:addons/web/static/src/views/fields/properties/property_value.xml:0
 msgid "No Access"
@@ -5683,6 +5710,12 @@ msgstr "No se encontraron comandos"
 #: code:addons/web/static/src/views/graph/graph_renderer.js:0
 msgid "No data"
 msgstr "Sin datos"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/debug_items.js:0
+msgid "No data found for this record."
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -5765,6 +5798,12 @@ msgstr "No se encontraron resultados"
 #: code:addons/web/static/src/core/select_menu/select_menu.xml:0
 msgid "No results"
 msgstr "Sin resultados"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/settings_form_view/settings_form_view.xml:0
+msgid "No settings found"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -6342,6 +6381,14 @@ msgstr "Teléfono"
 #: code:addons/web/static/src/views/graph/graph_controller.xml:0
 msgid "Pie Chart"
 msgstr "Gráfico circular"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/graph/graph_controller.xml:0
+msgid ""
+"Pie chart cannot mix positive and negative numbers. Try to change your "
+"domain to only display positive results"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -7424,6 +7471,12 @@ msgstr "Separador"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/priority/priority_field.js:0
 msgid "Set %(tooltipLabel)s: %(label)s"
 msgstr ""
@@ -7508,6 +7561,7 @@ msgstr "Gesto de pulgar y meñique levantados"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/search/search_bar_menu/search_bar_menu.js:0
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
 msgid "Share"
 msgstr "Compartir"
 
@@ -7546,6 +7600,12 @@ msgstr "Shinkansen"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Shinto"
 msgstr "Sintoísmo"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -7951,7 +8011,7 @@ msgstr "Temporal (experimental)"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/clickbot/clickbot_overlay.xml:0
 msgid "Testing:"
-msgstr ""
+msgstr "Pruebas:"
 
 #. module: web
 #. odoo-javascript
@@ -8274,7 +8334,7 @@ msgstr "Intervalo de tiempo"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/clickbot/clickbot_overlay.xml:0
 msgid "Time:"
-msgstr ""
+msgstr "Hora:"
 
 #. module: web
 #. odoo-javascript
@@ -8437,6 +8497,12 @@ msgstr "Tritón"
 #: code:addons/web/static/src/core/session/check_identity.xml:0
 msgid "Trouble signing in?"
 msgstr "¿Tienes problemas para iniciar sesión?"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/settings_form_view/settings_form_view.xml:0
+msgid "Try searching for another keyword"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -8990,7 +9056,7 @@ msgstr "Visor"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/clickbot/clickbot_overlay.xml:0
 msgid "Views:"
-msgstr ""
+msgstr "Vistas:"
 
 #. module: web
 #. odoo-javascript
@@ -9125,6 +9191,18 @@ msgid ""
 msgstr ""
 "Si este campo de propiedad aparece o no en las vistas de calendario, "
 "tarjetas y kanban"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/selection/filterable_selection_field.js:0
+msgid "Whitelisted Values"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/selection/filterable_selection_field.js:0
+msgid "Whitelisted field name"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -9604,6 +9682,16 @@ msgid ""
 "confirmation|confirmed|credentials|done|green checkmark|identity|legitimacy|"
 "mark|official|ok|registered|select|stamp of approval|star|success|tick|"
 "trusted|valid|validate|verified|verified account|verified user|yes"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
+"accepted|accurate|approved|archive|check|complete|confirm|confirmation|"
+"confirmed|correct|data|directory|doc|document|done|drive|enter|file|finished|"
+"folder|folders|mark|marked|ok|okay|processed|saved|select|sheet|slide|status|"
+"storage|stored|success|tick|validated|verified|verify|yes"
 msgstr ""
 
 #. module: web
@@ -10478,6 +10566,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"action|arrange|arrow|button|cloud|copy|data|deliver|direction|doc|document|"
+"drive|drive storage|file|file management|folder|forward|graphic|icon|manage|"
+"move|navigation|organization|relocate|right|send|sheet|slide|storage|symbol|"
+"transfer|transport|ui element"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "action|arrow|arrows|arrows inward|box|button|close|collapse|contract|control|"
 "corners|diagonal arrows|direction|display|exit fullscreen|full|fullscreen|"
 "interaction|interface|media|minimize|mode|presentation|rectangle|reduce|"
@@ -10879,16 +10977,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"add|anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
-"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
-"happy birthday|holiday|new|occasion|party|pastries|pastry|patisserie|plus|"
-"slice|snack|social|special occasion|sugar|sweet|symbol|treat"
-msgstr ""
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "add|append|attach|attachment|binding|chain|choose|clip|communication|connect|"
 "correspondence|data|document|email|fastener|file|input|insert|link|mail|"
 "media|message|office|paper|paperclip|record|report|secure|select|send|share|"
@@ -11019,17 +11107,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"adjust|adjustments|area|aspect ratio|border|crop|crop landscape|dimensions|"
-"edit|edit tool|editing|frame|framing|horizontal|image|image editing|images|"
-"landscape|landscape mode|media|media editing|modify|orientation|outline|"
-"photo|photo editing|photos|picture|picture editing|rectangle|rectangular|"
-"reframe|resize|settings|shape|size|tool|visual|wide ratio|wide screen"
-msgstr ""
-
-#. module: web
-#. odoo-python
-#: code:addons/web/icons.py:0
-msgid ""
 "adjust|adjustments|area|boundary|clip|corners|crop|cropping|cut|edit|editing|"
 "editor|format|frame|graphic|image|images|media|modify|outline|photo|photos|"
 "picture|proportion|rectangle|reframe|resize|selection|settings|shape|size|"
@@ -11040,10 +11117,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"adjust|adjustments|area|crop|edit|editing|frame|image|images|landscape|photo|"
+"photos|settings|size"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "adjust|adjustments|audio|balance|bars|bass|configure|control|controls|custom|"
-"customize|edit|editing|equalizer|filter|filters|instant|levels|lines|mix|"
-"modify|music|options|preferences|setting|settings|setup|slider|sliders|sound|"
-"switches|three lines|tone|treble|tune|volume"
+"customize|edit|editing|equalizer|fader|faders|filter|filters|instant|level|"
+"levels|lever|levers|lines|mix|modify|music|options|preferences|setting|"
+"settings|setup|slider|sliders|sound|switches|three lines|tone|treble|tune|"
+"volume"
 msgstr ""
 
 #. module: web
@@ -11651,6 +11737,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
+"air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|departure|"
+"direction|flight|flight mode|flights|fly|flying|flying mode|forward|icon|jet|"
+"mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|sky|"
+"speed|symbol|transport|transportation|travel|trip|vehicle"
+msgstr ""
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
 "air|atmosphere|climate|cloud|cloudy|connection|environment|filled|forecast|"
 "graphic|icon|internet|meteorology|minimal|nature|network|outline|overcast|"
 "queue|rain|round|rounded|shape|simple|sky|snow|solid|symbol|temperature|ui|"
@@ -11661,12 +11757,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid ""
-"ai|air|air travel|aircraft|airplane|airplanes|airport|arrival|arrow|"
-"artificial intelligence|automation|clover|departure|direction|flight|flight "
-"mode|flights|fly|flying|flying mode|forward|genai|icon|intelligence|jet|"
-"magic|mode|move|navigation|on|plane|planes|point|settings|signal|silhouette|"
-"sky|spark|sparkle|speed|star|symbol|transport|transportation|travel|trip|"
-"vehicle"
+"ai|android|artificial intelligence|assistant|automation|bot|character|"
+"chatbot|companion|computing|digital|droid|future|futuristic|games|head|icon|"
+"innovation|intelligence|interaction|interface|machine learning|mechanical|"
+"playful|robot|round eyes|smart|smart toy|square|symbol|technology|toy|virtual"
 msgstr ""
 
 #. module: web
@@ -12563,6 +12657,16 @@ msgstr "angustiado"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "anguished face"
 msgstr "cara angustiada"
+
+#. module: web
+#. odoo-python
+#: code:addons/web/icons.py:0
+msgid ""
+"anniversary|baked|baked goods|bakery|birthday|cake|candle|candles|"
+"celebration|confection|delicious|dessert|edible|event|festive|food|frosting|"
+"happy birthday|holiday|occasion|party|pastries|pastry|patisserie|slice|snack|"
+"social|special occasion|sugar|sweet|treat"
+msgstr ""
 
 #. module: web
 #. odoo-python
@@ -13687,6 +13791,15 @@ msgid ""
 "analysis|sound customization|sound effect|sound icon|sound levels|sound "
 "mixer|sound tuning|sound waves|vertical bars|voice|volume control"
 msgstr ""
+"audio|análisis de audio|control de audio|personalización de audio|efecto de "
+"audio|icono de audio|mezclador de audio|ajustes de audio|espectro de audio|"
+"sintonización de audio|visualización de audio|gráfico de barras|detectar|"
+"detección|ecualización|ecualizador|barras del ecualizador|bandas de "
+"frecuencia|gráfico|ecualizador gráfico|reproductor multimedia|música|icono "
+"de música|reproductor de música|ajustes de música|ruido|grabación|sonido|"
+"ajuste de sonido|análisis de sonido|personalización de sonido|efecto de "
+"sonido|icono de sonido|niveles de sonido|mezclador de sonido|sintonización "
+"de sonido|ondas sonoras|barras verticales|voz|control de volumen"
 
 #. module: web
 #. odoo-python
@@ -15299,7 +15412,7 @@ msgstr "cerebro"
 #. odoo-python
 #: code:addons/web/icons.py:0
 msgid "brand"
-msgstr ""
+msgstr "marca"
 
 #. module: web
 #. odoo-python
@@ -26046,19 +26159,6 @@ msgstr "disco óptico"
 
 #. module: web
 #. odoo-javascript
-#: code:addons/web/static/src/core/autocomplete/autocomplete.xml:0
-msgid "option.label"
-msgstr "option.label"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/record_selectors/record_autocomplete.xml:0
-#: code:addons/web/static/src/views/fields/relational_utils.xml:0
-msgid "optionScope.label"
-msgstr "optionScope.label"
-
-#. module: web
-#. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_processor.js:0
 #: code:addons/web/static/src/search/search_model.js:0
 #: code:addons/web/static/src/views/fields/dynamic_placeholder_popover.xml:0
@@ -28638,7 +28738,7 @@ msgstr "con prisa"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/clickbot/clickbot_overlay.xml:0
 msgid "s"
-msgstr ""
+msgstr "s"
 
 #. module: web
 #. odoo-javascript
@@ -33868,6 +33968,12 @@ msgstr "秘"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "空"
 msgstr "空"
+
+#~ msgid "option.label"
+#~ msgstr "option.label"
+
+#~ msgid "optionScope.label"
+#~ msgstr "optionScope.label"
 
 #~ msgid "Save current search"
 #~ msgstr "Guardar búsqueda actual"
