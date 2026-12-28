@@ -564,6 +564,12 @@
                 "language_regex": "^(ar)$"
             },
             {
+                "name": "l10n_ae_ubl_pint",
+                "filemask": "addons/l10n_ae_ubl_pint/i18n/*.po",
+                "new_base": "addons/l10n_ae_ubl_pint/i18n/l10n_ae_ubl_pint.pot",
+                "language_regex": "^(ar)$"
+            },
+            {
                 "name": "l10n_ae_pos",
                 "filemask": "addons/l10n_ae_pos/i18n/*.po",
                 "new_base": "addons/l10n_ae_pos/i18n/l10n_ae_pos.pot",
@@ -1002,6 +1008,12 @@
                 "language_regex": "^(fr)$"
             },
             {
+                "name": "l10n_fr_pdp_penalty_rate",
+                "filemask": "addons/l10n_fr_pdp_penalty_rate/i18n/*.po",
+                "new_base": "addons/l10n_fr_pdp_penalty_rate/i18n/l10n_fr_pdp_penalty_rate.pot",
+                "language_regex": "^(fr)$"
+            },
+            {
                 "name": "l10n_fr_pdp_pos",
                 "filemask": "addons/l10n_fr_pdp_pos/i18n/*.po",
                 "new_base": "addons/l10n_fr_pdp_pos/i18n/l10n_fr_pdp_pos.pot",
@@ -1149,6 +1161,12 @@
                 "name": "l10n_id_efaktur_coretax",
                 "filemask": "addons/l10n_id_efaktur_coretax/i18n/*.po",
                 "new_base": "addons/l10n_id_efaktur_coretax/i18n/l10n_id_efaktur_coretax.pot",
+                "language_regex": "^(id)$"
+            },
+            {
+                "name": "l10n_id_pajakio",
+                "filemask": "addons/l10n_id_pajakio/i18n/*.po",
+                "new_base": "addons/l10n_id_pajakio/i18n/l10n_id_pajakio.pot",
                 "language_regex": "^(id)$"
             },
             {
@@ -1338,6 +1356,12 @@
                 "language_regex": "^(ko)$"
             },
             {
+                "name": "l10n_kr_edi_barobill",
+                "filemask": "addons/l10n_kr_edi_barobill/i18n/*.po",
+                "new_base": "addons/l10n_kr_edi_barobill/i18n/l10n_kr_edi_barobill.pot",
+                "language_regex": "^(ko)$"
+            },
+            {
                 "name": "l10n_kr_sale",
                 "filemask": "addons/l10n_kr_sale/i18n/*.po",
                 "new_base": "addons/l10n_kr_sale/i18n/l10n_kr_sale.pot",
@@ -1354,6 +1378,12 @@
                 "filemask": "addons/l10n_kz/i18n/*.po",
                 "new_base": "addons/l10n_kz/i18n/l10n_kz.pot",
                 "language_regex": "^(ru)$"
+            },
+            {
+                "name": "l10n_la",
+                "filemask": "addons/l10n_la/i18n/*.po",
+                "new_base": "addons/l10n_la/i18n/l10n_la.pot",
+                "language_regex": "^(lo)$"
             },
             {
                 "name": "l10n_latam_check",
@@ -1408,6 +1438,12 @@
                 "filemask": "addons/l10n_mc/i18n/*.po",
                 "new_base": "addons/l10n_mc/i18n/l10n_mc.pot",
                 "language_regex": "^(fr)$"
+            },
+            {
+                "name": "l10n_me",
+                "filemask": "addons/l10n_me/i18n/*.po",
+                "new_base": "addons/l10n_me/i18n/l10n_me.pot",
+                "language_regex": "^(sr@latin)$"
             },
             {
                 "name": "l10n_mk",
@@ -1557,6 +1593,12 @@
                 "name": "l10n_pl_edi",
                 "filemask": "addons/l10n_pl_edi/i18n/*.po",
                 "new_base": "addons/l10n_pl_edi/i18n/l10n_pl_edi.pot",
+                "language_regex": "^(pl)$"
+            },
+            {
+                "name": "l10n_pl_edi_batch",
+                "filemask": "addons/l10n_pl_edi_batch/i18n/*.po",
+                "new_base": "addons/l10n_pl_edi_batch/i18n/l10n_pl_edi_batch.pot",
                 "language_regex": "^(pl)$"
             },
             {
@@ -2120,6 +2162,11 @@
                 "name": "payment_payu",
                 "filemask": "addons/payment_payu/i18n/*.po",
                 "new_base": "addons/payment_payu/i18n/payment_payu.pot"
+            },
+            {
+                "name": "payment_qfpay",
+                "filemask": "addons/payment_qfpay/i18n/*.po",
+                "new_base": "addons/payment_qfpay/i18n/payment_qfpay.pot"
             },
             {
                 "name": "payment_razorpay",

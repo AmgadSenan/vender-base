@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "platform_revision": "9cf105eb58a4f3891badd8cecea322870b434e54",
-  "upstream_revision": "1cf08cf159a01c3d040a061de3c138e943918ac4",
+  "platform_revision": "ba0d2a02fb8f388ac106d1c90fbc19cd7e792a7a",
+  "upstream_revision": "efef05a93e5b657e7235808dfa56e29c73f26442",
   "default_roots": [
     "auth_passkey",
     "auth_signup",

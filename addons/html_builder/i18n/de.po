@@ -9,9 +9,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-18 17:39+0000\n"
-"PO-Revision-Date: 2026-09-21 11:34+0000\n"
-"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"POT-Creation-Date: 2026-10-30 17:39+0000\n"
+"PO-Revision-Date: 2026-12-07 01:47+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-20/"
 "html_builder/de/>\n"
 "Language: de\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: html_builder
 #: model:ir.module.module,description:base.module_html_builder
@@ -66,8 +66,8 @@ msgid ""
 "displayed (slow connection, missing image, screen reader ...)."
 msgstr ""
 "„Alt-Tag“ gibt einen alternativen Text für ein Bild an, wenn das Bild nicht "
-"angezeigt werden kann (langsame Verbindung, fehlendes Bild, "
-"Bildschirmleser ...)."
+"angezeigt werden kann (langsame Verbindung, fehlendes Bild, Bildschirmleser "
+"...)."
 
 #. module: html_builder
 #. odoo-javascript
@@ -304,12 +304,8 @@ msgstr "Alt-Tag"
 #. module: html_builder
 #. odoo-javascript
 #: code:addons/html_builder/static/src/core/anchor/anchor_plugin.js:0
-msgid ""
-"Anchor copied to clipboard%(br)s%(open_span)sLink: %(anchor_link)s%"
-"(close_span)s"
-msgstr ""
-"Anker in die Zwischenablage kopiert%(br)s%(open_span)sLink: %(anchor_link)s%"
-"(close_span)s"
+msgid "Anchor copied to clipboard"
+msgstr "Anker in Zwischenablage kopiert"
 
 #. module: html_builder
 #. odoo-javascript
@@ -1592,8 +1588,7 @@ msgstr "Flach"
 #. odoo-javascript
 #: code:addons/html_builder/static/src/core/drop_zone_plugin.js:0
 msgid "For technical reasons, this block cannot be dropped here"
-msgstr ""
-"Aus technischen Gründen kann dieser Baustein hier nicht abgelegt werden"
+msgstr "Aus technischen Gründen kann dieser Baustein hier nicht abgelegt werden"
 
 #. module: html_builder
 #. odoo-javascript
@@ -2935,7 +2930,7 @@ msgstr "Nach einem Block suchen"
 #. odoo-javascript
 #: code:addons/html_builder/static/src/core/building_blocks/builder_search_select.xml:0
 msgid "Search for items..."
-msgstr ""
+msgstr "Nach Elementen suchen …"
 
 #. module: html_builder
 #. odoo-javascript
@@ -2947,7 +2942,7 @@ msgstr "Nach Datensätzen suchen..."
 #. odoo-javascript
 #: code:addons/html_builder/static/src/core/building_blocks/select_many2x.xml:0
 msgid "Search more"
-msgstr ""
+msgstr "Mehr suchen"
 
 #. module: html_builder
 #. odoo-javascript
@@ -2984,7 +2979,7 @@ msgstr "Sepia"
 #. odoo-javascript
 #: code:addons/html_builder/static/src/core/building_blocks/builder_datetimepicker.xml:0
 msgid "Set today as a relative date"
-msgstr ""
+msgstr "Heute als relatives Datum festlegen"
 
 #. module: html_builder
 #. odoo-javascript
@@ -3102,7 +3097,7 @@ msgstr "Radar (R)"
 #. odoo-javascript
 #: code:addons/html_builder/static/src/snippets/snippet_viewer.xml:0
 msgid "Space"
-msgstr "Platz"
+msgstr "Leerzeichen"
 
 #. module: html_builder
 #. odoo-javascript
@@ -3430,7 +3425,7 @@ msgstr "Toaster"
 #. odoo-javascript
 #: code:addons/html_builder/static/src/core/building_blocks/builder_datetimepicker.js:0
 msgid "Today"
-msgstr ""
+msgstr "Heute"
 
 #. module: html_builder
 #. odoo-javascript
@@ -3516,13 +3511,13 @@ msgstr "Reisen 06"
 #. odoo-javascript
 #: code:addons/html_builder/static/src/plugins/background_option/background_shapes_definition.js:0
 msgid "Travel 07"
-msgstr ""
+msgstr "Reise 07"
 
 #. module: html_builder
 #. odoo-javascript
 #: code:addons/html_builder/static/src/plugins/background_option/background_shapes_definition.js:0
 msgid "Travel 08"
-msgstr ""
+msgstr "Reise 08"
 
 #. module: html_builder
 #. odoo-javascript
@@ -3926,6 +3921,13 @@ msgstr "oder"
 #: code:addons/html_builder/static/src/snippets/snippet_viewer.xml:0
 msgid "or the arrow keys. Select with"
 msgstr "oder den Pfeiltasten. Wählen Sie mit"
+
+#~ msgid ""
+#~ "Anchor copied to clipboard%(br)s%(open_span)sLink: %(anchor_link)s%"
+#~ "(close_span)s"
+#~ msgstr ""
+#~ "Anker in die Zwischenablage kopiert%(br)s%(open_span)sLink: %"
+#~ "(anchor_link)s%(close_span)s"
 
 #~ msgid "www.example.com"
 #~ msgstr "www.beispiel.com"
